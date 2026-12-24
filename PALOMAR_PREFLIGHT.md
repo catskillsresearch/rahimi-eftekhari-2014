@@ -68,7 +68,18 @@ The 59 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahim
 
 ## Files
 
-- [Challenge.lean](Challenge.lean) states the 59 theorems with `sorry`, under the same fully qualified names and kinds (`theorem`) as the library. It imports the statement modules [Challenge/Basic.lean](Challenge/Basic.lean), [Challenge/Probabilities.lean](Challenge/Probabilities.lean), [Challenge/ExpectedUtility.lean](Challenge/ExpectedUtility.lean), [Challenge/RiskLearning.lean](Challenge/RiskLearning.lean) and [Challenge/CaseStudies.lean](Challenge/CaseStudies.lean), which mirror the library modules one to one. Those modules fix the definitions, structures, inductives and the instance used in the statements, each a verbatim copy (docstrings included) of the declaration in `Preana/`. The definitions are concrete, **not** fillable `definition_names`. The Challenge imports only `Mathlib` and `Challenge.*` modules. The split keeps Lean's generated `._proof_N` constants for numeral literals named as in the library, so the locked definition values agree.
+- [Challenge.lean](Challenge.lean) is one self-contained file whose only import is `Mathlib`, as in pedersen-2014. It states the 59 theorems with `sorry`, under the same fully qualified names and kinds (`theorem`) as the library, and fixes the definitions, structures, inductives and the instance used in the statements, each a verbatim copy (docstrings included) of the declaration in `Preana/`, in the same order. The definitions are concrete, **not** fillable `definition_names`. Only the 59 theorem proofs are `sorry` in the Challenge.
+- **Standalone compile.** Palomar compiles `Challenge.lean` on its own, with a search path that contains only the toolchain and the `.lake/packages` dependencies, not the repository's own `.lake/build`. So `Challenge.lean` must not import `Challenge.*`, `Preana.*` or any other repository module, and there must be no `Challenge/` directory. Check it from a scratch copy:
+
+  ```sh
+  TC=$(cd "$(dirname "$(lake env which lean)")/.." && pwd)   # run from the repository root first
+  LP="$TC/lib/lean"; for d in .lake/packages/*/.lake/build/lib/lean; do LP="$LP:$PWD/$d"; done
+  mkdir -p /tmp/standalone && cp Challenge.lean /tmp/standalone/
+  (cd /tmp/standalone && LEAN_PATH="$LP" "$TC/bin/lean" -o Challenge.olean Challenge.lean)
+  ```
+
+  It must succeed, with only the 59 expected `sorry` warnings.
+- **Numeral literals in definitions.** A real (or rational) numeral `n ≥ 2` written as a literal carries a generated `._proof_N` constant (`Nat.AtLeastTwo`), named after the declaration that first creates it in its module. With the library split into modules, a single-file Challenge named these differently, and the definition-value comparison failed. The library definitions therefore write such numerals as `((n : ℕ) : ℝ)` (or `((2 : ℕ) : ℚ)`), which generates no auxiliary constant: `IsWeightedMedian`, `utilBase`, `utilSuccess`, `utilFail`, `utilStatusQuo`, `betterBasePrinted`, `betterBase`, `worseBase`, `riskScore`, `riskFactor`, `isWeightedMedianQ`. The values are definitionally the same; nine proof scripts add `push_cast` after `unfold` so that `linarith` and `rw` see the numerals.
 - [Solution.lean](Solution.lean) imports [Preana.lean](Preana.lean), which supplies the real proofs under the same fully qualified names.
 - [comparator.json](comparator.json): `theorem_names` = the 59 names above; `definition_names` = `[]`; `permitted_axioms` = `propext`, `Classical.choice`, `Quot.sound`.
 - [formalization.yaml](formalization.yaml): metadata, subject codes (arXiv cs.GT; MSC2020 91A35, 91A80, 91B12) and the observations below.
@@ -89,8 +100,9 @@ The 59 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahim
 
 See also [formalization.md](formalization.md) and [source_paraphrase.md](source_paraphrase.md).
 
-## Local checks (2026-12-23)
+## Local checks (2026-12-23, updated after the standalone-Challenge fix)
 
+- Standalone compile of `Challenge.lean` in a scratch directory, with `LEAN_PATH` limited to the toolchain and `.lake/packages`: succeeds, with only the 59 expected `sorry` warnings.
 - `lake build` and `lake build Challenge Solution`: succeed. Challenge reports only the 59 expected "declaration uses `sorry`" warnings.
 - `palomar_preflight.sh --mechanical-only`: comparator configuration, Challenge import discipline, Challenge size, Lake manifest, no submodules, build, module-name clash, and Challenge/Solution type and definition-value comparison pass. The Comparator phase fails on this machine because bubblewrap cannot create its sandbox (`bwrap: Can't create file /run/user: Read-only file system`).
 - `lake comparator --inadvisably-no-sandbox`: "Lean default kernel accepts the solution. Your solution is okay!"

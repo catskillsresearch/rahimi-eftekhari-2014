@@ -18,36 +18,36 @@ Formalizes items `D7`, `D8`, `T10`, `T11`, `T12`, `D9`, `D10`, and `T13` from
 Paraphrase: "Define the utility map u(b, r) = 2 - 4 b^r."
 -/
 noncomputable def utilBase (b r : ℝ) : ℝ :=
-  2 - 4 * b ^ r
+  ((2 : ℕ) : ℝ) - ((4 : ℕ) : ℝ) * b ^ r
 
 /-- `D7`: Utility of success U_si(d, r) = u(1/2 - d/2, r). -/
 noncomputable def utilSuccess (d r : ℝ) : ℝ :=
-  utilBase (1 / 2 - 1 / 2 * d) r
+  utilBase (1 / ((2 : ℕ) : ℝ) - 1 / ((2 : ℕ) : ℝ) * d) r
 
 /-- `D7`: Utility of failure U_fi(d, r) = u(1/2 + d/2, r). -/
 noncomputable def utilFail (d r : ℝ) : ℝ :=
-  utilBase (1 / 2 + 1 / 2 * d) r
+  utilBase (1 / ((2 : ℕ) : ℝ) + 1 / ((2 : ℕ) : ℝ) * d) r
 
 /-- `D7`: Utility of status quo U_sq(r) = u(1/2, r). -/
 noncomputable def utilStatusQuo (r : ℝ) : ℝ :=
-  utilBase (1 / 2) r
+  utilBase (1 / ((2 : ℕ) : ℝ)) r
 
 /--
 `D8` (Printed p. 1112): Printed base for U_bi using the product |x_i - μ| * |x_i - x_j| / Δ.
 Paraphrase: "b_printed(x_i, x_j, μ, Δ) = 1/2 - 1/4 * (|x_i - μ| * |x_i - x_j|) / Δ."
 -/
 noncomputable def betterBasePrinted (xi xj μ span : ℝ) : ℝ :=
-  1 / 2 - 1 / 4 * (|xi - μ| * |xi - xj| / span)
+  1 / ((2 : ℕ) : ℝ) - 1 / ((4 : ℕ) : ℝ) * (|xi - μ| * |xi - xj| / span)
 
 /--
 `D8` (Repaired): Dimensionless base for U_bi using the sum (|x_i - μ| + |x_i - x_j|) / Δ.
 -/
 noncomputable def betterBase (xi xj μ span : ℝ) : ℝ :=
-  1 / 2 - 1 / 4 * ((|xi - μ| + |xi - xj|) / span)
+  1 / ((2 : ℕ) : ℝ) - 1 / ((4 : ℕ) : ℝ) * ((|xi - μ| + |xi - xj|) / span)
 
 /-- `D8` (Repaired): Dimensionless base for U_wi using the sum (|x_i - μ| + |x_i - x_j|) / Δ. -/
 noncomputable def worseBase (xi xj μ span : ℝ) : ℝ :=
-  1 / 2 + 1 / 4 * ((|xi - μ| + |xi - xj|) / span)
+  1 / ((2 : ℕ) : ℝ) + 1 / ((4 : ℕ) : ℝ) * ((|xi - μ| + |xi - xj|) / span)
 
 /-- `D8` (Repaired): Utility of improvement U_bi. -/
 noncomputable def utilBetter (xi xj μ span r : ℝ) : ℝ :=
@@ -98,12 +98,14 @@ theorem worseBase_mem_Icc {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
 theorem utilBase_anti_b {b₁ b₂ r : ℝ} (hb₁ : 0 ≤ b₁) (h : b₁ ≤ b₂) (hr : 0 < r) :
     utilBase b₂ r ≤ utilBase b₁ r := by
   unfold utilBase
+  push_cast
   have hp : b₁ ^ r ≤ b₂ ^ r := Real.rpow_le_rpow hb₁ h (le_of_lt hr)
   linarith
 
 theorem utilBase_bounds {b r : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1) (hr : 0 < r) :
     -2 ≤ utilBase b r ∧ utilBase b r ≤ 2 := by
   unfold utilBase
+  push_cast
   have hp0 : 0 ≤ b ^ r := Real.rpow_nonneg hb0 r
   have hp1 : b ^ r ≤ 1 := Real.rpow_le_one hb0 hb1 (le_of_lt hr)
   constructor <;> linarith
@@ -148,6 +150,7 @@ theorem utilBase_mono_r {b r₁ r₂ : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
     (hr₁ : 0 < r₁) (h : r₁ ≤ r₂) :
     utilBase b r₁ ≤ utilBase b r₂ := by
   unfold utilBase
+  push_cast
   rcases eq_or_lt_of_le hb0 with rfl | hbpos
   · rw [Real.zero_rpow (ne_of_gt hr₁), Real.zero_rpow (ne_of_gt (lt_of_lt_of_le hr₁ h))]
   · have hp : b ^ r₂ ≤ b ^ r₁ := Real.rpow_le_rpow_of_exponent_ge hbpos hb1 h

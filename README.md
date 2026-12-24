@@ -31,7 +31,7 @@ The formalization report is [`Preana.pdf`](Preana.pdf). Its sources are `Preana.
 
 ## Palomar
 
-The Palomar setup is `Challenge.lean` with `Challenge/`, `Solution.lean`, `comparator.json`, `formalization.yaml` and [`PALOMAR_PREFLIGHT.md`](PALOMAR_PREFLIGHT.md). Build the statement and solution modules with `lake build Challenge Solution`.
+The Palomar setup is the self-contained `Challenge.lean` (it imports only Mathlib), `Solution.lean`, `comparator.json`, `formalization.yaml` and [`PALOMAR_PREFLIGHT.md`](PALOMAR_PREFLIGHT.md). Build the statement and solution modules with `lake build Challenge Solution`.
 
 ## License
 

@@ -18,14 +18,14 @@ Formalizes items `D11`, `D12`, `T14`, `D13`, `D14`, and `T15` from
 Paraphrase: "R = (2 S_act - S_max - S_min) / (S_max - S_min)."
 -/
 noncomputable def riskScore (Sact Smax Smin : ℝ) : ℝ :=
-  (2 * Sact - Smax - Smin) / (Smax - Smin)
+  (((2 : ℕ) : ℝ) * Sact - Smax - Smin) / (Smax - Smin)
 
 /--
 `D12`: Security / risk exponent r_i (Eq. 6).
 Paraphrase: "r(R) = (1 - R/3) / (1 + R/3)."
 -/
 noncomputable def riskFactor (R : ℝ) : ℝ :=
-  (1 - R / 3) / (1 + R / 3)
+  (1 - R / ((3 : ℕ) : ℝ)) / (1 + R / ((3 : ℕ) : ℝ))
 
 /--
 `T14` (Part 1): Normalized risk score lies in [-1, 1].
@@ -35,6 +35,7 @@ theorem riskScore_mem_Icc {Sact Smax Smin : ℝ}
     (hmin : Smin ≤ Sact) (hmax : Sact ≤ Smax) (hlt : Smin < Smax) :
     -1 ≤ riskScore Sact Smax Smin ∧ riskScore Sact Smax Smin ≤ 1 := by
   unfold riskScore
+  push_cast
   have hpos : 0 < Smax - Smin := sub_pos.mpr hlt
   constructor
   · rw [le_div_iff₀ hpos]; linarith
@@ -44,6 +45,7 @@ theorem riskScore_mem_Icc {Sact Smax Smin : ℝ}
 theorem riskFactor_mem_Icc {R : ℝ} (h1 : -1 ≤ R) (h2 : R ≤ 1) :
     1 / 2 ≤ riskFactor R ∧ riskFactor R ≤ 2 := by
   unfold riskFactor
+  push_cast
   have hpos : 0 < 1 + R / 3 := by linarith
   constructor
   · rw [le_div_iff₀ hpos]; linarith
@@ -67,6 +69,7 @@ theorem riskFactor_strictAntiOn {R₁ R₂ : ℝ}
     (h1 : -1 ≤ R₁) (h2 : R₂ ≤ 1) (hlt : R₁ < R₂) :
     riskFactor R₂ < riskFactor R₁ := by
   unfold riskFactor
+  push_cast
   have hd1 : 0 < 1 + R₁ / 3 := by linarith
   have hd2 : 0 < 1 + R₂ / 3 := by linarith
   rw [div_lt_div_iff₀ hd2 hd1]
@@ -78,6 +81,7 @@ theorem riskFactor_strictAntiOn {R₁ R₂ : ℝ}
 theorem riskFactor_neg {R : ℝ} (h1 : -1 ≤ R) (h2 : R ≤ 1) :
     riskFactor (-R) = (riskFactor R)⁻¹ := by
   unfold riskFactor
+  push_cast
   rw [inv_div]
   have hnum : 1 - -R / 3 = 1 + R / 3 := by ring
   have hden : 1 + -R / 3 = 1 - R / 3 := by ring

@@ -38,7 +38,7 @@ def rightWeightQ (ps : List PlayerQ) (μ : ℚ) : ℚ :=
 
 /-- Weighted median predicate on a rational player list. -/
 def isWeightedMedianQ (ps : List PlayerQ) (μ : ℚ) : Prop :=
-  totalWeightQ ps / 2 ≤ leftWeightQ ps μ ∧ totalWeightQ ps / 2 ≤ rightWeightQ ps μ
+  totalWeightQ ps / ((2 : ℕ) : ℚ) ≤ leftWeightQ ps μ ∧ totalWeightQ ps / ((2 : ℕ) : ℚ) ≤ rightWeightQ ps μ
 
 instance (ps : List PlayerQ) (μ : ℚ) : Decidable (isWeightedMedianQ ps μ) :=
   inferInstanceAs (Decidable (_ ∧ _))

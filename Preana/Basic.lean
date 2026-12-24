@@ -74,8 +74,8 @@ nonnegative weights w_0, ..., w_{n-1} if ∑_{k : x_k ≤ μ} w_k ≥ W/2 and
 ∑_{k : x_k ≥ μ} w_k ≥ W/2."
 -/
 def IsWeightedMedian {n : ℕ} (p : Profile n) (μ : ℝ) : Prop :=
-  (∑ k ∈ Finset.univ.filter (fun k => p.pos k ≤ μ), p.weight k) ≥ p.totalWeight / 2 ∧
-  (∑ k ∈ Finset.univ.filter (fun k => μ ≤ p.pos k), p.weight k) ≥ p.totalWeight / 2
+  (∑ k ∈ Finset.univ.filter (fun k => p.pos k ≤ μ), p.weight k) ≥ p.totalWeight / ((2 : ℕ) : ℝ) ∧
+  (∑ k ∈ Finset.univ.filter (fun k => μ ≤ p.pos k), p.weight k) ≥ p.totalWeight / ((2 : ℕ) : ℝ)
 
 /--
 `D3`: Condorcet winner under linear-distance voting.
