@@ -1,0 +1,32 @@
+name = "rahimiEftekhari2014"
+version = "0.1.0"
+keywords = ["game-theory", "expected-utility", "median-voter", "reinforcement-learning", "lean4"]
+defaultTargets = ["Preana"]
+
+# Public declarations in these modules mention definitions imported from mathlib.
+moreLeanArgs = [
+  "-Dbackward.privateInPublic=true",
+  "-Dbackward.privateInPublic.warn=false",
+]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = true
+linter.unusedVariables = false
+linter.unusedSimpArgs = false
+linter.unnecessarySimpa = false
+linter.unusedTactic = false
+linter.unreachableTactic = false
+linter.unnecessarySeqFocus = false
+linter.unusedSectionVars = false
+linter.style.haveILetI = false
+linter.defProp = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+[[lean_lib]]
+name = "Preana"
+globs = ["Preana", "Preana.+"]
