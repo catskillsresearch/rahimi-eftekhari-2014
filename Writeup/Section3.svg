@@ -187,7 +187,7 @@
 <g id="node6" class="node">
 <title>betterBase</title>
 <path fill="#f0fdf4" stroke="#047857" d="M1451,-162C1451,-162 1317,-162 1317,-162 1311,-162 1305,-156 1305,-150 1305,-150 1305,-138 1305,-138 1305,-132 1311,-126 1317,-126 1317,-126 1451,-126 1451,-126 1457,-126 1463,-132 1463,-138 1463,-138 1463,-150 1463,-150 1463,-156 1457,-162 1451,-162"/>
-<text text-anchor="middle" x="1384" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D8: Repaired U_bi base</text>
+<text text-anchor="middle" x="1384" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D8: Refined U_bi base</text>
 </g>
 <!-- betterBase&#45;&gt;utilBetter -->
 <g id="edge5" class="edge">
@@ -211,7 +211,7 @@
 <g id="node7" class="node">
 <title>worseBase</title>
 <path fill="#f0fdf4" stroke="#047857" d="M1103,-162C1103,-162 969,-162 969,-162 963,-162 957,-156 957,-150 957,-150 957,-138 957,-138 957,-132 963,-126 969,-126 969,-126 1103,-126 1103,-126 1109,-126 1115,-132 1115,-138 1115,-138 1115,-150 1115,-150 1115,-156 1109,-162 1103,-162"/>
-<text text-anchor="middle" x="1036" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D8: Repaired U_wi base</text>
+<text text-anchor="middle" x="1036" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D8: Refined U_wi base</text>
 </g>
 <!-- worseBase&#45;&gt;utilWorse -->
 <g id="edge7" class="edge">

@@ -11,8 +11,8 @@ digraph Section3 {
   "utilFail" [label="D7: Failure utility", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "utilStatusQuo" [label="D7: Status-quo utility", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "betterBasePrinted" [label="D8: Printed U_bi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
-  "betterBase" [label="D8: Repaired U_bi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
-  "worseBase" [label="D8: Repaired U_wi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "betterBase" [label="D8: Refined U_bi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "worseBase" [label="D8: Refined U_wi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "utilBetter" [label="D8: Improvement U_bi", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "utilWorse" [label="D8: Worsening U_wi", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "betterBasePrinted_neg_counterexample" [label="T10: Printed base < 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];

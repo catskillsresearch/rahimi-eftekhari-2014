@@ -77,7 +77,7 @@
     "Preana.riskTrajectoryRobust_mem_Icc",
     "Preana.classifyScenario_ne_of_sign_flip",
     "Preana.expectedUtility_pos_iff_gt_threshold",
-    "Preana.phantom_challenge_of_prob_gt_one",
+    "Preana.challenge_of_prob_gt_one",
     "Preana.probSuccessPrinted_out_of_unit_of_mixed_support",
     "Preana.cs2_belgium_france_scenario_flip",
     "Preana.cs3_ghalibaf_jalili_scenario_flip",

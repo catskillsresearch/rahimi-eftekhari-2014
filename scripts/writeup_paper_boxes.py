@@ -51,8 +51,8 @@ SECTION_BLURBS: dict[str, str] = {
     ),
     "Section2": (
         "The probability of success $P$ (D4, Eq. 4), the probability of status quo $Q$ (D5), and "
-        "the probability of positive change $T$ (D6). The printed formulas for $P$ and $Q$ are "
-        "refuted by explicit counterexamples (T5, T7) and replaced by repaired formulas that are "
+        "the probability of positive change $T$ (D6). The printed formulas for $P$ and $Q$ "
+        "can leave $[0, 1]$, as explicit counterexamples show (T5, T7), and refined formulas are "
         "proved to lie in $[0, 1]$ (T6, T8); $T$ is shown to take values in $\\{0, 1\\}$ and to "
         "characterize when a move of the challenged player toward the median brings it closer (T9)."
     ),
@@ -60,7 +60,8 @@ SECTION_BLURBS: dict[str, str] = {
         "The component utilities of success, failure, status quo, improvement, and worsening "
         "(D7, D8), the game-tree expected utility of a challenge (D9, Eqs. 2-3), and the "
         "six-sector classification of offer outcomes (D10). The printed base of the improvement "
-        "utility is refuted (T10) and repaired (T11); ordering, boundedness, monotonicity in the "
+        "utility can be negative, as an explicit counterexample shows (T10), and the refined "
+        "base (T11) keeps the bases in range; ordering, boundedness, monotonicity in the "
         "risk exponent, risk-neutral identities (T12), and properties of the expected utility and "
         "scenario classification (T13) are proved."
     ),
@@ -122,25 +123,25 @@ ALIGNMENT: dict[str, str] = {
         "and `IsCondorcetWinner` quantifies over every real alternative $y$."
     ),
     "Probabilities": (
-        "Both the printed and the repaired formulas are formalized as separate definitions "
+        "Both the printed and the refined formulas are formalized as separate definitions "
         "(`probSuccessPrinted` / `probSuccess`, `probStatusQuoPrinted` / "
         "`probStatusQuo`). The counterexamples are existential statements over explicit "
         "profiles or parameter functions. The status-quo probabilities take the salience and "
         "success-probability functions $S, P : \\operatorname{Fin} n \\to \\mathbb{R}$ as "
         "parameters and assume $S_k, P_k \\in [0, 1]$ only for third parties $k \\ne i$, $k \\ne j$. "
-        "When the repaired denominator $\\sum_k |a_k(i, j)|$ is zero, which happens for "
+        "When the refined denominator $\\sum_k |a_k(i, j)|$ is zero, which happens for "
         "distinct players with the same position or when all weights are zero, the "
         "mathematical quotient is undefined and Lean's totalized division returns $0$ for "
-        "both $P_{\\mathrm{rep}}(i, j)$ and $P_{\\mathrm{rep}}(j, i)$; the range bound of "
+        "both $P_{\\mathrm{ref}}(i, j)$ and $P_{\\mathrm{ref}}(j, i)$; the range bound of "
         "`probSuccess\\_mem\\_Icc` holds there, but the two values sum to $0$. "
         "Complementarity `probSuccess\\_add\\_symm` assumes "
         "$0 < \\sum_k |a_k(i, j)|$."
     ),
     "ExpectedUtility": (
         "Utilities use Mathlib's real power $b \\,\\hat{}$ $r$. The printed improvement base "
-        "(`betterBasePrinted`) and the repaired bases (`betterBase`, "
+        "(`betterBasePrinted`) and the refined bases (`betterBase`, "
         "`worseBase`) are separate definitions; the bounds in T11 are stated for the "
-        "repaired bases with $\\operatorname{span} = x_{\\max} - x_{\\min}$ and all three positions "
+        "refined bases with $\\operatorname{span} = x_{\\max} - x_{\\min}$ and all three positions "
         "in $[x_{\\min}, x_{\\max}]$. The expected utility takes its nine inputs as plain real "
         "arguments, so its properties do not depend on how $P$, $Q$, $T$, or the component "
         "utilities are computed. Substituting the perceived exponent $r_{ji}$ of Eq. 3 is a "
@@ -165,7 +166,7 @@ ALIGNMENT: dict[str, str] = {
     "Extensions": (
         "Extension beyond the paper. Every declaration in this file is new; no definition or "
         "theorem of the earlier modules is changed. Each robust variant has an explicit fallback "
-        "and agrees with the original or repaired definition whenever that definition is well-defined "
+        "and agrees with the original or refined definition whenever that definition is well-defined "
         "and its inputs are in range; its range properties hold with no hypotheses."
     ),
     "ROOT": "",

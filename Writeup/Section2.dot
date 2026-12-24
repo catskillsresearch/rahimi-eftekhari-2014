@@ -8,16 +8,16 @@ digraph Section2 {
 
   "netSupport" [label="Net support a_k(i, j)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "probSuccessPrinted" [label="D4: Printed P (Eq. 4)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
-  "probSuccess" [label="D4: Repaired P", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "probSuccess" [label="D4: Refined P", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "probSuccessPrinted_gt_one_counterexample" [label="T5: Printed P > 1", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
   "probSuccessPrinted_neg_counterexample" [label="T5: Printed P < 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
   "probSuccessPrinted_zero_denom_counterexample" [label="T5: Printed denom. 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
-  "probSuccess_mem_Icc" [label="T6: Repaired P in [0,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "probSuccess_mem_Icc" [label="T6: Refined P in [0,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
   "probSuccess_add_symm" [label="T6: P(i,j)+P(j,i) = 1", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
   "probStatusQuoPrinted" [label="D5: Printed Q", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
-  "probStatusQuo" [label="D5: Repaired Q", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "probStatusQuo" [label="D5: Refined Q", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "probStatusQuoPrinted_gt_one_counterexample" [label="T7: Printed Q > 1", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
-  "probStatusQuo_mem_Icc" [label="T8: Repaired Q in [0,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "probStatusQuo_mem_Icc" [label="T8: Refined Q in [0,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
   "probPositiveChange" [label="D6: Positive change T", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "probPositiveChange_iff_closer" [label="T9: T iff closer", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
 

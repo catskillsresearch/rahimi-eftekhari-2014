@@ -12,7 +12,7 @@ digraph Section5 {
   "leftWeightQ" [label="Left cumulative weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "rightWeightQ" [label="Right cumulative weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "isWeightedMedianQ" [label="Rational weighted median", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
-  "probSuccessQ" [label="Rational repaired P", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "probSuccessQ" [label="Rational refined P", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "cs1Table1" [label="E1: Oil data (Table 1)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "cs1Table2" [label="E1: Oil data (Table 2)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
   "cs1_totalWeight" [label="E1: W = 4181/400", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];

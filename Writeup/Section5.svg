@@ -79,7 +79,7 @@
 <g id="node7" class="node">
 <title>probSuccessQ</title>
 <path fill="#f0fdf4" stroke="#047857" d="M1477,-162C1477,-162 1343,-162 1343,-162 1337,-162 1331,-156 1331,-150 1331,-150 1331,-138 1331,-138 1331,-132 1337,-126 1343,-126 1343,-126 1477,-126 1477,-126 1483,-126 1489,-132 1489,-138 1489,-138 1489,-150 1489,-150 1489,-156 1483,-162 1477,-162"/>
-<text text-anchor="middle" x="1410" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">Rational repaired P</text>
+<text text-anchor="middle" x="1410" y="-141.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">Rational refined P</text>
 </g>
 <!-- PlayerQ&#45;&gt;probSuccessQ -->
 <g id="edge12" class="edge">

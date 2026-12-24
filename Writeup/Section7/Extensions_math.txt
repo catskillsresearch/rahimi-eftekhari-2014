@@ -2,8 +2,8 @@
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item X1: Robust Success Probability (Extension beyond the paper)**
 
-Let $A(i,j) = \sum_k |a_k(i,j)|$. The robust success probability is $P_{\mathrm{rob}}(i,j) = P_{\mathrm{rep}}(i,j)$ if $A(i,j) > 0$, and $P_{\mathrm{rob}}(i,j) = 1/2$ if $A(i,j) = 0$. The fallback $1/2$ means "undecided". $A(i,j) = 0$ happens for distinct players with the same position and when all voting weights are zero.
-- (a) $P_{\mathrm{rob}} = P_{\mathrm{rep}}$ whenever $A(i,j) > 0$.
+Let $A(i,j) = \sum_k |a_k(i,j)|$. The robust success probability is $P_{\mathrm{rob}}(i,j) = P_{\mathrm{ref}}(i,j)$ if $A(i,j) > 0$, and $P_{\mathrm{rob}}(i,j) = 1/2$ if $A(i,j) = 0$. The fallback $1/2$ means "undecided". $A(i,j) = 0$ happens for distinct players with the same position and when all voting weights are zero.
+- (a) $P_{\mathrm{rob}} = P_{\mathrm{ref}}$ whenever $A(i,j) > 0$.
 - (b) $P_{\mathrm{rob}}(i,j) \in [0, 1]$ and $P_{\mathrm{rob}}(i,j) + P_{\mathrm{rob}}(j,i) = 1$ for every profile, with no hypothesis.
 
 </div>
@@ -58,12 +58,12 @@ The perceived expected utility is the expected-utility formula with $U_{si}$, $U
 
 - Robust risk score: $0$ (risk neutral) when $S_{\max} \le S_{\min}$; otherwise the Eq. 5 score clamped to $[-1, 1]$. It lies in $[-1, 1]$ for all inputs.
 - Robust risk factor: Eq. 6 applied to its argument clamped to $[-1, 1]$. It lies in $[1/2, 2]$ for all inputs.
-- Robust status-quo probability: the repaired product with each $S_k$ and $P_k$ clamped to $[0, 1]$. It lies in $[0, 1]$ for all inputs.
+- Robust status-quo probability: the refined product with each $S_k$ and $P_k$ clamped to $[0, 1]$. It lies in $[0, 1]$ for all inputs.
 - Robust normalized distance: $0$ when the span is not positive; otherwise $|x_i - x_j|/\operatorname{span}$ clamped to $[0, 1]$.
 - Robust utility map: base clamped to $[0, 1]$ and exponent clamped to $[1/2, 2]$. Robust improvement and worsening bases: $1/2$ when the span is not positive; otherwise clamped to $[0, 1/2]$ and $[1/2, 1]$. All robust component utilities lie in $[-2, 2]$ for all inputs.
 - Robust expected utility: the formula with salience, probabilities and component utilities clamped to their ranges. It lies in $[-4, 4]$ for all inputs.
 - Robust pipeline: salience of $j$ clamped, robust $P$, robust $Q$, $T$, robust normalized distance, robust component utilities, then the expected-utility formula. It lies in $[-4, 4]$ for every profile, span, parameter functions, players, median and exponent, with no hypotheses.
-- Each robust variant agrees with the original or repaired definition whenever that definition is well-defined and its inputs are in range.
+- Each robust variant agrees with the original or refined definition whenever that definition is well-defined and its inputs are in range.
 
 </div>
 

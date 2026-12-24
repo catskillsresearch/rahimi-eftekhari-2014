@@ -110,7 +110,7 @@ Out-of-range challenge theorem: if `E(U)(1) ≤ 0` (so no valid probability `P �
 positive expected utility), then any out-of-range `P_bad > P*` produces positive expected
 utility and selects a strictly different scenario from every valid `P_valid ∈ [0, 1]`.
 -/
-theorem phantom_challenge_of_prob_gt_one {Sj P_bad P_valid Q T Usi Ufi Usq Ubi Uwi ej : ℝ}
+theorem challenge_of_prob_gt_one {Sj P_bad P_valid Q T Usi Ufi Usq Ubi Uwi ej : ℝ}
     (hSj : 0 < Sj) (hU : Ufi < Usi)
     (hno : expectedUtility Sj 1 Q T Usi Ufi Usq Ubi Uwi ≤ 0)
     (hvalid : P_valid ≤ 1)

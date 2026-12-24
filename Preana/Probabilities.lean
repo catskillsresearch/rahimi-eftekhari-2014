@@ -13,7 +13,7 @@ namespace Preana
 
 Formalizes items `D4`, `T5`, `T6`, `D5`, `T7`, `T8`, `D6`, and `T9` from
 `source_paraphrase.md`, including Lean counterexamples to the printed Eq. (4) and
-Section 2.5 status-quo probability formulas, together with their repaired versions.
+Section 2.5 status-quo probability formulas, together with their refined versions.
 -/
 
 /-- Player k's net support a_k(i, j) = c_k s_k (|x_k - x_j| - |x_k - x_i|) for i over j. -/
@@ -34,8 +34,8 @@ noncomputable def probSuccessPrinted {n : ℕ} (p : Profile n) (i j : Fin n) : �
   (∑ k : Fin n, netSupport p i j k)
 
 /--
-`D4` (Repaired Eq. 4): Probability of success with absolute values in the denominator.
-Paraphrase: "P_rep(i, j) = (∑_{k : a_k > 0} a_k) / (∑_k |a_k|)."
+`D4` (Refined Eq. 4): Probability of success with absolute values in the denominator.
+Paraphrase: "P_ref(i, j) = (∑_{k : a_k > 0} a_k) / (∑_k |a_k|)."
 -/
 noncomputable def probSuccess {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
   (∑ k ∈ Finset.univ.filter (fun k => 0 < netSupport p i j k), netSupport p i j k) /
@@ -119,8 +119,8 @@ theorem probSuccessPrinted_zero_denom_counterexample :
     simp [p]
 
 /--
-`T6`: Repaired probability of success lies in [0, 1].
-Paraphrase: "With absolute values in the denominator, P_rep(i, j) ∈ [0, 1] unconditionally."
+`T6`: Refined probability of success lies in [0, 1].
+Paraphrase: "With absolute values in the denominator, P_ref(i, j) ∈ [0, 1] unconditionally."
 -/
 theorem probSuccess_mem_Icc {n : ℕ} (p : Profile n) (i j : Fin n) :
     0 ≤ probSuccess p i j ∧ probSuccess p i j ≤ 1 := by
@@ -145,8 +145,8 @@ theorem probSuccess_mem_Icc {n : ℕ} (p : Profile n) (i j : Fin n) :
     exact (div_le_one hden_pos).mpr hnum_le_den
 
 /--
-`T6`: Repaired probabilities of success are complementary: P_rep(i, j) + P_rep(j, i) = 1.
-Paraphrase: "Moreover, whenever ∑_k |a_k(i, j)| > 0, P_rep(i, j) + P_rep(j, i) = 1."
+`T6`: Refined probabilities of success are complementary: P_ref(i, j) + P_ref(j, i) = 1.
+Paraphrase: "Moreover, whenever ∑_k |a_k(i, j)| > 0, P_ref(i, j) + P_ref(j, i) = 1."
 -/
 theorem probSuccess_add_symm {n : ℕ} (p : Profile n) (i j : Fin n)
     (hden : 0 < ∑ k : Fin n, |netSupport p i j k|) :
@@ -192,8 +192,8 @@ def probStatusQuoPrinted {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∏ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j), (P k + (1 - S k))
 
 /--
-`D5` (Repaired Section 2.5): Probability of status quo including the salience factor S_k.
-Paraphrase: "Q_rep(i, j) = ∏_{k ≠ i, k ≠ j} (S_k P_k + (1 - S_k))."
+`D5` (Refined Section 2.5): Probability of status quo including the salience factor S_k.
+Paraphrase: "Q_ref(i, j) = ∏_{k ≠ i, k ≠ j} (S_k P_k + (1 - S_k))."
 -/
 def probStatusQuo {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∏ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j), (S k * P k + (1 - S k))
@@ -221,8 +221,8 @@ theorem probStatusQuoPrinted_gt_one_counterexample :
     norm_num [S, P]
 
 /--
-`T8`: Repaired status-quo probability lies in [0, 1].
-Paraphrase: "If S_k ∈ [0, 1] and P_k ∈ [0, 1] for every k ∉ {i, j}, then 0 ≤ Q_rep(i, j) ≤ 1."
+`T8`: Refined status-quo probability lies in [0, 1].
+Paraphrase: "If S_k ∈ [0, 1] and P_k ∈ [0, 1] for every k ∉ {i, j}, then 0 ≤ Q_ref(i, j) ≤ 1."
 -/
 theorem probStatusQuo_mem_Icc {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n)
     (hS : ∀ k, k ≠ i → k ≠ j → 0 ≤ S k ∧ S k ≤ 1)

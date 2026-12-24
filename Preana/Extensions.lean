@@ -19,7 +19,7 @@ Items X1-X5 of the paraphrase in the file source_paraphrase.md.
 
 /-! ## X1. Robust success probability (guard for a zero denominator) -/
 
-/-- Sum of absolute net supports, the denominator of the repaired success probability. -/
+/-- Sum of absolute net supports, the denominator of the refined success probability. -/
 noncomputable def absSupportSum {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
   ∑ k : Fin n, |netSupport p i j k|
 
@@ -34,13 +34,13 @@ theorem absSupportSum_symm {n : ℕ} (p : Profile n) (i j : Fin n) :
   rw [netSupport_antisymm p j i k, abs_neg]
 
 /--
-X1: Robust success probability. Equal to the repaired probability when the denominator
+X1: Robust success probability. Equal to the refined probability when the denominator
 is positive; returns 1/2 to each side when the denominator is zero.
 -/
 noncomputable def probSuccessRobust {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
   if absSupportSum p i j = 0 then 1 / ((2 : ℕ) : ℝ) else probSuccess p i j
 
-/-- X1 (a): the robust probability agrees with the repaired probability when the denominator is positive. -/
+/-- X1 (a): the robust probability agrees with the refined probability when the denominator is positive. -/
 theorem probSuccessRobust_eq_probSuccess {n : ℕ} (p : Profile n) (i j : Fin n)
     (h : 0 < absSupportSum p i j) :
     probSuccessRobust p i j = probSuccess p i j := by
@@ -557,12 +557,12 @@ theorem clampProb_mem (x : ℝ) : 0 ≤ clampProb x ∧ clampProb x ≤ 1 :=
 theorem clampProb_eq_self {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ 1) : clampProb x = x := by
   unfold clampProb; rw [min_eq_right h2, max_eq_right h1]
 
-/-- Robust status-quo probability: the repaired product with every S_k and P_k clamped to [0, 1]. -/
+/-- Robust status-quo probability: the refined product with every S_k and P_k clamped to [0, 1]. -/
 noncomputable def probStatusQuoRobust {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∏ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j),
     (clampProb (S k) * clampProb (P k) + (1 - clampProb (S k)))
 
-/-- (a): the robust status-quo probability agrees with the repaired one when all S_k, P_k ∈ [0, 1]. -/
+/-- (a): the robust status-quo probability agrees with the refined one when all S_k, P_k ∈ [0, 1]. -/
 theorem probStatusQuoRobust_eq_probStatusQuo {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n)
     (hS : ∀ k, k ≠ i → k ≠ j → 0 ≤ S k ∧ S k ≤ 1)
     (hP : ∀ k, k ≠ i → k ≠ j → 0 ≤ P k ∧ P k ≤ 1) :
@@ -668,7 +668,7 @@ theorem worseBaseRobust_mem (xi xj μ span : ℝ) :
   · refine ⟨le_trans (by norm_num) (le_max_left _ _), max_le (by norm_num) (min_le_left _ _)⟩
   · norm_num
 
-/-- (a): the robust improvement base agrees with the repaired base under the hypotheses of T11. -/
+/-- (a): the robust improvement base agrees with the refined base under the hypotheses of T11. -/
 theorem betterBaseRobust_eq_betterBase {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
     (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
     betterBaseRobust xi xj μ (xmax - xmin) = betterBase xi xj μ (xmax - xmin) := by
@@ -680,7 +680,7 @@ theorem betterBaseRobust_eq_betterBase {xmin xmax xi xj μ : ℝ} (hspan : 0 < x
   push_cast at h2 h1 ⊢
   rw [min_eq_right h2, max_eq_right h1]
 
-/-- (a): the robust worsening base agrees with the repaired base under the hypotheses of T11. -/
+/-- (a): the robust worsening base agrees with the refined base under the hypotheses of T11. -/
 theorem worseBaseRobust_eq_worseBase {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
     (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
     worseBaseRobust xi xj μ (xmax - xmin) = worseBase xi xj μ (xmax - xmin) := by
@@ -891,7 +891,7 @@ theorem absSupportSum_emptyProfile (i j : Fin 0) : absSupportSum emptyProfile i 
   unfold absSupportSum
   simp
 
-/-- X7: on the empty profile the repaired success probability is 0 in both directions. -/
+/-- X7: on the empty profile the refined success probability is 0 in both directions. -/
 theorem probSuccess_emptyProfile (i j : Fin 0) : probSuccess emptyProfile i j = 0 := by
   unfold probSuccess
   simp

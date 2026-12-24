@@ -12,7 +12,7 @@
 
 **Theorem** (`expectedUtility_pos_iff_gt_threshold`). Whenever $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0$ if and only if $P > P^*$.
 
-**Theorem** (`phantom_challenge_of_prob_gt_one`). If $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, then any out-of-range $P_{\mathrm{bad}} > P^*$ yields $P_{\mathrm{bad}} > 1$, positive expected utility, and a strictly different classified scenario from every valid $P_{\mathrm{valid}} \le 1$.
+**Theorem** (`challenge_of_prob_gt_one`). If $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, then any out-of-range $P_{\mathrm{bad}} > P^*$ yields $P_{\mathrm{bad}} > 1$, positive expected utility, and a strictly different classified scenario from every valid $P_{\mathrm{valid}} \le 1$.
 
 **Theorem** (`probSuccessPrinted_out_of_unit_of_mixed_support`). Whenever both positive and negative support sums are positive and the positive sum exceeds the negative sum, the printed Eq. (4) probability exceeds $1$ in one direction and is negative in the reverse direction, while the refined probability lies in $(1/2, 1)$.
 

@@ -31,7 +31,7 @@
 <g id="node3" class="node">
 <title>probSuccess</title>
 <path fill="#f0fdf4" stroke="#047857" d="M649,-206C649,-206 515,-206 515,-206 509,-206 503,-200 503,-194 503,-194 503,-182 503,-182 503,-176 509,-170 515,-170 515,-170 649,-170 649,-170 655,-170 661,-176 661,-182 661,-182 661,-194 661,-194 661,-200 655,-206 649,-206"/>
-<text text-anchor="middle" x="582" y="-185.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D4: Repaired P</text>
+<text text-anchor="middle" x="582" y="-185.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D4: Refined P</text>
 </g>
 <!-- netSupport&#45;&gt;probSuccess -->
 <g id="edge2" class="edge">
@@ -79,7 +79,7 @@
 <g id="node7" class="node">
 <title>probSuccess_mem_Icc</title>
 <path fill="#dcfce7" stroke="#15803d" stroke-width="1.6" d="M540,-143C540,-143 406,-143 406,-143 400,-143 394,-137 394,-131 394,-131 394,-119 394,-119 394,-113 400,-107 406,-107 406,-107 540,-107 540,-107 546,-107 552,-113 552,-119 552,-119 552,-131 552,-131 552,-137 546,-143 540,-143"/>
-<text text-anchor="middle" x="473" y="-122.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#14532d">T6: Repaired P in [0,1]</text>
+<text text-anchor="middle" x="473" y="-122.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#14532d">T6: Refined P in [0,1]</text>
 </g>
 <!-- netSupport&#45;&gt;probSuccess_mem_Icc -->
 <g id="edge8" class="edge">
@@ -145,13 +145,13 @@
 <g id="node10" class="node">
 <title>probStatusQuo</title>
 <path fill="#f0fdf4" stroke="#047857" d="M1065,-237C1065,-237 931,-237 931,-237 925,-237 919,-231 919,-225 919,-225 919,-213 919,-213 919,-207 925,-201 931,-201 931,-201 1065,-201 1065,-201 1071,-201 1077,-207 1077,-213 1077,-213 1077,-225 1077,-225 1077,-231 1071,-237 1065,-237"/>
-<text text-anchor="middle" x="998" y="-216.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D5: Repaired Q</text>
+<text text-anchor="middle" x="998" y="-216.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#064e3b">D5: Refined Q</text>
 </g>
 <!-- probStatusQuo_mem_Icc -->
 <g id="node12" class="node">
 <title>probStatusQuo_mem_Icc</title>
 <path fill="#dcfce7" stroke="#15803d" stroke-width="1.6" d="M1065,-174C1065,-174 931,-174 931,-174 925,-174 919,-168 919,-162 919,-162 919,-150 919,-150 919,-144 925,-138 931,-138 931,-138 1065,-138 1065,-138 1071,-138 1077,-144 1077,-150 1077,-150 1077,-162 1077,-162 1077,-168 1071,-174 1065,-174"/>
-<text text-anchor="middle" x="998" y="-153.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#14532d">T8: Repaired Q in [0,1]</text>
+<text text-anchor="middle" x="998" y="-153.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#14532d">T8: Refined Q in [0,1]</text>
 </g>
 <!-- probStatusQuo&#45;&gt;probStatusQuo_mem_Icc -->
 <g id="edge13" class="edge">

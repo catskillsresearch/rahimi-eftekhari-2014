@@ -11,10 +11,10 @@ For normalized distance $d = |x_i - x_j| / \Delta \in [0, 1]$ and positive risk/
 
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**AI paraphrase of Eftekhari and Rahimi (2014), item D8: Improvement/Worsening Utilities $U_{bi}, U_{wi}$ (Printed vs. Repaired)**
+**AI paraphrase of Eftekhari and Rahimi (2014), item D8: Improvement/Worsening Utilities $U_{bi}, U_{wi}$ (Printed vs. Refined)**
 
 - **Printed base (p. 1112):** $b_{\mathrm{printed}}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| \cdot |x_i - x_j|}{\Delta}$.
-- **Repaired dimensionless base:** $b_{bi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, $b_{wi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} + \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, with $U_{bi} = u(b_{bi}, r)$ and $U_{wi} = u(b_{wi}, r)$.
+- **Refined dimensionless base:** $b_{bi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, $b_{wi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} + \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, with $U_{bi} = u(b_{bi}, r)$ and $U_{wi} = u(b_{wi}, r)$.
 
 </div>
 
@@ -28,7 +28,7 @@ Because the printed numerator multiplies $|x_i - \mu|$ and $|x_i - x_j|$ while d
 
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**AI paraphrase of Eftekhari and Rahimi (2014), item T11: Repaired Component Utility Bounds and Ordering**
+**AI paraphrase of Eftekhari and Rahimi (2014), item T11: Refined Component Utility Bounds and Ordering**
 
 For any $r > 0$, $d \in [0, 1]$, and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$ with $\Delta = x_{\max} - x_{\min} > 0$:
 1. $b_{bi} \in [0, 1/2]$ and $b_{wi} \in [1/2, 1]$.

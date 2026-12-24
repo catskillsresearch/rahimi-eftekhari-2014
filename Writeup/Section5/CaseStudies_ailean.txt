@@ -14,7 +14,7 @@
 
 **Instance** (`anonymous instance`). The predicate $\operatorname{isWeightedMedianQ}$ is decidable, as a conjunction of rational inequalities.
 
-**Definition** (`probSuccessQ`). The repaired probability of success on a rational list, with arguments $x_i, x_j \in \mathbb{Q}$: let $a_k = c_k s_k (|x_k - x_j| - |x_k - x_i|)$; the value is $\bigl(\sum_{a_k > 0} a_k\bigr) / \bigl(\sum_k |a_k|\bigr)$.
+**Definition** (`probSuccessQ`). The refined probability of success on a rational list, with arguments $x_i, x_j \in \mathbb{Q}$: let $a_k = c_k s_k (|x_k - x_j| - |x_k - x_i|)$; the value is $\bigl(\sum_{a_k > 0} a_k\bigr) / \bigl(\sum_k |a_k|\bigr)$.
 
 **Definition** (`cs1Table1`). The 17 rational records of the oil floor price input from Table 1, in table order; index 5 (MILITARY) has position $1410/100$ and index 9 (BUSINESS) has position $1375/100$.
 
@@ -34,7 +34,7 @@
 
 **Theorem** (`cs2_median_is_seven`). $7$ is a weighted median of the Table 3 list.
 
-**Theorem** (`cs2_probSuccess_UK_vs_Germany`). On the Table 3 list, the repaired probability of success for position $10$ over position $4$ (UK's position over Germany's position) is $42/73$.
+**Theorem** (`cs2_probSuccess_UK_vs_Germany`). On the Table 3 list, the refined probability of success for position $10$ over position $4$ (UK's position over Germany's position) is $42/73$.
 
 **Definition** (`cs3Table4`). The 8 rational records of the Iran 2013 election input from Table 4.
 

@@ -40,20 +40,20 @@ noncomputable def betterBasePrinted (xi xj μ span : ℝ) : ℝ :=
   1 / ((2 : ℕ) : ℝ) - 1 / ((4 : ℕ) : ℝ) * (|xi - μ| * |xi - xj| / span)
 
 /--
-`D8` (Repaired): Dimensionless base for U_bi using the sum (|x_i - μ| + |x_i - x_j|) / Δ.
+`D8` (Refined): Dimensionless base for U_bi using the sum (|x_i - μ| + |x_i - x_j|) / Δ.
 -/
 noncomputable def betterBase (xi xj μ span : ℝ) : ℝ :=
   1 / ((2 : ℕ) : ℝ) - 1 / ((4 : ℕ) : ℝ) * ((|xi - μ| + |xi - xj|) / span)
 
-/-- `D8` (Repaired): Dimensionless base for U_wi using the sum (|x_i - μ| + |x_i - x_j|) / Δ. -/
+/-- `D8` (Refined): Dimensionless base for U_wi using the sum (|x_i - μ| + |x_i - x_j|) / Δ. -/
 noncomputable def worseBase (xi xj μ span : ℝ) : ℝ :=
   1 / ((2 : ℕ) : ℝ) + 1 / ((4 : ℕ) : ℝ) * ((|xi - μ| + |xi - xj|) / span)
 
-/-- `D8` (Repaired): Utility of improvement U_bi. -/
+/-- `D8` (Refined): Utility of improvement U_bi. -/
 noncomputable def utilBetter (xi xj μ span r : ℝ) : ℝ :=
   utilBase (betterBase xi xj μ span) r
 
-/-- `D8` (Repaired): Utility of worsening U_wi. -/
+/-- `D8` (Refined): Utility of worsening U_wi. -/
 noncomputable def utilWorse (xi xj μ span r : ℝ) : ℝ :=
   utilBase (worseBase xi xj μ span) r
 
@@ -67,7 +67,7 @@ theorem betterBasePrinted_neg_counterexample :
   unfold betterBasePrinted
   norm_num
 
-/-- `T11`: Repaired improvement base lies in [0, 1/2]. -/
+/-- `T11`: Refined improvement base lies in [0, 1/2]. -/
 theorem betterBase_mem_Icc {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
     (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
     0 ≤ betterBase xi xj μ (xmax - xmin) ∧ betterBase xi xj μ (xmax - xmin) ≤ 1 / 2 := by
@@ -81,7 +81,7 @@ theorem betterBase_mem_Icc {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
     linarith
   constructor <;> linarith
 
-/-- `T11`: Repaired worsening base lies in [1/2, 1]. -/
+/-- `T11`: Refined worsening base lies in [1/2, 1]. -/
 theorem worseBase_mem_Icc {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
     (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
     1 / 2 ≤ worseBase xi xj μ (xmax - xmin) ∧ worseBase xi xj μ (xmax - xmin) ≤ 1 := by
@@ -124,7 +124,7 @@ theorem util_ordering {d r : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1) (hr : 0 < r) :
   · exact (utilBase_bounds (by linarith) (by linarith) hr).2
 
 /--
-`T11`: Ordering and bounds of repaired U_wi, U_sq, U_bi.
+`T11`: Ordering and bounds of refined U_wi, U_sq, U_bi.
 Paraphrase: "-2 ≤ U_wi ≤ U_sq(r) ≤ U_bi ≤ 2."
 -/
 theorem util_better_worse_ordering {xmin xmax xi xj μ r : ℝ} (hspan : 0 < xmax - xmin)

@@ -567,7 +567,7 @@ theorem expectedUtility_pos_iff_gt_threshold {Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ
     0 < expectedUtility Sj P Q T Usi Ufi Usq Ubi Uwi ↔
       euProbThreshold Sj Q T Usi Ufi Usq Ubi Uwi < P := by
   sorry
-theorem phantom_challenge_of_prob_gt_one {Sj P_bad P_valid Q T Usi Ufi Usq Ubi Uwi ej : ℝ}
+theorem challenge_of_prob_gt_one {Sj P_bad P_valid Q T Usi Ufi Usq Ubi Uwi ej : ℝ}
     (hSj : 0 < Sj) (hU : Ufi < Usi)
     (hno : expectedUtility Sj 1 Q T Usi Ufi Usq Ubi Uwi ≤ 0)
     (hvalid : P_valid ≤ 1)

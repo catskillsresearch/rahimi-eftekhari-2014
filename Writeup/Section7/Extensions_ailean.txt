@@ -1,14 +1,14 @@
-**Alignment notes.** Extension beyond the paper. Every declaration in this file is new; no definition or theorem of the earlier modules is changed. Each robust variant has an explicit fallback and agrees with the original or repaired definition whenever that definition is well-defined and its inputs are in range; its range properties hold with no hypotheses.
+**Alignment notes.** Extension beyond the paper. Every declaration in this file is new; no definition or theorem of the earlier modules is changed. Each robust variant has an explicit fallback and agrees with the original or refined definition whenever that definition is well-defined and its inputs are in range; its range properties hold with no hypotheses.
 
-**Definition** (`absSupportSum`). The sum of absolute net supports $A(i, j) = \sum_k |a_k(i, j)|$, the denominator of the repaired success probability.
+**Definition** (`absSupportSum`). The sum of absolute net supports $A(i, j) = \sum_k |a_k(i, j)|$, the denominator of the refined success probability.
 
 **Theorem** (`absSupportSum_nonneg`). For every profile and all players $i, j$, $0 \le A(i, j)$.
 
 **Theorem** (`absSupportSum_symm`). For every profile and all players $i, j$, $A(j, i) = A(i, j)$.
 
-**Definition** (`probSuccessRobust`). Extension beyond the paper. The robust success probability: $P_{\mathrm{rep}}(i, j)$ if $A(i, j) \ne 0$, and $1/2$ if $A(i, j) = 0$.
+**Definition** (`probSuccessRobust`). Extension beyond the paper. The robust success probability: $P_{\mathrm{ref}}(i, j)$ if $A(i, j) \ne 0$, and $1/2$ if $A(i, j) = 0$.
 
-**Theorem** (`probSuccessRobust_eq_probSuccess`). Extension beyond the paper. If $0 < A(i, j)$, then $P_{\mathrm{rob}}(i, j) = P_{\mathrm{rep}}(i, j)$.
+**Theorem** (`probSuccessRobust_eq_probSuccess`). Extension beyond the paper. If $0 < A(i, j)$, then $P_{\mathrm{rob}}(i, j) = P_{\mathrm{ref}}(i, j)$.
 
 **Theorem** (`probSuccessRobust_zero_denom`). Extension beyond the paper. If $A(i, j) = 0$, then $P_{\mathrm{rob}}(i, j) = 1/2$.
 
@@ -114,9 +114,9 @@
 
 **Theorem** (`clampProb_eq_self`). If $0 \le x \le 1$, then $\operatorname{clampProb}(x) = x$.
 
-**Definition** (`probStatusQuoRobust`). Extension beyond the paper. The robust status-quo probability: the repaired product with every $S_k$ and $P_k$ clamped to $[0, 1]$.
+**Definition** (`probStatusQuoRobust`). Extension beyond the paper. The robust status-quo probability: the refined product with every $S_k$ and $P_k$ clamped to $[0, 1]$.
 
-**Theorem** (`probStatusQuoRobust_eq_probStatusQuo`). Extension beyond the paper. If $S_k, P_k \in [0, 1]$ for all third parties, the robust status-quo probability equals the repaired one.
+**Theorem** (`probStatusQuoRobust_eq_probStatusQuo`). Extension beyond the paper. If $S_k, P_k \in [0, 1]$ for all third parties, the robust status-quo probability equals the refined one.
 
 **Theorem** (`probStatusQuoRobust_mem_Icc`). Extension beyond the paper. For all inputs, the robust status-quo probability lies in $[0, 1]$.
 
@@ -142,9 +142,9 @@
 
 **Definition** (`utilStatusQuoRobust`). Extension beyond the paper. The robust status-quo utility, the robust utility map at base $1/2$.
 
-**Definition** (`betterBaseRobust`). Extension beyond the paper. The robust improvement base: $1/2$ if the span is not positive; otherwise the repaired base clamped to $[0, 1/2]$.
+**Definition** (`betterBaseRobust`). Extension beyond the paper. The robust improvement base: $1/2$ if the span is not positive; otherwise the refined base clamped to $[0, 1/2]$.
 
-**Definition** (`worseBaseRobust`). Extension beyond the paper. The robust worsening base: $1/2$ if the span is not positive; otherwise the repaired base clamped to $[1/2, 1]$.
+**Definition** (`worseBaseRobust`). Extension beyond the paper. The robust worsening base: $1/2$ if the span is not positive; otherwise the refined base clamped to $[1/2, 1]$.
 
 **Definition** (`utilBetterRobust`). Extension beyond the paper. The robust improvement utility, the robust utility map at the robust improvement base.
 
@@ -154,9 +154,9 @@
 
 **Theorem** (`worseBaseRobust_mem`). Extension beyond the paper. The robust worsening base lies in $[0, 1]$ for all inputs.
 
-**Theorem** (`betterBaseRobust_eq_betterBase`). Extension beyond the paper. Under the hypotheses of T11, the robust improvement base equals the repaired improvement base.
+**Theorem** (`betterBaseRobust_eq_betterBase`). Extension beyond the paper. Under the hypotheses of T11, the robust improvement base equals the refined improvement base.
 
-**Theorem** (`worseBaseRobust_eq_worseBase`). Extension beyond the paper. Under the hypotheses of T11, the robust worsening base equals the repaired worsening base.
+**Theorem** (`worseBaseRobust_eq_worseBase`). Extension beyond the paper. Under the hypotheses of T11, the robust worsening base equals the refined worsening base.
 
 **Theorem** (`utilSuccessRobust_eq`). Extension beyond the paper. If $d \in [0, 1]$ and $r \in [1/2, 2]$, the robust success utility equals $U_{si}$.
 
@@ -202,7 +202,7 @@
 
 **Theorem** (`absSupportSum_emptyProfile`). Extension beyond the paper. On the empty profile, $A(i, j) = 0$.
 
-**Theorem** (`probSuccess_emptyProfile`). Extension beyond the paper. On the empty profile, the repaired success probability is $0$ in both directions.
+**Theorem** (`probSuccess_emptyProfile`). Extension beyond the paper. On the empty profile, the refined success probability is $0$ in both directions.
 
 **Theorem** (`probSuccessRobust_emptyProfile`). Extension beyond the paper. On the empty profile, the robust success probability is $1/2$ in both directions.
 

@@ -43,7 +43,7 @@ def isWeightedMedianQ (ps : List PlayerQ) (μ : ℚ) : Prop :=
 instance (ps : List PlayerQ) (μ : ℚ) : Decidable (isWeightedMedianQ ps μ) :=
   inferInstanceAs (Decidable (_ ∧ _))
 
-/-- Repaired Eq. (4) probability of success P_rep(x_i, x_j) on a rational player list. -/
+/-- Refined Eq. (4) probability of success P_ref(x_i, x_j) on a rational player list. -/
 def probSuccessQ (ps : List PlayerQ) (xi xj : ℚ) : ℚ :=
   let nets := ps.map (fun p => p.weight * (|p.pos - xj| - |p.pos - xi|))
   ((nets.filter (fun a => decide (0 < a))).sum) / ((nets.map abs).sum)
@@ -132,7 +132,7 @@ theorem cs2_median_is_seven : isWeightedMedianQ cs2Table3 7 := by
   rw [cs2_totalWeight]
   norm_num [leftWeightQ, rightWeightQ, PlayerQ.weight, cs2Table3]
 
-/-- `E2`: Repaired Eq. (4) win probability for UK (pos 10) vs Germany (pos 4) is 42/73. -/
+/-- `E2`: Refined Eq. (4) win probability for UK (pos 10) vs Germany (pos 4) is 42/73. -/
 theorem cs2_probSuccess_UK_vs_Germany : probSuccessQ cs2Table3 10 4 = 42 / 73 := by
   norm_num [probSuccessQ, PlayerQ.weight, cs2Table3]
 

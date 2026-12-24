@@ -77,10 +77,10 @@ For any finite nonempty set of players with nonnegative weights $w_k \ge 0$, the
 
 ## 2. Transition Probabilities (`Preana/Probabilities.lean`)
 
-### D4. Probability of Success $P$ (Printed vs. Repaired Eq. 4)
+### D4. Probability of Success $P$ (Printed vs. Refined Eq. 4)
 Let $a_k(i, j) = c_k s_k (|x_k - x_j| - |x_k - x_i|)$ be player $k$'s net support for $i$ over $j$.
 - **Printed formula:** $P_{\mathrm{printed}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} a_k}$.
-- **Repaired formula:** $P_{\mathrm{rep}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} |a_k|}$.
+- **Refined formula:** $P_{\mathrm{ref}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} |a_k|}$.
 
 - **Outcome:** Formalized (`Preana.probSuccessPrinted`, `Preana.probSuccess`).
 
@@ -92,17 +92,17 @@ The paper claims the printed formula $P_{\mathrm{printed}}(i, j)$ always lies in
 
 - **Outcome:** Counterexample proved (`Preana.probSuccessPrinted_gt_one_counterexample`, `Preana.probSuccessPrinted_neg_counterexample`, `Preana.probSuccessPrinted_zero_denom_counterexample`).
 
-### T6. Repaired Probability of Success Bounds and Complementarity
-With absolute values in the denominator, $P_{\mathrm{rep}}(i, j) \in [0, 1]$ for every profile, including when the denominator $\sum_k |a_k(i, j)|$ is zero. Moreover, whenever $\sum_k |a_k(i, j)| > 0$, $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$.
+### T6. Refined Probability of Success Bounds and Complementarity
+With absolute values in the denominator, $P_{\mathrm{ref}}(i, j) \in [0, 1]$ for every profile, including when the denominator $\sum_k |a_k(i, j)|$ is zero. Moreover, whenever $\sum_k |a_k(i, j)| > 0$, $P_{\mathrm{ref}}(i, j) + P_{\mathrm{ref}}(j, i) = 1$.
 
-Zero-denominator convention: when $\sum_k |a_k(i, j)| = 0$, which happens for distinct players with the same position or when all voting weights are zero, the mathematical quotient is undefined. Lean's totalized division returns $0$ for both $P_{\mathrm{rep}}(i, j)$ and $P_{\mathrm{rep}}(j, i)$, so the range bound $[0, 1]$ holds there but $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 0$. Complementarity $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$ requires the positive-denominator hypothesis $\sum_k |a_k(i, j)| > 0$.
+Zero-denominator convention: when $\sum_k |a_k(i, j)| = 0$, which happens for distinct players with the same position or when all voting weights are zero, the mathematical quotient is undefined. Lean's totalized division returns $0$ for both $P_{\mathrm{ref}}(i, j)$ and $P_{\mathrm{ref}}(j, i)$, so the range bound $[0, 1]$ holds there but $P_{\mathrm{ref}}(i, j) + P_{\mathrm{ref}}(j, i) = 0$. Complementarity $P_{\mathrm{ref}}(i, j) + P_{\mathrm{ref}}(j, i) = 1$ requires the positive-denominator hypothesis $\sum_k |a_k(i, j)| > 0$.
 
-- **Outcome:** Repaired and proved (`Preana.probSuccess_mem_Icc`, `Preana.probSuccess_add_symm`).
+- **Outcome:** Refined and proved (`Preana.probSuccess_mem_Icc`, `Preana.probSuccess_add_symm`).
 
-### D5. Probability of Status Quo $Q$ (Printed vs. Repaired Section 2.5)
+### D5. Probability of Status Quo $Q$ (Printed vs. Refined Section 2.5)
 Given saliences $S_k \in [0, 1]$ and win probabilities $P_k \in [0, 1]$ against third parties $k \notin \{i, j\}$:
 - **Printed formula:** $Q_{\mathrm{printed}}(i, j) = \prod_{k \neq i,\, k \neq j} (P_k + (1 - S_k))$.
-- **Repaired formula:** $Q_{\mathrm{rep}}(i, j) = \prod_{k \neq i,\, k \neq j} (S_k P_k + (1 - S_k))$.
+- **Refined formula:** $Q_{\mathrm{ref}}(i, j) = \prod_{k \neq i,\, k \neq j} (S_k P_k + (1 - S_k))$.
 
 - **Outcome:** Formalized (`Preana.probStatusQuoPrinted`, `Preana.probStatusQuo`).
 
@@ -111,10 +111,10 @@ The printed formula $Q_{\mathrm{printed}}$ is not bounded by $1$ even when all $
 
 - **Outcome:** Counterexample proved (`Preana.probStatusQuoPrinted_gt_one_counterexample`).
 
-### T8. Repaired Probability of Status Quo Lies in $[0, 1]$
-If $S_k \in [0, 1]$ and $P_k \in [0, 1]$ for every $k \notin \{i, j\}$, then $0 \le Q_{\mathrm{rep}}(i, j) \le 1$.
+### T8. Refined Probability of Status Quo Lies in $[0, 1]$
+If $S_k \in [0, 1]$ and $P_k \in [0, 1]$ for every $k \notin \{i, j\}$, then $0 \le Q_{\mathrm{ref}}(i, j) \le 1$.
 
-- **Outcome:** Repaired and proved (`Preana.probStatusQuo_mem_Icc`).
+- **Outcome:** Refined and proved (`Preana.probStatusQuo_mem_Icc`).
 
 ### D6. Probability of Positive Change $T$ (Section 2.6)
 When player $i$ does not challenge player $j$ and $j$ moves toward the median voter $\mu$, $T(x_i, x_j, \mu) = 1$ if $(x_i - x_j)(\mu - x_j) > 0$ (i.e., $x_i$ and $\mu$ lie on the same side of $x_j$) and $T(x_i, x_j, \mu) = 0$ otherwise.
@@ -138,9 +138,9 @@ For normalized distance $d = |x_i - x_j| / \Delta \in [0, 1]$ and positive risk/
 
 - **Outcome:** Formalized (`Preana.utilBase`, `Preana.utilSuccess`, `Preana.utilFail`, `Preana.utilStatusQuo`).
 
-### D8. Improvement/Worsening Utilities $U_{bi}, U_{wi}$ (Printed vs. Repaired)
+### D8. Improvement/Worsening Utilities $U_{bi}, U_{wi}$ (Printed vs. Refined)
 - **Printed base (p. 1112):** $b_{\mathrm{printed}}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| \cdot |x_i - x_j|}{\Delta}$.
-- **Repaired dimensionless base:** $b_{bi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, $b_{wi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} + \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, with $U_{bi} = u(b_{bi}, r)$ and $U_{wi} = u(b_{wi}, r)$.
+- **Refined dimensionless base:** $b_{bi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, $b_{wi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} + \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, with $U_{bi} = u(b_{bi}, r)$ and $U_{wi} = u(b_{wi}, r)$.
 
 - **Outcome:** Formalized (`Preana.betterBasePrinted`, `Preana.utilBetter`, `Preana.utilWorse`).
 
@@ -149,13 +149,13 @@ Because the printed numerator multiplies $|x_i - \mu|$ and $|x_i - x_j|$ while d
 
 - **Outcome:** Counterexample proved (`Preana.betterBasePrinted_neg_counterexample`).
 
-### T11. Repaired Component Utility Bounds and Ordering
+### T11. Refined Component Utility Bounds and Ordering
 For any $r > 0$, $d \in [0, 1]$, and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$ with $\Delta = x_{\max} - x_{\min} > 0$:
 1. $b_{bi} \in [0, 1/2]$ and $b_{wi} \in [1/2, 1]$.
 2. $-2 \le U_{fi}(d, r) \le U_{sq}(r) \le U_{si}(d, r) \le 2$.
 3. $-2 \le U_{wi} \le U_{sq}(r) \le U_{bi} \le 2$.
 
-- **Outcome:** Repaired and proved (`Preana.betterBase_mem_Icc`, `Preana.worseBase_mem_Icc`, `Preana.util_ordering`, `Preana.util_better_worse_ordering`).
+- **Outcome:** Refined and proved (`Preana.betterBase_mem_Icc`, `Preana.worseBase_mem_Icc`, `Preana.util_ordering`, `Preana.util_better_worse_ordering`).
 
 ### T12. Monotonicity in Risk Exponent $r$ and Risk-Neutral Identities
 1. For any base $b \in [0, 1]$ and $0 < r_1 \le r_2$, $u(b, r_1) \le u(b, r_2)$ (confirming the paper's claim that component utilities increase with $r$).
@@ -269,8 +269,8 @@ Exact rational encoding of the 8-candidate election dataset from Table 4.
 All items in this section are **extensions beyond the paper**. They were added after the Palomar review, at the author's request to prove more and to guard the method against boundary cases. No existing definition or theorem was changed.
 
 ### X1. Robust Success Probability (Extension beyond the paper)
-Let $A(i,j) = \sum_k |a_k(i,j)|$. The robust success probability is $P_{\mathrm{rob}}(i,j) = P_{\mathrm{rep}}(i,j)$ if $A(i,j) > 0$, and $P_{\mathrm{rob}}(i,j) = 1/2$ if $A(i,j) = 0$. The fallback $1/2$ means "undecided". $A(i,j) = 0$ happens for distinct players with the same position and when all voting weights are zero.
-- (a) $P_{\mathrm{rob}} = P_{\mathrm{rep}}$ whenever $A(i,j) > 0$.
+Let $A(i,j) = \sum_k |a_k(i,j)|$. The robust success probability is $P_{\mathrm{rob}}(i,j) = P_{\mathrm{ref}}(i,j)$ if $A(i,j) > 0$, and $P_{\mathrm{rob}}(i,j) = 1/2$ if $A(i,j) = 0$. The fallback $1/2$ means "undecided". $A(i,j) = 0$ happens for distinct players with the same position and when all voting weights are zero.
+- (a) $P_{\mathrm{rob}} = P_{\mathrm{ref}}$ whenever $A(i,j) > 0$.
 - (b) $P_{\mathrm{rob}}(i,j) \in [0, 1]$ and $P_{\mathrm{rob}}(i,j) + P_{\mathrm{rob}}(j,i) = 1$ for every profile, with no hypothesis.
 
 - **Outcome:** Extension beyond the paper. Formalized and proved (`Preana.probSuccessRobust`, `Preana.probSuccessRobust_eq_probSuccess`, `Preana.probSuccessRobust_mem_Icc`, `Preana.probSuccessRobust_add_symm`).
@@ -310,12 +310,12 @@ The perceived expected utility is the expected-utility formula with $U_{si}$, $U
 ### X6. Other Robust Guards and the Robust Pipeline (Extension beyond the paper)
 - Robust risk score: $0$ (risk neutral) when $S_{\max} \le S_{\min}$; otherwise the Eq. 5 score clamped to $[-1, 1]$. It lies in $[-1, 1]$ for all inputs.
 - Robust risk factor: Eq. 6 applied to its argument clamped to $[-1, 1]$. It lies in $[1/2, 2]$ for all inputs.
-- Robust status-quo probability: the repaired product with each $S_k$ and $P_k$ clamped to $[0, 1]$. It lies in $[0, 1]$ for all inputs.
+- Robust status-quo probability: the refined product with each $S_k$ and $P_k$ clamped to $[0, 1]$. It lies in $[0, 1]$ for all inputs.
 - Robust normalized distance: $0$ when the span is not positive; otherwise $|x_i - x_j|/\operatorname{span}$ clamped to $[0, 1]$.
 - Robust utility map: base clamped to $[0, 1]$ and exponent clamped to $[1/2, 2]$. Robust improvement and worsening bases: $1/2$ when the span is not positive; otherwise clamped to $[0, 1/2]$ and $[1/2, 1]$. All robust component utilities lie in $[-2, 2]$ for all inputs.
 - Robust expected utility: the formula with salience, probabilities and component utilities clamped to their ranges. It lies in $[-4, 4]$ for all inputs.
 - Robust pipeline: salience of $j$ clamped, robust $P$, robust $Q$, $T$, robust normalized distance, robust component utilities, then the expected-utility formula. It lies in $[-4, 4]$ for every profile, span, parameter functions, players, median and exponent, with no hypotheses.
-- Each robust variant agrees with the original or repaired definition whenever that definition is well-defined and its inputs are in range.
+- Each robust variant agrees with the original or refined definition whenever that definition is well-defined and its inputs are in range.
 
 - **Outcome:** Extension beyond the paper. Formalized and proved (`Preana.riskScoreRobust`, `Preana.riskFactorRobust`, `Preana.probStatusQuoRobust`, `Preana.normDistRobust`, `Preana.utilBaseRobust`, `Preana.expectedUtilityRobust_bounds`, `Preana.robustPipelineEU_bounds`).
 
@@ -333,7 +333,7 @@ The perceived expected utility is the expected-utility formula with $U_{si}$, $U
 Evaluating Preana's six-sector scenario classification (Section 2.7, Figure 3) with the printed Eq. (4) win probability versus the refined $\sum_k |a_k|$ variant yields:
 - **Sign-flip invariance**: flipping the sign of $e_i$ strictly across $0$ changes the selected scenario for every opponent utility $e_j$ (`classifyScenario_ne_of_sign_flip`).
 - **Exact threshold characterization**: for $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0 \iff P > P^*$ where $P^* = -E(U)(0) / (S_j (U_{si} - U_{fi}))$ (`expectedUtility_pos_iff_gt_threshold`).
-- **Out-of-range challenge theorem**: whenever $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, any out-of-range $P_{\text{bad}} > P^*$ yields $E(U)(P_{\text{bad}}) > 0$ and selects a different scenario from every valid $P \in [0, 1]$ (`phantom_challenge_of_prob_gt_one`).
+- **Out-of-range challenge theorem**: whenever $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, any out-of-range $P_{\text{bad}} > P^*$ yields $E(U)(P_{\text{bad}}) > 0$ and selects a different scenario from every valid $P \in [0, 1]$ (`challenge_of_prob_gt_one`).
 - **Mixed support**: whenever both positive and negative support sums are nonzero and unequal, the printed Eq. (4) formula exceeds $1$ in one direction and is negative in the other, while the refined formula stays in $(1/2, 1)$ (`probSuccessPrinted_out_of_unit_of_mixed_support`).
 - **Case-study scenario flips**: at $Q = 1, r = 1$, in Case Study 2 (Belgium vs France) the printed Eq. (4) probabilities $341/5$ and $-336/5$ select `jAcquiesces` whereas the refined probabilities $341/677$ and $336/677$ select `conflict` (`cs2_belgium_france_scenario_flip`); in Case Study 3 (Ghalibaf vs Jalili) the printed formula selects `jAcquiesces` whereas the refined probabilities $2285/2701$ and $416/2701$ select `compromise` (`cs3_ghalibaf_jalili_scenario_flip`).
 

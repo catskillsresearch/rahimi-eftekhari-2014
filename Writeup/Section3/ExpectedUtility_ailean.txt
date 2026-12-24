@@ -1,4 +1,4 @@
-**Alignment notes.** Utilities use Mathlib's real power $b \,\hat{}$ $r$. The printed improvement base (`betterBasePrinted`) and the repaired bases (`betterBase`, `worseBase`) are separate definitions; the bounds in T11 are stated for the repaired bases with $\operatorname{span} = x_{\max} - x_{\min}$ and all three positions in $[x_{\min}, x_{\max}]$. The expected utility takes its nine inputs as plain real arguments, so its properties do not depend on how $P$, $Q$, $T$, or the component utilities are computed. Substituting the perceived exponent $r_{ji}$ of Eq. 3 is a way of using this generic formula, left to the caller.
+**Alignment notes.** Utilities use Mathlib's real power $b \,\hat{}$ $r$. The printed improvement base (`betterBasePrinted`) and the refined bases (`betterBase`, `worseBase`) are separate definitions; the bounds in T11 are stated for the refined bases with $\operatorname{span} = x_{\max} - x_{\min}$ and all three positions in $[x_{\min}, x_{\max}]$. The expected utility takes its nine inputs as plain real arguments, so its properties do not depend on how $P$, $Q$, $T$, or the component utilities are computed. Substituting the perceived exponent $r_{ji}$ of Eq. 3 is a way of using this generic formula, left to the caller.
 
 **Definition** (`utilBase`). The component utility map $u(b, r) = 2 - 4 b^{r}$, using the real power.
 
@@ -10,13 +10,13 @@
 
 **Definition** (`betterBasePrinted`). The printed base of the improvement utility, $b_{\mathrm{printed}}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 - \tfrac14 \, (|x_i - \mu| \cdot |x_i - x_j|) / \operatorname{span}$.
 
-**Definition** (`betterBase`). The repaired base of the improvement utility, $b_{bi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 - \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
+**Definition** (`betterBase`). The refined base of the improvement utility, $b_{bi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 - \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
 
-**Definition** (`worseBase`). The repaired base of the worsening utility, $b_{wi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 + \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
+**Definition** (`worseBase`). The refined base of the worsening utility, $b_{wi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 + \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
 
-**Definition** (`utilBetter`). The repaired improvement utility $U_{bi} = u(b_{bi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
+**Definition** (`utilBetter`). The refined improvement utility $U_{bi} = u(b_{bi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
 
-**Definition** (`utilWorse`). The repaired worsening utility $U_{wi} = u(b_{wi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
+**Definition** (`utilWorse`). The refined worsening utility $U_{wi} = u(b_{wi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
 
 **Theorem** (`betterBasePrinted_neg_counterexample`). $b_{\mathrm{printed}}(0, 4, 4, 4) = -\tfrac12$ and $b_{\mathrm{printed}}(0, 4, 4, 4) < 0$.
 
@@ -30,7 +30,7 @@
 
 **Theorem** (`util_ordering`). If $0 \le d$, $d \le 1$, and $0 < r$, then $-2 \le U_{fi}(d, r)$, $U_{fi}(d, r) \le U_{sq}(r)$, $U_{sq}(r) \le U_{si}(d, r)$, and $U_{si}(d, r) \le 2$.
 
-**Theorem** (`util_better_worse_ordering`). If $0 < x_{\max} - x_{\min}$, $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$, and $0 < r$, then, writing $\Delta = x_{\max} - x_{\min}$, $-2 \le U_{wi}$, $U_{wi} \le U_{sq}(r)$, $U_{sq}(r) \le U_{bi}$, and $U_{bi} \le 2$, where $U_{bi}$ and $U_{wi}$ are the repaired utilities at $(x_i, x_j, \mu, \Delta, r)$.
+**Theorem** (`util_better_worse_ordering`). If $0 < x_{\max} - x_{\min}$, $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$, and $0 < r$, then, writing $\Delta = x_{\max} - x_{\min}$, $-2 \le U_{wi}$, $U_{wi} \le U_{sq}(r)$, $U_{sq}(r) \le U_{bi}$, and $U_{bi} \le 2$, where $U_{bi}$ and $U_{wi}$ are the refined utilities at $(x_i, x_j, \mu, \Delta, r)$.
 
 **Theorem** (`utilBase_mono_r`). If $0 \le b$, $b \le 1$, $0 < r_1$, and $r_1 \le r_2$, then $u(b, r_1) \le u(b, r_2)$.
 
