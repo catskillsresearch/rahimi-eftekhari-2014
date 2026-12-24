@@ -1,0 +1,43 @@
+**Alignment notes.** A profile bundles positions, capabilities, and saliences as functions $\operatorname{Fin} n \to \mathbb{R}$ together with the proofs $c_i \ge 0$, $s_i \ge 0$, and $s_i \le 1$; weights $w_i = c_i s_i$ are therefore nonnegative. The issue span $\Delta$ is an explicit parameter `span` of `pairwiseVote` and `totalSupport`, not computed from the profile. The weighted median is defined for an arbitrary real $\mu$, not only at player positions, and `IsCondorcetWinner` quantifies over every real alternative $y$.
+
+**Structure** (`Profile`). A stakeholder profile with $n$ players: functions $\operatorname{pos}, \operatorname{cap}, \operatorname{sal} : \operatorname{Fin} n \to \mathbb{R}$ giving each player's position $x_i$, capability $c_i$, and salience $s_i$, together with proofs that $0 \le c_i$, $0 \le s_i$, and $s_i \le 1$ for every $i$.
+
+**Definition** (`Profile.weight`). The effective voting weight of player $i$ in a profile $p$: $w_i = c_i s_i$.
+
+**Theorem** (`Profile.weight_nonneg`). For every profile $p$ and every player $i$, $0 \le w_i$.
+
+**Definition** (`Profile.totalWeight`). The total voting weight $W = \sum_{i} w_i$ of a profile.
+
+**Theorem** (`Profile.totalWeight_nonneg`). For every profile $p$, $0 \le W$.
+
+**Definition** (`weightedL1`). The weighted $L^1$ distance of a real position $y$ from the players' positions: $\sum_k w_k \, |x_k - y|$.
+
+**Definition** (`unnormPairwiseVote`). The unnormalized pairwise vote for position $y$ over position $z$: $\tilde{v}(y, z) = \sum_k w_k \, (|x_k - z| - |x_k - y|)$.
+
+**Definition** (`pairwiseVote`). The pairwise vote of player $j$ over player $m$ (Eq. 1): $v^{jm} = \tilde{v}(x_j, x_m) / \operatorname{span}$, where $\operatorname{span}$ is the span parameter $\Delta$.
+
+**Definition** (`totalSupport`). The total support of player $j$: $\operatorname{TotalSupport}(j) = \sum_m v^{jm}$, summing over all players $m$, including $m = j$.
+
+**Definition** (`IsWeightedMedian`). A real number $\mu$ is a weighted median of the profile if $\sum_{k : x_k \le \mu} w_k \ge W/2$ and $\sum_{k : \mu \le x_k} w_k \ge W/2$.
+
+**Definition** (`IsCondorcetWinner`). A real number $\mu$ is a Condorcet winner under linear-distance voting if $0 \le \tilde{v}(\mu, y)$ for every real $y$.
+
+**Theorem** (`unnormPairwiseVote_antisymm`). For every profile and all real $y, z$, $\tilde{v}(y, z) = -\tilde{v}(z, y)$.
+
+**Theorem** (`pairwiseVote_antisymm`). For every profile, every span parameter, and all players $j, m$, $v^{jm} = -v^{mj}$.
+
+**Theorem** (`pairwiseVote_self`). For every profile, every span parameter, and every player $j$, $v^{jj} = 0$.
+
+**Theorem** (`unnormPairwiseVote_eq_sub_weightedL1`). For every profile and all real $y, z$, $\tilde{v}(y, z) = L_1(z) - L_1(y)$, where $L_1$ is the weighted $L^1$ distance.
+
+**Theorem** (`totalSupport_eq`). For every profile, span parameter, and player $j$, $\operatorname{TotalSupport}(j) = \bigl(\sum_m L_1(x_m) - n \, L_1(x_j)\bigr) / \operatorname{span}$.
+
+**Theorem** (`totalSupport_le_iff_weightedL1_ge`). If $0 < n$ and $0 < \operatorname{span}$, then for all players $j_1, j_2$, $\operatorname{TotalSupport}(j_1) \le \operatorname{TotalSupport}(j_2)$ if and only if $L_1(x_{j_2}) \le L_1(x_{j_1})$.
+
+**Theorem** (`weightedMedian_isCondorcetWinner`). If $\mu \in \mathbb{R}$ is a weighted median of the profile, then $\mu$ is a Condorcet winner: $0 \le \tilde{v}(\mu, y)$ for every real $y$.
+
+**Theorem** (`weightedMedian_minimizes_L1`). If $\mu \in \mathbb{R}$ is a weighted median of the profile, then $L_1(\mu) \le L_1(y)$ for every real $y$.
+
+**Theorem** (`weightedMedian_maximizes_totalSupport`). If $0 < n$, $0 < \operatorname{span}$, and the position $x_j$ of player $j$ is a weighted median, then $\operatorname{TotalSupport}(m) \le \operatorname{TotalSupport}(j)$ for every player $m$.
+
+**Theorem** (`exists_weightedMedian_player`). If $0 < n$, then there exists a player $j$ whose position $x_j$ is a weighted median of the profile.

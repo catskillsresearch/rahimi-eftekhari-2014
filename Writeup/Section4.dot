@@ -1,0 +1,34 @@
+digraph Section4 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", pack=true, packmode="array_u3", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "riskScore" [label="D11: Risk score R (Eq. 5)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "riskFactor" [label="D12: Risk factor r (Eq. 6)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "riskScore_mem_Icc" [label="T14: R in [-1,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "riskFactor_mem_Icc" [label="T14: r in [1/2,2]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "riskFactor_strictAntiOn" [label="T14: r decreasing", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "riskFactor_neg" [label="T14: r(-R) = 1/r(R)", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "learnDelta" [label="D13: Learning increments", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "updateLearn" [label="D13: Learning update", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "updateRisk" [label="D14: RL risk update (Eq.\n7)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "updateRisk_gt_of_pos" [label="T15: Positive L raises r", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "updateRisk_lt_of_neg" [label="T15: Negative L lowers r", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "updateRisk_default_escapes_below_half" [label="T15: 0.49 < 1/2", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "updateRisk_escapes_below_zero" [label="T15: Escapes below 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "updateRisk_escapes_above_two" [label="T15: Escapes above 2", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+
+  "riskScore" -> "riskScore_mem_Icc";
+  "riskFactor" -> "riskFactor_mem_Icc";
+  "riskFactor" -> "riskFactor_strictAntiOn";
+  "riskFactor" -> "riskFactor_neg";
+  "learnDelta" -> "updateLearn";
+  "updateRisk" -> "updateRisk_gt_of_pos";
+  "updateRisk" -> "updateRisk_lt_of_neg";
+  "updateRisk" -> "updateRisk_default_escapes_below_half";
+  "updateRisk" -> "updateRisk_escapes_below_zero";
+  "updateRisk" -> "updateRisk_escapes_above_two";
+}

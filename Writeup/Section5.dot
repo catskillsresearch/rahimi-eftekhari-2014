@@ -1,0 +1,86 @@
+digraph Section5 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", pack=true, packmode="array_u3", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "PlayerQ" [label="Rational player record", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "PlayerQ.weight" [label="Rational weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "totalWeightQ" [label="Total weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "leftWeightQ" [label="Left cumulative weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "rightWeightQ" [label="Right cumulative weight", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "isWeightedMedianQ" [label="Rational weighted median", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "probSuccessQ" [label="Rational repaired P", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "cs1Table1" [label="E1: Oil data (Table 1)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "cs1Table2" [label="E1: Oil data (Table 2)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "cs1_totalWeight" [label="E1: W = 4181/400", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs1_median_is_business" [label="E1: Median 13.75", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs1_table2_median_is_business" [label="E1: Table 2 median 13.75", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs1_military_discrepancy" [label="E1: MILITARY 14.10 vs\n14.00", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs2Table3" [label="E2: EU emissions data", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "cs2_median_is_seven" [label="E2: Median 7", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs2_probSuccess_UK_vs_Germany" [label="E2: P = 42/73", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "cs3Table4" [label="E3: Iran 2013 data", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "cs3_median_is_five" [label="E3: Median 5", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+
+  "PlayerQ" -> "PlayerQ.weight";
+  "PlayerQ" -> "totalWeightQ";
+  "PlayerQ.weight" -> "totalWeightQ";
+  "PlayerQ" -> "leftWeightQ";
+  "PlayerQ.weight" -> "leftWeightQ";
+  "PlayerQ" -> "rightWeightQ";
+  "PlayerQ.weight" -> "rightWeightQ";
+  "PlayerQ" -> "isWeightedMedianQ";
+  "totalWeightQ" -> "isWeightedMedianQ";
+  "leftWeightQ" -> "isWeightedMedianQ";
+  "rightWeightQ" -> "isWeightedMedianQ";
+  "PlayerQ" -> "probSuccessQ";
+  "PlayerQ.weight" -> "probSuccessQ";
+  "PlayerQ" -> "cs1Table1";
+  "PlayerQ" -> "cs1Table2";
+  "PlayerQ.weight" -> "cs1Table2";
+  "cs1Table1" -> "cs1Table2";
+  "PlayerQ" -> "cs1_totalWeight";
+  "PlayerQ.weight" -> "cs1_totalWeight";
+  "totalWeightQ" -> "cs1_totalWeight";
+  "cs1Table1" -> "cs1_totalWeight";
+  "PlayerQ" -> "cs1_median_is_business";
+  "PlayerQ.weight" -> "cs1_median_is_business";
+  "leftWeightQ" -> "cs1_median_is_business";
+  "rightWeightQ" -> "cs1_median_is_business";
+  "isWeightedMedianQ" -> "cs1_median_is_business";
+  "cs1Table1" -> "cs1_median_is_business";
+  "cs1_totalWeight" -> "cs1_median_is_business";
+  "PlayerQ" -> "cs1_table2_median_is_business";
+  "PlayerQ.weight" -> "cs1_table2_median_is_business";
+  "totalWeightQ" -> "cs1_table2_median_is_business";
+  "leftWeightQ" -> "cs1_table2_median_is_business";
+  "rightWeightQ" -> "cs1_table2_median_is_business";
+  "isWeightedMedianQ" -> "cs1_table2_median_is_business";
+  "cs1Table1" -> "cs1_table2_median_is_business";
+  "cs1Table2" -> "cs1_table2_median_is_business";
+  "cs1Table1" -> "cs1_military_discrepancy";
+  "cs1Table2" -> "cs1_military_discrepancy";
+  "PlayerQ" -> "cs2Table3";
+  "PlayerQ.weight" -> "cs2Table3";
+  "PlayerQ" -> "cs2_median_is_seven";
+  "PlayerQ.weight" -> "cs2_median_is_seven";
+  "leftWeightQ" -> "cs2_median_is_seven";
+  "rightWeightQ" -> "cs2_median_is_seven";
+  "isWeightedMedianQ" -> "cs2_median_is_seven";
+  "cs2Table3" -> "cs2_median_is_seven";
+  "PlayerQ" -> "cs2_probSuccess_UK_vs_Germany";
+  "PlayerQ.weight" -> "cs2_probSuccess_UK_vs_Germany";
+  "probSuccessQ" -> "cs2_probSuccess_UK_vs_Germany";
+  "cs2Table3" -> "cs2_probSuccess_UK_vs_Germany";
+  "PlayerQ" -> "cs3Table4";
+  "PlayerQ.weight" -> "cs3Table4";
+  "PlayerQ" -> "cs3_median_is_five";
+  "PlayerQ.weight" -> "cs3_median_is_five";
+  "leftWeightQ" -> "cs3_median_is_five";
+  "rightWeightQ" -> "cs3_median_is_five";
+  "isWeightedMedianQ" -> "cs3_median_is_five";
+  "cs3Table4" -> "cs3_median_is_five";
+}

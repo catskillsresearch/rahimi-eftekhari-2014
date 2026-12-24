@@ -1,0 +1,481 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Preana (Eftekhari and Rahimi, Natural Science 2014) in Lean 4"
+  description: >-
+    A Lean 4 / Mathlib formalization of Zahra Eftekhari and Shahram Rahimi,
+    "Preana: Game Theory Based Prediction with Reinforcement Learning",
+    Natural Science 6(13) (2014), 1108-1121 (DOI 10.4236/ns.2014.613099).
+    The paper combines Bruce Bueno de Mesquita's expected-utility model of
+    negotiation with a reinforcement-learning risk update and Black's median
+    voter theorem. Formalized: stakeholder profiles, pairwise votes, total
+    support, weighted medians, a weighted form of Black's median voter
+    theorem, the success, status-quo and positive-change probabilities,
+    component and expected utilities, the six-sector offer scenario
+    classification, the risk score and risk factor, the learning update, and
+    exact rational checks of the three case-study inputs. Several printed
+    formulas are false as printed; each has a counterexample and a repaired,
+    proved version. Compared results (59): every theorem of the
+    Preana library. The Preana library and all compared Solution theorems are
+    sorry-free and declare no Lean axiom; all depend only on propext,
+    Classical.choice and Quot.sound. The only sorry proofs are the
+    59 statement stubs in Challenge.lean.
+  authors:
+    - "Lars Warren Ericson"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lars Warren Ericson"
+
+repository:
+  role: substantive-development
+
+# MSC codes proposed from the paper's subject (game-theoretic prediction,
+# expected utility, voting, reinforcement learning):
+# 91A35 decision theory for games, 91A80 applications of game theory,
+# 91B12 voting theory.
+classification:
+  arxiv: [cs.GT]
+  msc2020: ["91A35", "91A80", "91B12"]
+
+sources:
+  - title: "Preana: Game Theory Based Prediction with Reinforcement Learning"
+    authors: ["Zahra Eftekhari", "Shahram Rahimi"]
+    type: paper
+    year: 2014
+    journal: "Natural Science"
+    volume: "6"
+    pages: "1108-1121"
+    doi: "10.4236/ns.2014.613099"
+    relationship: formalizes
+    author_endorsement: other
+    note: "None of the paper's authors was contacted."
+  - title: "On the Rationale of Group Decision-making"
+    authors: ["Duncan Black"]
+    type: paper
+    year: 1948
+    journal: "Journal of Political Economy"
+    volume: "56"
+    pages: "23-34"
+    doi: "10.1086/256633"
+    relationship: background
+    note: "Median voter theorem; proved here in weighted form from the definitions."
+  - title: "The war trap revisited: A revised expected utility model"
+    authors: ["Bruce Bueno de Mesquita"]
+    type: paper
+    year: 1985
+    journal: "American Political Science Review"
+    relationship: background
+    note: "Expected-utility model underlying the paper; not formalized separately."
+
+status:
+  scope: >-
+    Every theorem of the Preana library is stated and proved, together with the
+    definitions it uses. Observations:
+    (1) T5: printed Eq. 4 success probability P refuted by three two-player counterexamples.
+    (2) T6: repaired P (absolute-value denominator) lies in [0, 1] and satisfies P(i, j) + P(j, i) = 1.
+    (3) T7: printed status-quo probability Q exceeds 1 in a three-player counterexample.
+    (4) T8: repaired Q lies in [0, 1].
+    (5) T10: printed improvement-utility base is negative at (0, 4, 4, 4).
+    (6) T11: repaired U_bi and U_wi bases bounded; utilities in [-2, 2] in the expected order.
+    (7) T15: Eq. 7 risk update unbounded; can leave [1/2, 2].
+    (8) E1: Table 1 lists MILITARY at 14.10, Table 2 at 14.00; median 13.75 either way.
+    (9) Multi-round case-study simulations not formalized; paper omits thresholds and movement rules.
+    (10) None of the paper's authors was contacted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Preana.Profile.weight_nonneg"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.Profile.totalWeight_nonneg"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.unnormPairwiseVote_antisymm"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.pairwiseVote_antisymm"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.pairwiseVote_self"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.unnormPairwiseVote_eq_sub_weightedL1"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.totalSupport_eq"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.totalSupport_le_iff_weightedL1_ge"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.weightedMedian_isCondorcetWinner"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.weightedMedian_minimizes_L1"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.weightedMedian_maximizes_totalSupport"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.exists_weightedMedian_player"
+      file: "Preana/Basic.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.netSupport_antisymm"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probSuccessPrinted_gt_one_counterexample"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probSuccessPrinted_neg_counterexample"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probSuccessPrinted_zero_denom_counterexample"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probSuccess_mem_Icc"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probSuccess_add_symm"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probStatusQuoPrinted_gt_one_counterexample"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probStatusQuo_mem_Icc"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probPositiveChange_zero_or_one"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.probPositiveChange_iff_closer"
+      file: "Preana/Probabilities.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.betterBasePrinted_neg_counterexample"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.betterBase_mem_Icc"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.worseBase_mem_Icc"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilBase_anti_b"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilBase_bounds"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.util_ordering"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.util_better_worse_ordering"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilBase_mono_r"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilStatusQuo_one"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilSuccess_one"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilFail_one"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.utilSuccess_add_utilFail_one"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.expectedUtility_self_statusQuo"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.expectedUtility_mono_P"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.classifyScenario_swap"
+      file: "Preana/ExpectedUtility.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskScore_mem_Icc"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_mem_Icc"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_neg_one"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_zero"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_one"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_strictAntiOn"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.riskFactor_neg"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_gt_of_pos"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_lt_of_neg"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_salience_zero"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_default_escapes_below_half"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_escapes_below_zero"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.updateRisk_escapes_above_two"
+      file: "Preana/RiskLearning.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs1_totalWeight"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs1_median_is_business"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs1_table2_median_is_business"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs1_military_discrepancy"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs2_totalWeight"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs2_median_is_seven"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs2_probSuccess_UK_vs_Germany"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs3_totalWeight"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Preana.cs3_median_is_five"
+      file: "Preana/CaseStudies.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Grok Bot"
+      framework: "Grok Bot"
+      role: >-
+        Source paraphrase, Lean 4 library, writeup, and Palomar packaging,
+        directed by Lars Warren Ericson.
+    - method: manual
+      models: []
+      role: >-
+        Lars Warren Ericson directed and reviewed the work.
+  notes: >-
+    See model-cards.md.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Lars Warren Ericson"
+  notes: >-
+    Reviewed by Lars Warren Ericson; not an independent external review. None
+    of the paper's authors was contacted. All theorems are checked by the Lean
+    kernel, and the compared theorems are checked against the Challenge
+    statements by Comparator.
+
+limitations:
+  - "None of the paper's authors was contacted."
+  - "Printed Eq. 4 P, printed Q, and the printed U_bi base are false as printed; repaired versions are proved."
+  - "The Eq. 7 risk update is not clamped to [1/2, 2]."
+  - "The multi-round case-study simulations are not formalized."
+  - >-
+    No copy of the paper and no verbatim quotation or excerpt from Eftekhari
+    and Rahimi (2014) (DOI 10.4236/ns.2014.613099) is included in this
+    repository; the paper is referenced by bibliographic citation. The
+    writeup's green boxes quote the AI paraphrase in source_paraphrase.md. All
+    original Lean code, scripts, writeup sources, and Preana.pdf in this
+    repository are original work licensed under Apache-2.0.

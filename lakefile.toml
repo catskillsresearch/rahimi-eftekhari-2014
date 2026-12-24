@@ -30,3 +30,10 @@ rev = "v4.36.0-rc2"
 [[lean_lib]]
 name = "Preana"
 globs = ["Preana", "Preana.+"]
+
+# Opt-in Palomar statement and solution modules: lake build Challenge Solution
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

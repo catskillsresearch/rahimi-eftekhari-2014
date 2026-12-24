@@ -1,0 +1,57 @@
+**Alignment notes.** Utilities use Mathlib's real power $b \,\hat{}$ $r$. The printed improvement base (`betterBasePrinted`) and the repaired bases (`betterBase`, `worseBase`) are separate definitions; the bounds in T11 are stated for the repaired bases with $\operatorname{span} = x_{\max} - x_{\min}$ and all three positions in $[x_{\min}, x_{\max}]$. The expected utility takes its nine inputs as plain real arguments, so its properties do not depend on how $P$, $Q$, $T$, or the component utilities are computed.
+
+**Definition** (`utilBase`). The component utility map $u(b, r) = 2 - 4 b^{r}$, using the real power.
+
+**Definition** (`utilSuccess`). The utility of success $U_{si}(d, r) = u(\tfrac12 - \tfrac12 d,\, r)$, where $d$ is the normalized distance.
+
+**Definition** (`utilFail`). The utility of failure $U_{fi}(d, r) = u(\tfrac12 + \tfrac12 d,\, r)$.
+
+**Definition** (`utilStatusQuo`). The status-quo utility $U_{sq}(r) = u(\tfrac12,\, r)$.
+
+**Definition** (`betterBasePrinted`). The printed base of the improvement utility, $b_{\mathrm{printed}}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 - \tfrac14 \, (|x_i - \mu| \cdot |x_i - x_j|) / \operatorname{span}$.
+
+**Definition** (`betterBase`). The repaired base of the improvement utility, $b_{bi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 - \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
+
+**Definition** (`worseBase`). The repaired base of the worsening utility, $b_{wi}(x_i, x_j, \mu, \operatorname{span})$, equals $\tfrac12 + \tfrac14 \, (|x_i - \mu| + |x_i - x_j|) / \operatorname{span}$.
+
+**Definition** (`utilBetter`). The repaired improvement utility $U_{bi} = u(b_{bi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
+
+**Definition** (`utilWorse`). The repaired worsening utility $U_{wi} = u(b_{wi}(x_i, x_j, \mu, \operatorname{span}),\, r)$.
+
+**Theorem** (`betterBasePrinted_neg_counterexample`). $b_{\mathrm{printed}}(0, 4, 4, 4) = -\tfrac12$ and $b_{\mathrm{printed}}(0, 4, 4, 4) < 0$.
+
+**Theorem** (`betterBase_mem_Icc`). If $0 < x_{\max} - x_{\min}$ and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$, then $0 \le b_{bi}(x_i, x_j, \mu, x_{\max} - x_{\min})$ and $b_{bi}(x_i, x_j, \mu, x_{\max} - x_{\min}) \le \tfrac12$.
+
+**Theorem** (`worseBase_mem_Icc`). If $0 < x_{\max} - x_{\min}$ and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$, then $\tfrac12 \le b_{wi}(x_i, x_j, \mu, x_{\max} - x_{\min})$ and $b_{wi}(x_i, x_j, \mu, x_{\max} - x_{\min}) \le 1$.
+
+**Theorem** (`utilBase_anti_b`). If $0 \le b_1$, $b_1 \le b_2$, and $0 < r$, then $u(b_2, r) \le u(b_1, r)$.
+
+**Theorem** (`utilBase_bounds`). If $0 \le b$, $b \le 1$, and $0 < r$, then $-2 \le u(b, r)$ and $u(b, r) \le 2$.
+
+**Theorem** (`util_ordering`). If $0 \le d$, $d \le 1$, and $0 < r$, then $-2 \le U_{fi}(d, r)$, $U_{fi}(d, r) \le U_{sq}(r)$, $U_{sq}(r) \le U_{si}(d, r)$, and $U_{si}(d, r) \le 2$.
+
+**Theorem** (`util_better_worse_ordering`). If $0 < x_{\max} - x_{\min}$, $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$, and $0 < r$, then, writing $\Delta = x_{\max} - x_{\min}$, $-2 \le U_{wi}$, $U_{wi} \le U_{sq}(r)$, $U_{sq}(r) \le U_{bi}$, and $U_{bi} \le 2$, where $U_{bi}$ and $U_{wi}$ are the repaired utilities at $(x_i, x_j, \mu, \Delta, r)$.
+
+**Theorem** (`utilBase_mono_r`). If $0 \le b$, $b \le 1$, $0 < r_1$, and $r_1 \le r_2$, then $u(b, r_1) \le u(b, r_2)$.
+
+**Theorem** (`utilStatusQuo_one`). $U_{sq}(1) = 0$.
+
+**Theorem** (`utilSuccess_one`). For every real $d$, $U_{si}(d, 1) = 2d$.
+
+**Theorem** (`utilFail_one`). For every real $d$, $U_{fi}(d, 1) = -(2d)$.
+
+**Theorem** (`utilSuccess_add_utilFail_one`). For every real $d$, $U_{si}(d, 1) + U_{fi}(d, 1) = 0$.
+
+**Definition** (`expectedUtility`). The game-tree expected utility (Eqs. 2-3): $E = S_j \bigl(P U_{si} + (1 - P) U_{fi}\bigr) + (1 - S_j) U_{si} - Q U_{sq} - (1 - Q)\bigl(T U_{bi} + (1 - T) U_{wi}\bigr)$.
+
+**Theorem** (`expectedUtility_self_statusQuo`). For all real $S_j, P, T, r, U_{bi}, U_{wi}$, the expected utility with $Q = 1$, $U_{si} = U_{si}(0, r)$, $U_{fi} = U_{fi}(0, r)$, and $U_{sq} = U_{sq}(r)$ equals $0$.
+
+**Theorem** (`expectedUtility_mono_P`). If $0 \le S_j$, $U_{fi} \le U_{si}$, and $P_1 \le P_2$, then $E$ evaluated at $P_1$ is at most $E$ evaluated at $P_2$, all other arguments being equal.
+
+**Inductive type** (`Scenario`). The inductive type of outcome types with five constructors: conflict, stalemate, compromise, jAcquiesces, and iAcquiesces.
+
+**Definition** (`classifyScenario`). The scenario classification of a pair $(e_i, e_j)$: conflict if $0 < e_i$ and $0 < e_j$; otherwise stalemate if $e_i \le 0$ and $e_j \le 0$; otherwise, if $0 < e_i$ and $e_j \le 0$, compromise if $0 \le e_i + e_j$ and jAcquiesces if not; otherwise compromise if $0 \le e_i + e_j$ and iAcquiesces if not.
+
+**Definition** (`Scenario.swap`). The involution on scenarios that fixes conflict, stalemate, and compromise and exchanges jAcquiesces with iAcquiesces.
+
+**Theorem** (`classifyScenario_swap`). For all real $e_i, e_j$, the classification of $(e_j, e_i)$ equals the swap of the classification of $(e_i, e_j)$.

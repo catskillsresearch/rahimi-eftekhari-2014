@@ -1,0 +1,22 @@
+digraph Preana {
+  graph [rankdir=TD, bgcolor="white", pad="0.2", nodesep="0.30",
+         ranksep="0.40", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=10,
+        fontcolor="#064e3b", margin="0.14,0.08", width=3.4];
+  edge [color="#64748b", arrowsize=0.7];
+
+  "Basic" [label="Basic: profiles, votes, weighted\nmedian voter (D1-D3, T1-T4)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "Probabilities" [label="Probabilities: P, Q, T (D4-D6, T5-T9)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "ExpectedUtility" [label="ExpectedUtility: utilities, E(U),\nscenarios (D7-D10, T10-T13)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "RiskLearning" [label="RiskLearning: R, r, learning update\n(D11-D14, T14-T15)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "CaseStudies" [label="CaseStudies: oil, EU emissions, Iran\n2013 (E1-E3)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "ROOT" [label="Library Root (Preana.lean)", fillcolor="#f0f9ff", color="#0369a1", fontcolor="#0c4a6e"];
+
+  "Probabilities" -> "Basic";
+  "ROOT" -> "Basic";
+  "ROOT" -> "CaseStudies";
+  "ROOT" -> "ExpectedUtility";
+  "ROOT" -> "Probabilities";
+  "ROOT" -> "RiskLearning";
+}

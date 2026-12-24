@@ -1,0 +1,62 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D11: Normalized Risk Score $R_i$ (Eq. 5)**
+
+Given actual summed expected utility $S_{\mathrm{act}}$, maximum feasible sum $S_{\max}$, and minimum feasible sum $S_{\min}$,
+$$R = \frac{2 S_{\mathrm{act}} - S_{\max} - S_{\min}}{S_{\max} - S_{\min}}.$$
+*(Editorial note: printed Eq. 5 writes the summation index as $i = 1 \dots n$ instead of summing over opponents $j = 1 \dots n$.)*
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D12: Security / Risk Exponent $r_i$ (Eq. 6)**
+
+Given $R \in \mathbb{R}$,
+$$r(R) = \frac{1 - R/3}{1 + R/3}.$$
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T14: Range, Endpoints, Antitonicity, and Reciprocity of Risk Factor (Eqs. 5–6)**
+
+1. Whenever $S_{\min} \le S_{\mathrm{act}} \le S_{\max}$ and $S_{\min} < S_{\max}$, $-1 \le R \le 1$.
+2. For $-1 \le R \le 1$, $1/2 \le r(R) \le 2$, with $r(-1) = 2$, $r(0) = 1$, and $r(1) = 1/2$.
+3. $r$ is strictly decreasing on $[-1, 1]$: $-1 \le R_1 < R_2 \le 1 \implies r(R_2) < r(R_1)$.
+4. Reciprocity: for $R \in [-1, 1]$, $r(-R) = (r(R))^{-1}$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D13: Seven-Outcome Learning Matrix Update (Section 3.2)**
+
+An offer outcome for proposer $i$ against $j$ updates the integer entry $\mathrm{learn}_{ij} \in \mathbb{Z}$ by $\Delta \mathrm{learn} \in \{-3, -2, -1, +1, +2, +3\}$:
+- no response: $-1$;
+- confrontation where $i$ moves toward $j$: $-3$;
+- compromise where $i$ moves more than $j$: $-2$;
+- $i$ capitulates to $j$: $-3$;
+- confrontation where $j$ moves toward $i$: $+1$;
+- compromise where $j$ moves more than $i$: $+2$;
+- $j$ capitulates to $i$: $+3$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D14: Reinforcement-Learning Risk Update (Eq. 7)**
+
+Given current exponent $r_{ij}$, learning rate $\beta$ (default $\beta = 0.01$), salience $S_i$, and integer entry $L = \mathrm{learn}_{ij}$, one update step sets
+$$r'_{ij} = r_{ij} + \beta \cdot S_i \cdot L.$$
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T15: Direction and Unbounded Drift of the RL Risk Update (Eq. 7)**
+
+1. **Direction and indifference:** For $\beta > 0$ and $S_i > 0$, $L > 0 \implies r'_{ij} > r_{ij}$ and $L < 0 \implies r'_{ij} < r_{ij}$. If $S_i = 0$, then $r'_{ij} = r_{ij}$ regardless of $L$.
+2. **Unbounded drift out of $[1/2, 2]$:** Because Eq. (7) has no clamping and adds $\beta S_i L$ each round, for any $\beta > 0$, $S_i > 0$, and initial $r_0$, repeated negative outcomes ($\Delta L = -3$) push $r_{ij}$ strictly below $1/2$ (and strictly below $0$) in finitely many rounds, and repeated positive outcomes ($\Delta L = +3$) push $r_{ij}$ strictly above $2$. In particular, at the paper's default $\beta = 1/100$, $S_i = 1$, $r_0 = 1/2$, even a single round of loss ($L = -1$) gives $r' = 49/100 < 1/2$.
+
+</div>

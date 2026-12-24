@@ -1,0 +1,30 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item E1: Case Study 1 — Oil Floor Price (Tables 1 and 2, 17 Players)**
+
+Exact rational encoding of the 17-player oil floor price dataset from Table 1 (and the Table 2 variant where `MILITARY` has initial position $14.00$ instead of $14.10$).
+- Total voting weight $W = 4181/400 = 10.4525$.
+- Initial weighted median (and Eq. 1 total-support winner) is `BUSINESS` at position $55/4 = 13.75$ in both Table 1 and Table 2 variants, matching Table 2's reported initial Median Voter ($13.75$).
+- Discrepancy flagged: Table 1 lists `MILITARY` at $14.10$ whereas Table 2 lists `MILITARY` at $14.00$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item E2: Case Study 2 — EU Automobile Emission Standards Delay (Table 3, 10 Players)**
+
+Exact rational encoding of the 10-player emissions delay dataset from Table 3.
+- Total voting weight $W = 677/1000 = 0.677$.
+- Initial weighted median is position $7$ (held by Belgium, Ireland, and Greece).
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item E3: Case Study 3 — Iran 2013 Presidential Election (Table 4, 8 Players)**
+
+Exact rational encoding of the 8-candidate election dataset from Table 4.
+- Total voting weight $W = 2911/2000 = 1.4555$.
+- Initial weighted median is position $5$ (held by Ghalibaf and Velayati), matching Round 1 of Figure 13.
+
+</div>

@@ -1,0 +1,80 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D7: Core Component Utilities $U_{si}, U_{fi}, U_{sq}$**
+
+For normalized distance $d = |x_i - x_j| / \Delta \in [0, 1]$ and positive risk/security exponent $r > 0$, define the utility map $u(b, r) = 2 - 4 b^r$ and:
+- $U_{si}(d, r) = u\bigl(\tfrac{1}{2} - \tfrac{1}{2} d,\, r\bigr)$,
+- $U_{fi}(d, r) = u\bigl(\tfrac{1}{2} + \tfrac{1}{2} d,\, r\bigr)$,
+- $U_{sq}(r) = u\bigl(\tfrac{1}{2},\, r\bigr)$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D8: Improvement/Worsening Utilities $U_{bi}, U_{wi}$ (Printed vs. Repaired)**
+
+- **Printed base (p. 1112):** $b_{\mathrm{printed}}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| \cdot |x_i - x_j|}{\Delta}$.
+- **Repaired dimensionless base:** $b_{bi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} - \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, $b_{wi}(x_i, x_j, \mu, \Delta) = \tfrac{1}{2} + \tfrac{1}{4} \cdot \frac{|x_i - \mu| + |x_i - x_j|}{\Delta}$, with $U_{bi} = u(b_{bi}, r)$ and $U_{wi} = u(b_{wi}, r)$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T10: Counterexample to Printed $U_{bi}$ Base**
+
+Because the printed numerator multiplies $|x_i - \mu|$ and $|x_i - x_j|$ while dividing only once by $\Delta$, the base $b_{\mathrm{printed}}$ is not dimensionless and can be strictly negative. For $x_{\min} = 0$, $x_{\max} = 4$ ($\Delta = 4$), $x_i = 0$, $x_j = 4$, $\mu = 4$, $b_{\mathrm{printed}} = -1/2 < 0$, making real exponentiation by non-integer $r \in [1/2, 2]$ ill-posed.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T11: Repaired Component Utility Bounds and Ordering**
+
+For any $r > 0$, $d \in [0, 1]$, and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$ with $\Delta = x_{\max} - x_{\min} > 0$:
+1. $b_{bi} \in [0, 1/2]$ and $b_{wi} \in [1/2, 1]$.
+2. $-2 \le U_{fi}(d, r) \le U_{sq}(r) \le U_{si}(d, r) \le 2$.
+3. $-2 \le U_{wi} \le U_{sq}(r) \le U_{bi} \le 2$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T12: Monotonicity in Risk Exponent $r$ and Risk-Neutral Identities**
+
+1. For any base $b \in [0, 1]$ and $0 < r_1 \le r_2$, $u(b, r_1) \le u(b, r_2)$ (confirming the paper's claim that component utilities increase with $r$).
+2. At risk neutrality ($r = 1$): $U_{sq}(1) = 0$, $U_{si}(d, 1) = 2d$, $U_{fi}(d, 1) = -2d$, and $U_{si}(d, 1) + U_{fi}(d, 1) = 0$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D9: Game-Tree Expected Utility (Eqs. 2–3)**
+
+Given salience $S_j$, win probability $P$, status-quo probability $Q$, positive-change probability $T$, and component utilities $(U_{si}, U_{fi}, U_{sq}, U_{bi}, U_{wi})$, the expected utility of challenging minus not challenging is
+$$E(U) = S_j \bigl(P U_{si} + (1 - P) U_{fi}\bigr) + (1 - S_j) U_{si} - Q U_{sq} - (1 - Q)\bigl(T U_{bi} + (1 - T) U_{wi}\bigr).$$
+*(Editorial note: printed Eq. 3 for the perceived utility $E^j(U_{ij})$ repeats superscript $i$ on its right-hand side instead of $j$; the formalization instantiates the same formula with the perceived exponent $r_{ji}$.)*
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D10: Six-Sector Polar Scenario Partition (Figure 3)**
+
+Every pair $(e_i, e_j) \in \mathbb{R}^2$ of mutual expected utilities is classified into one of five outcome types across six sectors:
+- `conflict`: $e_i > 0 \land e_j > 0$,
+- `stalemate`: $e_i \le 0 \land e_j \le 0$,
+- `compromise`: $(e_i > 0 \land e_j \le 0 \land e_i + e_j \ge 0) \lor (e_i \le 0 \land e_j > 0 \land e_i + e_j \ge 0)$,
+- `jAcquiesces`: $e_i > 0 \land e_j < 0 \land e_i + e_j < 0$,
+- `iAcquiesces`: $e_i < 0 \land e_j > 0 \land e_i + e_j < 0$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T13: Expected Utility and Scenario Partition Properties**
+
+1. **Zero self-challenge under status quo:** If $d = 0$ (i.e., $x_i = x_j$) and $Q = 1$, then $E(U) = 0$.
+2. **Monotonicity in $P$:** If $S_j \ge 0$ and $U_{fi} \le U_{si}$, then $E(U)$ is non-decreasing in $P$.
+3. **Scenario swap symmetry:** Swapping $(e_i, e_j) \mapsto (e_j, e_i)$ swaps `iAcquiesces` and `jAcquiesces` while preserving `conflict`, `stalemate`, and `compromise`.
+
+</div>

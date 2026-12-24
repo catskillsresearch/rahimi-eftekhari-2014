@@ -1,0 +1,65 @@
+digraph Section1 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", pack=true, packmode="array_u3", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "Profile" [label="D1: Stakeholder profile", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "Profile.weight" [label="Weight c_k s_k", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "Profile.totalWeight" [label="Total weight W", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "weightedL1" [label="Weighted L1 distance", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "unnormPairwiseVote" [label="Unnormalized vote", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "pairwiseVote" [label="D2: Pairwise vote (Eq. 1)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "totalSupport" [label="D2: Total support", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "IsWeightedMedian" [label="D3: Weighted median", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "IsCondorcetWinner" [label="D3: Condorcet winner", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "pairwiseVote_antisymm" [label="T1: Vote antisymmetry", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "totalSupport_le_iff_weightedL1_ge" [label="T2: Support vs L1", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "weightedMedian_isCondorcetWinner" [label="T3: Median is Condorcet", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "weightedMedian_minimizes_L1" [label="T3: Median minimizes L1", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "weightedMedian_maximizes_totalSupport" [label="T3: Median max support", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "exists_weightedMedian_player" [label="T4: Median exists", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+
+  "Profile" -> "Profile.weight";
+  "Profile" -> "Profile.totalWeight";
+  "Profile.weight" -> "Profile.totalWeight";
+  "Profile" -> "weightedL1";
+  "Profile.weight" -> "weightedL1";
+  "Profile" -> "unnormPairwiseVote";
+  "Profile.weight" -> "unnormPairwiseVote";
+  "Profile" -> "pairwiseVote";
+  "unnormPairwiseVote" -> "pairwiseVote";
+  "Profile" -> "totalSupport";
+  "pairwiseVote" -> "totalSupport";
+  "Profile" -> "IsWeightedMedian";
+  "Profile.weight" -> "IsWeightedMedian";
+  "Profile.totalWeight" -> "IsWeightedMedian";
+  "Profile" -> "IsCondorcetWinner";
+  "unnormPairwiseVote" -> "IsCondorcetWinner";
+  "Profile" -> "pairwiseVote_antisymm";
+  "pairwiseVote" -> "pairwiseVote_antisymm";
+  "Profile" -> "totalSupport_le_iff_weightedL1_ge";
+  "weightedL1" -> "totalSupport_le_iff_weightedL1_ge";
+  "totalSupport" -> "totalSupport_le_iff_weightedL1_ge";
+  "Profile" -> "weightedMedian_isCondorcetWinner";
+  "Profile.weight" -> "weightedMedian_isCondorcetWinner";
+  "Profile.totalWeight" -> "weightedMedian_isCondorcetWinner";
+  "unnormPairwiseVote" -> "weightedMedian_isCondorcetWinner";
+  "IsWeightedMedian" -> "weightedMedian_isCondorcetWinner";
+  "IsCondorcetWinner" -> "weightedMedian_isCondorcetWinner";
+  "Profile" -> "weightedMedian_minimizes_L1";
+  "weightedL1" -> "weightedMedian_minimizes_L1";
+  "IsWeightedMedian" -> "weightedMedian_minimizes_L1";
+  "weightedMedian_isCondorcetWinner" -> "weightedMedian_minimizes_L1";
+  "Profile" -> "weightedMedian_maximizes_totalSupport";
+  "totalSupport" -> "weightedMedian_maximizes_totalSupport";
+  "IsWeightedMedian" -> "weightedMedian_maximizes_totalSupport";
+  "totalSupport_le_iff_weightedL1_ge" -> "weightedMedian_maximizes_totalSupport";
+  "weightedMedian_minimizes_L1" -> "weightedMedian_maximizes_totalSupport";
+  "Profile" -> "exists_weightedMedian_player";
+  "Profile.weight" -> "exists_weightedMedian_player";
+  "Profile.totalWeight" -> "exists_weightedMedian_player";
+  "IsWeightedMedian" -> "exists_weightedMedian_player";
+}

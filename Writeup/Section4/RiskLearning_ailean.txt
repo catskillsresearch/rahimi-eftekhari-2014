@@ -1,0 +1,41 @@
+**Alignment notes.** The learning-matrix entry $L$ is an integer, and the update adds $\beta \cdot S_i \cdot L$. The drift results `updateRisk\_escapes\_below\_zero} and `updateRisk\_escapes\_above\_two} exhibit a single integer $L$ (a single update step) for arbitrary $\beta > 0$, $S_i > 0$, and initial $r$; the auxiliary `iterateRisk` records repeated rounds but is not used by any theorem.
+
+**Definition** (`riskScore`). The normalized risk score (Eq. 5): $R = (2 S_{\mathrm{act}} - S_{\max} - S_{\min}) / (S_{\max} - S_{\min})$.
+
+**Definition** (`riskFactor`). The security/risk exponent (Eq. 6): $r(R) = (1 - R/3) / (1 + R/3)$.
+
+**Theorem** (`riskScore_mem_Icc`). If $S_{\min} \le S_{\mathrm{act}}$, $S_{\mathrm{act}} \le S_{\max}$, and $S_{\min} < S_{\max}$, then $-1 \le R$ and $R \le 1$.
+
+**Theorem** (`riskFactor_mem_Icc`). If $-1 \le R$ and $R \le 1$, then $\tfrac12 \le r(R)$ and $r(R) \le 2$.
+
+**Theorem** (`riskFactor_neg_one`). $r(-1) = 2$.
+
+**Theorem** (`riskFactor_zero`). $r(0) = 1$.
+
+**Theorem** (`riskFactor_one`). $r(1) = \tfrac12$.
+
+**Theorem** (`riskFactor_strictAntiOn`). If $-1 \le R_1$, $R_2 \le 1$, and $R_1 < R_2$, then $r(R_2) < r(R_1)$.
+
+**Theorem** (`riskFactor_neg`). If $-1 \le R$ and $R \le 1$, then $r(-R) = r(R)^{-1}$.
+
+**Inductive type** (`OfferOutcome`). The inductive type of the seven outcomes of an offer by $i$ to $j$: noResponse, confrontationILoses, compromiseIMovesMore, iCapitulates, confrontationIWins, compromiseJMovesMore, and jCapitulates.
+
+**Definition** (`learnDelta`). The learning increment of each outcome: $-1$ for noResponse, $-3$ for confrontationILoses, $-2$ for compromiseIMovesMore, $-3$ for iCapitulates, $+1$ for confrontationIWins, $+2$ for compromiseJMovesMore, and $+3$ for jCapitulates.
+
+**Definition** (`updateLearn`). One learning-matrix update: $\operatorname{updateLearn}(L, o) = L + \Delta(o)$.
+
+**Definition** (`updateRisk`). The reinforcement-learning risk update (Eq. 7): $r' = r + \beta \, S_i \, L$, with $L \in \mathbb{Z}$ coerced to $\mathbb{R}$.
+
+**Theorem** (`updateRisk_gt_of_pos`). If $0 < \beta$, $0 < S_i$, and $0 < L$, then $r < r'$.
+
+**Theorem** (`updateRisk_lt_of_neg`). If $0 < \beta$, $0 < S_i$, and $L < 0$, then $r' < r$.
+
+**Theorem** (`updateRisk_salience_zero`). For all real $r, \beta$ and all $L \in \mathbb{Z}$, the update with $S_i = 0$ returns $r$.
+
+**Definition** (`iterateRisk`). Iteration of the update over $k$ rounds with a fixed outcome $o$, starting from $(r, 0)$: each round replaces $L$ by $L + \Delta(o)$ and then replaces the current value by its update with that new $L$; the result is the pair of final value and final $L$.
+
+**Theorem** (`updateRisk_default_escapes_below_half`). The update of $r = \tfrac12$ with $\beta = \tfrac{1}{100}$, $S_i = 1$, and $L = -1$ equals $\tfrac{49}{100}$, and this value is $< \tfrac12$.
+
+**Theorem** (`updateRisk_escapes_below_zero`). For every real $r$ and all $\beta > 0$, $S_i > 0$, there exists $L \in \mathbb{Z}$ with $L < 0$ and $r' < 0$.
+
+**Theorem** (`updateRisk_escapes_above_two`). For every real $r$ and all $\beta > 0$, $S_i > 0$, there exists $L \in \mathbb{Z}$ with $0 < L$ and $2 < r'$.

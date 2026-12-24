@@ -1,0 +1,58 @@
+digraph Section3 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", pack=true, packmode="array_u3", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "utilBase" [label="D7: u(b, r) = 2 - 4 b^r", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "utilSuccess" [label="D7: Success utility", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "utilFail" [label="D7: Failure utility", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "utilStatusQuo" [label="D7: Status-quo utility", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "betterBasePrinted" [label="D8: Printed U_bi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "betterBase" [label="D8: Repaired U_bi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "worseBase" [label="D8: Repaired U_wi base", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "utilBetter" [label="D8: Improvement U_bi", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "utilWorse" [label="D8: Worsening U_wi", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "betterBasePrinted_neg_counterexample" [label="T10: Printed base < 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "betterBase_mem_Icc" [label="T11: U_bi base in [0,1/2]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "worseBase_mem_Icc" [label="T11: U_wi base in [1/2,1]", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "util_ordering" [label="T11: U_fi <= U_sq <= U_si", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "util_better_worse_ordering" [label="T11: U_wi <= U_sq <= U_bi", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "utilBase_mono_r" [label="T12: Monotone in r", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "utilSuccess_add_utilFail_one" [label="T12: Risk-neutral zero sum", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "expectedUtility" [label="D9: Expected utility E(U)", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "expectedUtility_self_statusQuo" [label="T13: Self-challenge = 0", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "expectedUtility_mono_P" [label="T13: Monotone in P", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+  "classifyScenario" [label="D10: Scenario classifier", fillcolor="#f0fdf4", color="#047857", fontcolor="#064e3b"];
+  "classifyScenario_swap" [label="T13: Swap symmetry", fillcolor="#dcfce7", color="#15803d", fontcolor="#14532d", penwidth=1.6];
+
+  "utilBase" -> "utilSuccess";
+  "utilBase" -> "utilFail";
+  "utilBase" -> "utilStatusQuo";
+  "utilBase" -> "utilBetter";
+  "betterBase" -> "utilBetter";
+  "utilBase" -> "utilWorse";
+  "worseBase" -> "utilWorse";
+  "betterBasePrinted" -> "betterBasePrinted_neg_counterexample";
+  "betterBase" -> "betterBase_mem_Icc";
+  "worseBase" -> "worseBase_mem_Icc";
+  "utilSuccess" -> "util_ordering";
+  "utilFail" -> "util_ordering";
+  "utilStatusQuo" -> "util_ordering";
+  "utilStatusQuo" -> "util_better_worse_ordering";
+  "utilBetter" -> "util_better_worse_ordering";
+  "utilWorse" -> "util_better_worse_ordering";
+  "betterBase_mem_Icc" -> "util_better_worse_ordering";
+  "worseBase_mem_Icc" -> "util_better_worse_ordering";
+  "utilBase" -> "utilBase_mono_r";
+  "utilSuccess" -> "utilSuccess_add_utilFail_one";
+  "utilFail" -> "utilSuccess_add_utilFail_one";
+  "utilSuccess" -> "expectedUtility_self_statusQuo";
+  "utilFail" -> "expectedUtility_self_statusQuo";
+  "utilStatusQuo" -> "expectedUtility_self_statusQuo";
+  "expectedUtility" -> "expectedUtility_self_statusQuo";
+  "expectedUtility" -> "expectedUtility_mono_P";
+  "classifyScenario" -> "classifyScenario_swap";
+}

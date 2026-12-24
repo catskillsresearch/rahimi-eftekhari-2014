@@ -3,4 +3,45 @@
 /.build/
 .cache/
 __pycache__/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.out
+*.synctex.gz
+*.toc
+/scripts/__pycache__/
+
+# build_holes.py / axioms_check.py outputs (kept locally, not tracked)
+/holes-graph.json
+/holes.html
+/holes-edges.txt
+/HOLES.md
+/holes-axioms.json
+/holes-verified.json
+/holes-difficulty.json
+
+# vendored Palomar policy snapshot (as in aec)
+vendor/
+
+# Palomar preflight outputs
+.cache/
+
+# Writeup PDF pipeline intermediates (keep Preana.pdf)
+arxiv.*
+arxiv_with_code.md
+lean-listings/
+figures/
+Writeup/_lean_extract.json
+
+# Third-party PDFs are not kept in this repository (cited by reference only)
 /sources/
+
+# Writeup source package staging dir
+/hexagon/
+/submission/

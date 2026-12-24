@@ -1,0 +1,43 @@
+**Alignment notes.** Case-study data are lists of rational records (`PlayerQ`) so that all checks are decided by exact rational arithmetic. `isWeightedMedianQ` is the rational analogue of `IsWeightedMedian`; the median theorems prove that the stated position is a weighted median, not that it is the only one. Player names appear only in comments; the theorems refer to list indices (index 5 is MILITARY, index 9 is BUSINESS in the oil data).
+
+**Structure** (`PlayerQ`). A rational stakeholder record with fields $\operatorname{cap}, \operatorname{pos}, \operatorname{sal} : \mathbb{Q}$.
+
+**Definition** (`PlayerQ.weight`). The rational weight $c \cdot s$ of a record.
+
+**Definition** (`totalWeightQ`). The total rational weight $\sum_k c_k s_k$ of a list of records.
+
+**Definition** (`leftWeightQ`). The left cumulative weight $\sum_{x_k \le \mu} c_k s_k$ of a list of records.
+
+**Definition** (`rightWeightQ`). The right cumulative weight $\sum_{\mu \le x_k} c_k s_k$ of a list of records.
+
+**Definition** (`isWeightedMedianQ`). A rational $\mu$ is a weighted median of a list of records if $W/2 \le \sum_{x_k \le \mu} c_k s_k$ and $W/2 \le \sum_{\mu \le x_k} c_k s_k$.
+
+**Instance** (`anonymous instance`). The predicate $\operatorname{isWeightedMedianQ}$ is decidable, as a conjunction of rational inequalities.
+
+**Definition** (`probSuccessQ`). The repaired probability of success on a rational list, with arguments $x_i, x_j \in \mathbb{Q}$: let $a_k = c_k s_k (|x_k - x_j| - |x_k - x_i|)$; the value is $\bigl(\sum_{a_k > 0} a_k\bigr) / \bigl(\sum_k |a_k|\bigr)$.
+
+**Definition** (`cs1Table1`). The 17 rational records of the oil floor price input from Table 1, in table order; index 5 (MILITARY) has position $1410/100$ and index 9 (BUSINESS) has position $1375/100$.
+
+**Definition** (`cs1Table2`). The Table 1 list with its entry at index 5 replaced by the record with capability $75/100$, position $1400/100$, and salience $75/100$, i.e. MILITARY at position $14.00$.
+
+**Theorem** (`cs1_totalWeight`). The total weight of the Table 1 list is $4181/400$.
+
+**Theorem** (`cs1_median_is_business`). In the Table 1 list, $55/4$ is a weighted median.
+
+**Theorem** (`cs1_table2_median_is_business`). In the Table 2 list, $55/4$ is a weighted median.
+
+**Theorem** (`cs1_military_discrepancy`). Entry 5 of the Table 1 list has position $141/10$, entry 5 of the Table 2 list has position $14$, and these two positions are unequal.
+
+**Definition** (`cs2Table3`). The 10 rational records of the EU emission standards input from Table 3.
+
+**Theorem** (`cs2_totalWeight`). The total weight of the Table 3 list is $677/1000$.
+
+**Theorem** (`cs2_median_is_seven`). $7$ is a weighted median of the Table 3 list.
+
+**Theorem** (`cs2_probSuccess_UK_vs_Germany`). On the Table 3 list, the repaired probability of success for position $10$ over position $4$ (UK's position over Germany's position) is $42/73$.
+
+**Definition** (`cs3Table4`). The 8 rational records of the Iran 2013 election input from Table 4.
+
+**Theorem** (`cs3_totalWeight`). The total weight of the Table 4 list is $2911/2000$.
+
+**Theorem** (`cs3_median_is_five`). $5$ is a weighted median of the Table 4 list.

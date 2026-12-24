@@ -25,6 +25,14 @@ lake build
 
 Builds with 0 errors, 0 warnings, and 0 `sorry`s; all theorems depend only on `propext`, `Classical.choice`, and `Quot.sound`.
 
+## Writeup
+
+The formalization report is [`Preana.pdf`](Preana.pdf). Its sources are `Preana.md` and `Writeup/`, and it is built with `bash scripts/build_pdf.sh`. The green boxes quote the AI paraphrase in `source_paraphrase.md`, cited by item ID, not the paper's text. The flat Hexagon submission package is [`rahimi-eftekhari-2014-hexagon.zip`](rahimi-eftekhari-2014-hexagon.zip), built with `python3 scripts/build_hexagon.py` after the PDF build.
+
+## Palomar
+
+The Palomar setup is `Challenge.lean` with `Challenge/`, `Solution.lean`, `comparator.json`, `formalization.yaml` and [`PALOMAR_PREFLIGHT.md`](PALOMAR_PREFLIGHT.md). Build the statement and solution modules with `lake build Challenge Solution`.
+
 ## License
 
 Apache-2.0 (see `LICENSE`).

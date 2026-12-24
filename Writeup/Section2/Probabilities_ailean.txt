@@ -1,0 +1,33 @@
+**Alignment notes.** Both the printed and the repaired formulas are formalized as separate definitions (`probSuccessPrinted` / `probSuccess`, `probStatusQuoPrinted` / `probStatusQuo`). The counterexamples are existential statements over explicit profiles or parameter functions. The status-quo probabilities take the salience and success-probability functions $S, P : \operatorname{Fin} n \to \mathbb{R}$ as parameters and assume $S_k, P_k \in [0, 1]$ only for third parties $k \ne i$, $k \ne j$.
+
+**Definition** (`netSupport`). Player $k$'s net support for $i$ over $j$: $a_k(i, j) = w_k \, (|x_k - x_j| - |x_k - x_i|)$.
+
+**Theorem** (`netSupport_antisymm`). For all players $i, j, k$, $a_k(i, j) = -a_k(j, i)$.
+
+**Definition** (`probSuccessPrinted`). The printed probability of success (Eq. 4), $P_{\mathrm{printed}}(i, j)$, is the sum of $a_k(i, j)$ over all $k$ with $a_k(i, j) > 0$, divided by $\sum_k a_k(i, j)$.
+
+**Definition** (`probSuccess`). The repaired probability of success, $P_{\mathrm{rep}}(i, j)$, is the sum of $a_k(i, j)$ over all $k$ with $a_k(i, j) > 0$, divided by $\sum_k |a_k(i, j)|$.
+
+**Theorem** (`probSuccessPrinted_gt_one_counterexample`). There exist a two-player profile $p$ and players $i, j$ with $1 < P_{\mathrm{printed}}(i, j)$; the witness is $c = (2, 1)$, $s = (1, 1)$, $x = (0, 1)$, $i = 0$, $j = 1$.
+
+**Theorem** (`probSuccessPrinted_neg_counterexample`). There exist a two-player profile $p$ and players $i, j$ with $P_{\mathrm{printed}}(i, j) < 0$; the witness is $c = (1, 2)$, $s = (1, 1)$, $x = (0, 1)$, $i = 0$, $j = 1$.
+
+**Theorem** (`probSuccessPrinted_zero_denom_counterexample`). There exist a two-player profile $p$ and players $i, j$ such that $0 < \sum_k |a_k(i, j)|$ and $\sum_k a_k(i, j) = 0$; the witness is $c = (1, 1)$, $s = (1, 1)$, $x = (0, 1)$, $i = 0$, $j = 1$.
+
+**Theorem** (`probSuccess_mem_Icc`). For every profile and all players $i, j$, $0 \le P_{\mathrm{rep}}(i, j)$ and $P_{\mathrm{rep}}(i, j) \le 1$.
+
+**Theorem** (`probSuccess_add_symm`). For every profile and all players $i, j$, if $0 < \sum_k |a_k(i, j)|$, then $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$.
+
+**Definition** (`probStatusQuoPrinted`). The printed status-quo probability $Q_{\mathrm{printed}}(i, j)$ is the product of $P_k + (1 - S_k)$ over all players $k$ with $k \ne i$ and $k \ne j$, for parameter functions $S, P : \operatorname{Fin} n \to \mathbb{R}$.
+
+**Definition** (`probStatusQuo`). The repaired status-quo probability $Q_{\mathrm{rep}}(i, j)$ is the product of $S_k P_k + (1 - S_k)$ over all players $k$ with $k \ne i$ and $k \ne j$.
+
+**Theorem** (`probStatusQuoPrinted_gt_one_counterexample`). There exist $S, P : \operatorname{Fin} 3 \to \mathbb{R}$ such that $0 \le S_k \le 1$ and $0 \le P_k \le 1$ for every $k$, and $1 < Q_{\mathrm{printed}}(0, 1)$; the witness is $S = (1, 1, 1/2)$, $P = (1/2, 1/2, 4/5)$.
+
+**Theorem** (`probStatusQuo_mem_Icc`). If $0 \le S_k \le 1$ and $0 \le P_k \le 1$ for every $k$ with $k \ne i$ and $k \ne j$, then $0 \le Q_{\mathrm{rep}}(i, j)$ and $Q_{\mathrm{rep}}(i, j) \le 1$.
+
+**Definition** (`probPositiveChange`). The probability of positive change: $T(x_i, x_j, \mu) = 1$ if $0 < (x_i - x_j)(\mu - x_j)$, and $T(x_i, x_j, \mu) = 0$ otherwise.
+
+**Theorem** (`probPositiveChange_zero_or_one`). For all real $x_i, x_j, \mu$, $T(x_i, x_j, \mu) = 0$ or $T(x_i, x_j, \mu) = 1$.
+
+**Theorem** (`probPositiveChange_iff_closer`). If $x_j \ne \mu$, $x_j \ne x_i$, $0 < \varepsilon$, $\varepsilon < |\mu - x_j|$, and $\varepsilon < |x_i - x_j|$, and if $x_j' = x_j + \varepsilon$ when $x_j < \mu$ and $x_j' = x_j - \varepsilon$ otherwise, then $|x_i - x_j'| < |x_i - x_j|$ if and only if $T(x_i, x_j, \mu) = 1$.

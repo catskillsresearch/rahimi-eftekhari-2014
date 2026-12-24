@@ -1,0 +1,20 @@
+digraph Section6 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+  "ROOT" [label="Library Root (Preana.lean)", fillcolor="#f0f9ff", color="#0369a1", fontcolor="#0c4a6e"];
+  "Basic" [label="Basic: profiles, votes,\nweighted median voter (D1-D3,\nT1-T4)"];
+  "ROOT" -> "Basic";
+  "CaseStudies" [label="CaseStudies: oil, EU\nemissions, Iran 2013 (E1-E3)"];
+  "ROOT" -> "CaseStudies";
+  "ExpectedUtility" [label="ExpectedUtility: utilities,\nE(U), scenarios (D7-D10,\nT10-T13)"];
+  "ROOT" -> "ExpectedUtility";
+  "Probabilities" [label="Probabilities: P, Q, T (D4-D6,\nT5-T9)"];
+  "ROOT" -> "Probabilities";
+  "RiskLearning" [label="RiskLearning: R, r, learning\nupdate (D11-D14, T14-T15)"];
+  "ROOT" -> "RiskLearning";
+}

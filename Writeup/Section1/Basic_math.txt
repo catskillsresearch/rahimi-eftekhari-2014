@@ -1,0 +1,67 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D1: Stakeholder Game Profile**
+
+A stakeholder profile with $n$ players ($i \in \{0, \dots, n-1\}$) consists of three real-valued vectors:
+- ideal positions $x_i \in \mathbb{R}$ on a one-dimensional continuum,
+- capabilities (weights of power) $c_i \ge 0$,
+- issue saliences $s_i \in [0, 1]$.
+
+The effective voting weight of player $i$ is $w_i = c_i s_i \ge 0$, and the total weight is $W = \sum_{i} w_i$. For a non-degenerate profile with $x_{\max} > x_{\min}$, the issue span is $\Delta = x_{\max} - x_{\min} > 0$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D2: Pairwise Support and Total Support (Eq. 1)**
+
+Given a profile with positive span $\Delta > 0$, player $k$'s pairwise support for position $x_j$ over position $x_m$ is
+$$v_k^{jm} = c_k s_k \cdot \frac{|x_k - x_m| - |x_k - x_j|}{\Delta}.$$
+The aggregate pairwise vote for $j$ over $m$ is $v^{jm} = \sum_{k} v_k^{jm}$, and player $j$'s total support across all opponents is $\operatorname{TotalSupport}(j) = \sum_{m} v^{jm}$. The unnormalized pairwise vote is $\tilde{v}^{jm} = \sum_k w_k (|x_k - x_m| - |x_k - x_j|) = \Delta \cdot v^{jm}$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D3: Weighted Median and Condorcet Winner**
+
+A real number $\mu \in \mathbb{R}$ is a weighted median of positions $x_0, \dots, x_{n-1}$ with nonnegative weights $w_0, \dots, w_{n-1}$ (total weight $W = \sum_k w_k$) if
+$$\sum_{k : x_k \le \mu} w_k \ge \frac{W}{2} \quad \text{and} \quad \sum_{k : x_k \ge \mu} w_k \ge \frac{W}{2}.$$
+A position $\mu$ is a Condorcet winner under linear-distance voting if $\tilde{v}(\mu, y) = \sum_k w_k (|x_k - y| - |x_k - \mu|) \ge 0$ for every $y \in \mathbb{R}$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T1: Antisymmetry of Pairwise Votes**
+
+For any players $j, m$, $v^{jm} = -v^{mj}$ and $v^{jj} = 0$ (and likewise for unnormalized votes $\tilde{v}$).
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T2: Equivalence of Total Support Maximization and Weighted $L^1$ Minimization**
+
+For a profile with $n \ge 1$ players and $\Delta > 0$, player $j$ maximizes $\operatorname{TotalSupport}(j)$ if and only if $x_j$ minimizes the weighted $L^1$ distance $L_1(y) = \sum_k w_k |x_k - y|$ over players' positions.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T3: Black's 1D Median Voter Theorem (Condorcet Winner and $L^1$ Optimality)**
+
+If $\mu \in \mathbb{R}$ is a weighted median of $(x, w)$ with $w_k \ge 0$, then:
+1. $\mu$ is a Condorcet winner: $\sum_k w_k (|x_k - y| - |x_k - \mu|) \ge 0$ for every $y \in \mathbb{R}$.
+2. $\mu$ globally minimizes weighted $L^1$ distance: $\sum_k w_k |x_k - \mu| \le \sum_k w_k |x_k - y|$ for every $y \in \mathbb{R}$.
+3. Consequently, any player $j$ whose position $x_j$ is a weighted median maximizes $\operatorname{TotalSupport}(j)$ among all players.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T4: Existence of a Weighted Median Among Player Positions**
+
+For any finite nonempty set of players with nonnegative weights $w_k \ge 0$, there exists a player $j$ whose position $x_j$ is a weighted median.
+
+</div>

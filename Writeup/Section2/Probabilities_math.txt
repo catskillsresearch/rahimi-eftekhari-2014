@@ -1,0 +1,70 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D4: Probability of Success $P$ (Printed vs. Repaired Eq. 4)**
+
+Let $a_k(i, j) = c_k s_k (|x_k - x_j| - |x_k - x_i|)$ be player $k$'s net support for $i$ over $j$.
+- **Printed formula:** $P_{\mathrm{printed}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} a_k}$.
+- **Repaired formula:** $P_{\mathrm{rep}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} |a_k|}$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T5: Counterexample to Printed Probability of Success (Eq. 4)**
+
+The paper claims the printed formula $P_{\mathrm{printed}}(i, j)$ always lies in $[0, 1]$. This is false:
+- With two players having $c = (2, 1)$, $s = (1, 1)$, $x = (0, 1)$, $P_{\mathrm{printed}}(0, 1) = 2 > 1$.
+- With $c = (1, 2)$, $s = (1, 1)$, $x = (0, 1)$, $P_{\mathrm{printed}}(0, 1) = -1 < 0$.
+- With $c = (1, 1)$, $s = (1, 1)$, $x = (0, 1)$, the printed denominator is $0$ despite nonzero support.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T6: Repaired Probability of Success Bounds and Complementarity**
+
+With absolute values in the denominator, $P_{\mathrm{rep}}(i, j) \in [0, 1]$ unconditionally. Moreover, whenever $\sum_k |a_k(i, j)| > 0$, $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D5: Probability of Status Quo $Q$ (Printed vs. Repaired Section 2.5)**
+
+Given saliences $S_k \in [0, 1]$ and win probabilities $P_k \in [0, 1]$ against third parties $k \notin \{i, j\}$:
+- **Printed formula:** $Q_{\mathrm{printed}}(i, j) = \prod_{k \neq i,\, k \neq j} (P_k + (1 - S_k))$.
+- **Repaired formula:** $Q_{\mathrm{rep}}(i, j) = \prod_{k \neq i,\, k \neq j} (S_k P_k + (1 - S_k))$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T7: Counterexample to Printed Probability of Status Quo**
+
+The printed formula $Q_{\mathrm{printed}}$ is not bounded by $1$ even when all $P_k, S_k \in [0, 1]$. With three players and third-party values $S_2 = 1/2$, $P_2 = 4/5$, $Q_{\mathrm{printed}}(0, 1) = 13/10 > 1$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T8: Repaired Probability of Status Quo Lies in $[0, 1]$**
+
+If $S_k \in [0, 1]$ and $P_k \in [0, 1]$ for every $k \notin \{i, j\}$, then $0 \le Q_{\mathrm{rep}}(i, j) \le 1$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item D6: Probability of Positive Change $T$ (Section 2.6)**
+
+When player $i$ does not challenge player $j$ and $j$ moves toward the median voter $\mu$, $T(x_i, x_j, \mu) = 1$ if $(x_i - x_j)(\mu - x_j) > 0$ (i.e., $x_i$ and $\mu$ lie on the same side of $x_j$) and $T(x_i, x_j, \mu) = 0$ otherwise.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item T9: Characterization of Positive Change $T$**
+
+For all $x_i, x_j, \mu \in \mathbb{R}$, $T(x_i, x_j, \mu) \in \{0, 1\}$. Whenever $x_j \neq \mu$ and $x_j \neq x_i$, for any step size $\varepsilon$ with $0 < \varepsilon < \min(|\mu - x_j|, |x_i - x_j|)$, shifting $x_j$ by $\varepsilon$ toward $\mu$ strictly decreases $|x_i - x_j|$ if and only if $T(x_i, x_j, \mu) = 1$.
+
+</div>
