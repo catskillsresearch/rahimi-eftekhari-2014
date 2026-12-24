@@ -90,7 +90,7 @@ def extract_title() -> str:
     for line in root.read_text(encoding="utf-8").splitlines():
         if line.startswith("# "):
             return line[2:].strip()
-    return "Formalization of Comparative Expectations"
+    raise ValueError(f"no top-level title in {root.name}")
 
 
 TITLE = extract_title()
@@ -238,9 +238,9 @@ def embed_lstlean(preamble: str) -> str:
 
 
 # Bold first line of a ```source``` / `*_math.txt` block, e.g.
-# **Ben Yaacov–Pedersen (2010), arXiv p. 3, Definition 2.1 (paraphrase)**
+# **AI paraphrase of Eftekhari and Rahimi (2014), item D1: ...**
 _SOURCE_HEADER_RE = re.compile(
-    r"^\*\*((?:Ben Yaacov|Lyasoff|Nowakowska|AI paraphrase of Eftekhari)\b.*?)\*\*\s*$",
+    r"^\*\*((?:AI paraphrase of Eftekhari)\b.*?)\*\*\s*$",
 )
 
 _DEFAULT_SOURCE_TITLE = r"AI paraphrase of Eftekhari and Rahimi (2014)"
@@ -367,7 +367,7 @@ def lean_block_latex(code: str, listing_name: str) -> str:
         if first == 1 and last == line_count:
             parts.append(f"\\lstinputlisting[style=leanbox]{{{rel_path}}}\n")
         else:
-            # Continuation header for long modules split into chunks (scott1964 style).
+            # Continuation header for long modules split into chunks.
             parts.append(
                 f"\\noindent\\textcolor{{green!40!black}}{{\\textbf{{Lean 4 source "
                 f"(lines {first}--{last})}}}}\\par\\vspace{{0.25\\baselineskip}}\n"
@@ -400,18 +400,8 @@ def escape_latex_caption(text: str) -> str:
 def extract_lean_titles(text: str) -> dict[str, str]:
     titles: dict[str, str] = {}
     lean_starts = [m.start() for m in re.finditer(r"^```lean\s*$", text, re.MULTILINE)]
-    for idx, pos in enumerate(lean_starts):
-        prefix = text[:pos].rstrip("\n")
-        module = None
-        for line in reversed(prefix.splitlines()[-4:]):
-            m = re.match(
-                r"^###\s+(ContinuousFOL(?:\.lean|/[^\s{]+))",
-                line.strip(),
-            )
-            if m:
-                module = m.group(1)
-                break
-        titles[f"LEANINCLUDE{idx:03d}"] = module or f"module-{idx + 1}"
+    for idx in range(len(lean_starts)):
+        titles[f"LEANINCLUDE{idx:03d}"] = f"module-{idx + 1}"
     return titles
 
 
@@ -457,7 +447,7 @@ def replace_fences(text: str, figure_captions: list[str]) -> tuple[str, dict[str
                 caption = figure_captions[figure_idx]
             else:
                 caption = f"Dependency diagram {figure_idx + 1}."
-            label = f"fig:weakpathwiseito-{figure_idx + 1:02d}"
+            label = f"fig:preana-{figure_idx + 1:02d}"
             figure_idx += 1
             other_idx += 1
             cap = escape_latex_caption(caption)
@@ -939,7 +929,7 @@ def build_title_page(abstract_latex: str) -> str:
 
 def main() -> int:
     if not SRC.is_file():
-        print(f"error: missing {SRC}; run scripts/generate_arxiv_with_code.sh first", file=sys.stderr)
+        print(f"error: missing {SRC}; run scripts/compile_md_tree.py first", file=sys.stderr)
         return 1
     if not PREAMBLE.is_file():
         print(f"error: missing {PREAMBLE}", file=sys.stderr)

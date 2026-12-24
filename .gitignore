@@ -17,16 +17,7 @@ __pycache__/
 *.toc
 /scripts/__pycache__/
 
-# build_holes.py / axioms_check.py outputs (kept locally, not tracked)
-/holes-graph.json
-/holes.html
-/holes-edges.txt
-/HOLES.md
-/holes-axioms.json
-/holes-verified.json
-/holes-difficulty.json
-
-# vendored Palomar policy snapshot (as in aec)
+# vendored Palomar policy snapshot
 vendor/
 
 # Palomar preflight outputs

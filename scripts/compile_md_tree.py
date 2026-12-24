@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
 """Flatten the Preana.md note tree into arxiv.md, then build arxiv.tex / Preana.pdf.
 
-Walks markdown links from a root note (default ``ContinuousFOL.md``), expands
+Walks markdown links from a root note (default ``Preana.md``), expands
 ``@import`` directives relative to each note, writes a single ``arxiv.md``, and
 optionally runs the existing TeX/PDF pipeline.
 
@@ -55,13 +55,8 @@ IMPORT_RE = re.compile(
 )
 HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+)$", re.MULTILINE)
 
-DEFAULT_ABSTRACT = """\
-We give a Lean 4 / Mathlib formalization of A. Ananova and R. Cont,
-*A pathwise Ito formula for weakly differentiable functions*
-(arXiv:2608.07365v3). The library develops the paper's Sobolev and Bessel
-preliminaries, occupation measures, the path-dependent space, and the main
-pathwise and stochastic change-of-variable theorems, with no `sorry`.
-"""
+# Fallback abstract: the writeup abstract itself, never text from another project.
+DEFAULT_ABSTRACT = (ROOT / "Writeup" / "Abstract.md").read_text(encoding="utf-8").strip()
 
 
 ORPHAN_TEX_LINE = re.compile(
@@ -446,7 +441,7 @@ def strip_redundant_exercise_label(body: str, section_title: str) -> str:
 AI_PROSE_SUFFIXES = {
     ".ai_lean_to_english",
     ".ai_english_concordance",
-    # ContinuousFOL / Nowakowska leaf sidecars (imported with code_block=false).
+    # Per-module AI summary sidecars (imported with code_block=false).
     "_aisummary.txt",
     "_ailean.txt",
 }
@@ -463,8 +458,6 @@ BOLD_LEAN_CITATION_LINE = re.compile(
 
 def resolve_lean_target(md_path: Path, href_or_rel: str) -> Path:
     s = href_or_rel.split("#", 1)[0].strip()
-    if s.startswith("DomainTheory/"):
-        return (ROOT / s).resolve()
     p = Path(s)
     if p.is_absolute():
         return p.resolve()
@@ -864,8 +857,6 @@ def flatten_md_tree(
     )
     # Insert a default abstract if the note tree has none (title-page abstract env).
     if root_md.resolve() in {
-        (ROOT / "DomainTheory.md").resolve(),
-        (ROOT / "ContinuousFOL.md").resolve(),
         (ROOT / "Preana.md").resolve(),
     }:
         body = ensure_abstract(body)

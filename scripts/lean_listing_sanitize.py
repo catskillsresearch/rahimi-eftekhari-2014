@@ -6,7 +6,7 @@ Listings use the ``leanbox`` ``listings`` style in ``tex_preamble_arxiv.tex``. A
 character in that ``literate`` table stays as UTF-8 and is rendered as LaTeX.
 Anything else is rewritten through ``LEAN_UNICODE_REPLACEMENTS`` (or its accent-
 stripped ASCII form). An unmapped non-ASCII character is an error: the build
-must not silently print ``?`` (design adapted from scott1964).
+must not silently print ``?``.
 
 The allowlist is parsed from the preamble so it stays in sync with ``leanbox``.
 """

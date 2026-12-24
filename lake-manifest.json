@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "DomainTheory",
+ "name": "rahimiEftekhari2014",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

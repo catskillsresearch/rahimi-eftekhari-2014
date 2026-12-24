@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
 # Flatten Preana.md -> arxiv.md -> arxiv.tex -> Preana.pdf
-# (Lean-highlighted), following the WeakPathwiseIto / ContinuousFOL writeup pipeline.
+# (Lean-highlighted).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

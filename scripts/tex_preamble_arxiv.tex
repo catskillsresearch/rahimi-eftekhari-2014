@@ -51,7 +51,7 @@
   \renewcommand{\headrulewidth}{0pt}%
 }
 
-% Green sourcequote boxes for the AI paraphrase paper boxes (scott2013-style breakable boxes).
+% Green sourcequote boxes for the AI paraphrase paper boxes.
 \usepackage[breakable,skins]{tcolorbox}
 \definecolor{LeanGreen}{RGB}{20,120,80}
 \newtcolorbox{sourcequote}[1]{%
@@ -75,7 +75,7 @@
 }
 
 % Keyword / tactic / sort colors from the official Lean ``lstlean`` language
-% (scripts/lstlean.tex), matching DomainTheory. Unicode operators go through
+% (scripts/lstlean.tex). Unicode operators go through
 % the ``literate`` table so glyphs stay printable under pdfLaTeX.
 
 \definecolor{keywordcolor}{rgb}{0.7, 0.1, 0.1}
@@ -225,8 +225,7 @@
     {⟶}{{\color{symbolcolor}\ensuremath{\longrightarrow}}}2
     {⟷}{{\ensuremath{\longleftrightarrow}}}2
     {⟹}{{\color{symbolcolor}\ensuremath{\Longrightarrow}}}2
-    % Added for yaacov-pedersen-2010 (adapted from scott1964): every non-ASCII glyph in
-    % ContinuousFOL/*.lean must be listed here; the sanitizer refuses unmapped ones.
+    % Every non-ASCII glyph in the Lean sources must be listed here; the sanitizer refuses unmapped ones.
     {}{{\ensuremath{\tilde{t}}}}1
     {}{{\ensuremath{\tilde{\varphi}}}}1
     {}{{\ensuremath{\bar{x}}}}1
