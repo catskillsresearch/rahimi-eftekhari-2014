@@ -1,52 +1,30 @@
-# Formalization Notes
+# Robustness Extensions to the Preana Bargaining Model and Their Effect on Its Predictions
 
-Formalization of `EftekhariRahimi2014` (`references.bib`) based on the independent mathematical-English statements in `source_paraphrase.md`.
+Lean 4 / Mathlib formalization and robustness extension of `EftekhariRahimi2014` (`references.bib`), grounded in the independent mathematical-English paraphrase in `source_paraphrase.md`.
 
-## Item Index and Outcomes
+## Headline Extensions Beyond the Paper (`Preana/Decisions.lean`, X8–X11)
 
-| ID | Module | Lean Declarations | Outcome |
-|---|---|---|---|
-| D1 | `Preana/Basic.lean` | `Profile`, `PlayerQ` | Formalized |
-| D2 | `Preana/Basic.lean` | `pairwiseVote`, `totalSupport` | Formalized |
-| D3 | `Preana/Basic.lean` | `IsWeightedMedian`, `IsCondorcetWinner` | Formalized |
-| T1 | `Preana/Basic.lean` | `pairwiseVote_antisymm`, `pairwiseVote_self` | Proved |
-| T2 | `Preana/Basic.lean` | `totalSupport_le_iff_weightedL1_ge` | Proved |
-| T3 | `Preana/Basic.lean` | `weightedMedian_isCondorcetWinner`, `weightedMedian_minimizes_L1`, `weightedMedian_maximizes_totalSupport` | Proved |
-| T4 | `Preana/Basic.lean` | `exists_weightedMedian_player` | Proved |
-| D4 | `Preana/Probabilities.lean` | `probSuccessPrinted`, `probSuccess` | Formalized |
-| T5 | `Preana/Probabilities.lean` | `probSuccessPrinted_gt_one_counterexample`, `probSuccessPrinted_neg_counterexample`, `probSuccessPrinted_zero_denom_counterexample` | Counterexample |
-| T6 | `Preana/Probabilities.lean` | `probSuccess_mem_Icc`, `probSuccess_add_symm` | Repaired and proved |
-| D5 | `Preana/Probabilities.lean` | `probStatusQuoPrinted`, `probStatusQuo` | Formalized |
-| T7 | `Preana/Probabilities.lean` | `probStatusQuoPrinted_gt_one_counterexample` | Counterexample |
-| T8 | `Preana/Probabilities.lean` | `probStatusQuo_mem_Icc` | Repaired and proved |
-| D6 | `Preana/Probabilities.lean` | `probPositiveChange` | Formalized |
-| T9 | `Preana/Probabilities.lean` | `probPositiveChange_zero_or_one`, `probPositiveChange_iff_closer` | Proved |
-| D7 | `Preana/ExpectedUtility.lean` | `utilBase`, `utilSuccess`, `utilFail`, `utilStatusQuo` | Formalized |
-| D8 | `Preana/ExpectedUtility.lean` | `betterBasePrinted`, `betterBase`, `worseBase`, `utilBetter`, `utilWorse` | Formalized |
-| T10 | `Preana/ExpectedUtility.lean` | `betterBasePrinted_neg_counterexample` | Counterexample |
-| T11 | `Preana/ExpectedUtility.lean` | `betterBase_mem_Icc`, `worseBase_mem_Icc`, `util_ordering`, `util_better_worse_ordering` | Repaired and proved |
-| T12 | `Preana/ExpectedUtility.lean` | `utilBase_mono_r`, `utilStatusQuo_one`, `utilSuccess_one`, `utilFail_one`, `utilSuccess_add_utilFail_one` | Proved |
-| D9 | `Preana/ExpectedUtility.lean` | `expectedUtility` | Formalized |
-| D10 | `Preana/ExpectedUtility.lean` | `Scenario`, `classifyScenario` | Formalized |
-| T13 | `Preana/ExpectedUtility.lean` | `expectedUtility_self_statusQuo`, `expectedUtility_mono_P`, `classifyScenario_swap` | Proved |
-| D11 | `Preana/RiskLearning.lean` | `riskScore` | Formalized |
-| D12 | `Preana/RiskLearning.lean` | `riskFactor` | Formalized |
-| T14 | `Preana/RiskLearning.lean` | `riskScore_mem_Icc`, `riskFactor_mem_Icc`, `riskFactor_neg_one`, `riskFactor_zero`, `riskFactor_one`, `riskFactor_strictAntiOn`, `riskFactor_neg` | Proved |
-| D13 | `Preana/RiskLearning.lean` | `OfferOutcome`, `learnDelta`, `updateLearn` | Formalized |
-| D14 | `Preana/RiskLearning.lean` | `updateRisk` | Formalized |
-| T15 | `Preana/RiskLearning.lean` | `updateRisk_gt_of_pos`, `updateRisk_lt_of_neg`, `updateRisk_salience_zero`, `updateRisk_default_escapes_below_half`, `updateRisk_escapes_below_zero`, `updateRisk_escapes_above_two` | Proved |
-| E1 | `Preana/CaseStudies.lean` | `cs1_totalWeight`, `cs1_median_is_business`, `cs1_table2_median_is_business`, `cs1_military_discrepancy` | Proved |
-| E2 | `Preana/CaseStudies.lean` | `cs2_totalWeight`, `cs2_median_is_seven`, `cs2_probSuccess_UK_vs_Germany` | Proved |
-| E3 | `Preana/CaseStudies.lean` | `cs3_totalWeight`, `cs3_median_is_five` | Proved |
+| Item | Lean Declarations | Summary |
+|---|---|---|
+| X8 | `classifyScenario_ne_of_sign_flip`, `expectedUtility_pos_iff_gt_threshold`, `phantom_challenge_of_prob_gt_one`, `probSuccessPrinted_out_of_unit_of_mixed_support`, `cs2_belgium_france_scenario_flip`, `cs3_ghalibaf_jalili_scenario_flip` | Zero-utility threshold, out-of-range challenge theorem, and CS2/CS3 scenario changes under refined Eq. (4) |
+| X9 | `probSuccessPosRobust_eq_probSuccessRobust`, `probSuccessPosRobust_emptyProfile`, `emptyProfile_totalWeight_and_median` | Non-vacuous empty-profile coverage via position-based win probability |
+| X10 | `unnormPairwiseVote_eq_majority_sub_interior`, `unnormPairwiseVote_eq_of_no_interior`, `aggregateDistance_iff_weightedMajority_of_no_interior`, `exists_left_interior_voter_of_divergence`, `exists_right_interior_voter_of_divergence`, `exists_interior_voter_of_divergence`, `weightedMedian_shared_winner`, `divergenceProfile3_scenario_flip`, `cs1_saudi_ecuador_rule_divergence` | Exact interior-voter decomposition of aggregate distance vs weighted majority, shared median winner, 3-player tightness and CS1 scenario flip |
+| X11 | `endogenousEU_pos_of_r_mem_Ioc`, `endogenousEU_neg_of_r_neg`, `bargainingRunClamped_stays_pos`, `bargainingRun_exists_nonpos`, `cs3_ghalibaf_jalili_reachable_escape_and_flip` | Risk-inversion theorem, reachable escape in endogenous multi-round dynamics, and round-8 clamping flip at CS3 parameters |
+
+## Core Paper Formalization and Supporting Robustness Guards
+
+- `Preana/Basic.lean` (D1–D3, T1–T4): stakeholder profiles, pairwise votes, total support, weighted median voter theorem.
+- `Preana/Probabilities.lean` (D4–D6, T5–T9): printed and refined $P, Q, T$.
+- `Preana/ExpectedUtility.lean` (D7–D10, T10–T13): component utilities, expected utility, six-sector scenario classification.
+- `Preana/RiskLearning.lean` (D11–D14, T14–T15): risk score, risk factor, reinforcement-learning update.
+- `Preana/CaseStudies.lean` (E1–E3): exact rational initial statistics for Case Studies 1–3.
+- `Preana/Extensions.lean` (X1–X7): supporting robustness guards and unconditional bounds across boundary cases.
 
 ## Observations
 
-- Printed Eq. (4) omits absolute values in the denominator, allowing values outside $[0, 1]$ and zero denominators; adding $|\cdot|$ gives $P \in [0, 1]$ for every profile, and complementarity when the denominator is positive; if the repaired denominator is zero, Lean returns $0$ in both directions.
-- Printed Section 2.5 $Q$ omits the salience factor $S_k$ on $P_k$, allowing values above $1$; multiplying $P_k$ by $S_k$ restores $Q \in [0, 1]$.
-- Printed $U_{bi}$/$U_{wi}$ multiply $|x_i - \mu|$ by $|x_i - x_j|$ over a single span $\Delta$, allowing negative power bases; replacing the product with the sum restores bases in $[0, 1]$.
-- Printed Eq. (3) repeats superscript $i$ on its right-hand side instead of $j$; printed Eq. (5) sums over index $i$ instead of opponent index $j$.
-- Eq. (7) has no clamping, so for any $\beta > 0$ and $S_i > 0$, some signed integer learning entry pushes one update outside $[1/2, 2]$ and below $0$.
-- Table 1 lists `MILITARY` at $14.10$ whereas Table 2 lists $14.00$; both give the same initial median voter ($13.75$, `BUSINESS`).
-- Multi-round offer-selection and capability-update rules are not fully specified in the paper, so case-study verification covers exact initial-round statistics rather than multi-round trajectories.
-
-Extensions beyond the paper (`X1`–`X7`, `Preana/Extensions.lean`) add robust guarded variants for boundary cases and stronger results; these guards and stronger results go beyond the paper.
+- Printed Eq. (4) omits absolute values in the denominator, leaving $[0, 1]$ under mixed support; the refined $\sum_k |a_k|$ variant restores $P \in [0, 1]$ and changes selected scenarios in Case Studies 2 and 3.
+- Printed Section 2.5 $Q$ omits salience $S_k$ on $P_k$; multiplying by $S_k$ keeps $Q \in [0, 1]$.
+- Printed $U_{bi}$ multiplies $|x_i - \mu|$ and $|x_i - x_j|$ over one span; summing the distances keeps power bases in $[0, 1]$.
+- Aggregate-distance voting and weighted majority agree whenever no positive-weight voter lies in $(y, z)$ and share every weighted median, but diverge under interior voters and flip Case Study 1 (Saudi Arabia vs Ecuador) from `compromise` to `conflict`.
+- Unclamped Eq. (7) drives endogenous losing trajectories below $0$, inverting expected utility and flipping the round-8 scenario at Case Study 3 parameters relative to the clamped update.
+- Table 1 lists MILITARY at $14.10$ whereas Table 2 lists $14.00$; both yield initial weighted median $13.75$.

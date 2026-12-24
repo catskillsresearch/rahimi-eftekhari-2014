@@ -11,15 +11,23 @@ digraph Preana {
   "ExpectedUtility" [label="ExpectedUtility: utilities, E(U),\nscenarios (D7-D10, T10-T13)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
   "RiskLearning" [label="RiskLearning: R, r, learning update\n(D11-D14, T14-T15)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
   "CaseStudies" [label="CaseStudies: oil, EU emissions, Iran\n2013 (E1-E3)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
-  "Extensions" [label="Extensions: robust guards, stronger\nresults (X1-X6)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "Extensions" [label="Extensions: supporting robustness\nguards and bounds (X1-X7)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
+  "Decisions" [label="Decisions: scenario flips, rule\ndivergence, trajectories (X8-X11)", fillcolor="#ecfdf5", color="#047857", fontcolor="#064e3b"];
   "ROOT" [label="Library Root (Preana.lean)", fillcolor="#f0f9ff", color="#0369a1", fontcolor="#0c4a6e"];
 
   "Probabilities" -> "Basic";
   "Extensions" -> "ExpectedUtility";
   "Extensions" -> "Probabilities";
   "Extensions" -> "RiskLearning";
+  "Decisions" -> "Basic";
+  "Decisions" -> "CaseStudies";
+  "Decisions" -> "ExpectedUtility";
+  "Decisions" -> "Extensions";
+  "Decisions" -> "Probabilities";
+  "Decisions" -> "RiskLearning";
   "ROOT" -> "Basic";
   "ROOT" -> "CaseStudies";
+  "ROOT" -> "Decisions";
   "ROOT" -> "ExpectedUtility";
   "ROOT" -> "Extensions";
   "ROOT" -> "Probabilities";

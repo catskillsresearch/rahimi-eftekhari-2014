@@ -30,6 +30,7 @@ SECTION_IDS = [
     "Section3",
     "Section4",
     "Section5",
+    "Section8",
     "Section7",
     "Section6",
 ]
@@ -40,7 +41,8 @@ SECTION_TITLES = {
     "Section3": "Expected Utilities and Offer Scenarios",
     "Section4": "Risk Normalization and Reinforcement Learning",
     "Section5": "Numeric Case Studies",
-    "Section7": "Extensions Beyond the Paper: Robust Guards and Stronger Results",
+    "Section8": "Offer-Scenario Decisions, Rule Divergence, and Reachable Trajectories",
+    "Section7": "Supporting Robustness Guards and Boundary Bounds",
     "Section6": "Library Root",
 }
 
@@ -50,11 +52,12 @@ SECTION_MODULES = {
     "Section3": ["ExpectedUtility"],
     "Section4": ["RiskLearning"],
     "Section5": ["CaseStudies"],
+    "Section8": ["Decisions"],
     "Section7": ["Extensions"],
     "Section6": ["ROOT"],
 }
 
-ALL_MODULES = ["Basic", "Probabilities", "ExpectedUtility", "RiskLearning", "CaseStudies", "Extensions", "ROOT"]
+ALL_MODULES = ["Basic", "Probabilities", "ExpectedUtility", "RiskLearning", "CaseStudies", "Extensions", "Decisions", "ROOT"]
 
 MODULE_GRAPH_LABELS = {
     "Basic": "Basic: profiles, votes, weighted median voter (D1-D3, T1-T4)",
@@ -62,7 +65,8 @@ MODULE_GRAPH_LABELS = {
     "ExpectedUtility": "ExpectedUtility: utilities, E(U), scenarios (D7-D10, T10-T13)",
     "RiskLearning": "RiskLearning: R, r, learning update (D11-D14, T14-T15)",
     "CaseStudies": "CaseStudies: oil, EU emissions, Iran 2013 (E1-E3)",
-    "Extensions": "Extensions: robust guards, stronger results (X1-X6)",
+    "Extensions": "Extensions: supporting robustness guards and bounds (X1-X7)",
+    "Decisions": "Decisions: scenario flips, rule divergence, trajectories (X8-X11)",
     "ROOT": "Library Root (Preana.lean)",
 }
 
@@ -255,7 +259,7 @@ def english_of(mod: str, text: str) -> str:
     if not decls:
         parts.append(
             "This file introduces no additional mathematical declarations "
-            "(it is the root import barrel re-exporting all six library modules).\n"
+            "(it is the root import barrel re-exporting all seven library modules).\n"
         )
     kind_map = {
         "def": "Definition",
@@ -489,7 +493,7 @@ def main() -> int:
     if STALE_TRANSLATIONS:
         print("ERROR: stale translations:", STALE_TRANSLATIONS, file=sys.stderr)
         return 1
-    print(f"Scaffolded {len(SECTION_IDS)} sections, 6 module leaves, and 7 Graphviz SVGs cleanly.")
+    print(f"Scaffolded {len(SECTION_IDS)} sections, 7 module leaves, and {len(SECTION_IDS) + 1} Graphviz SVGs cleanly.")
     return 0
 
 

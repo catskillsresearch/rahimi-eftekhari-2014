@@ -376,71 +376,19 @@ theorem cs3_median_is_five : isWeightedMedianQ cs3Table4 5 := by
   sorry
 noncomputable def absSupportSum {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
   ∑ k : Fin n, |netSupport p i j k|
-theorem absSupportSum_nonneg {n : ℕ} (p : Profile n) (i j : Fin n) :
-    0 ≤ absSupportSum p i j := by
-  sorry
-theorem absSupportSum_symm {n : ℕ} (p : Profile n) (i j : Fin n) :
-    absSupportSum p j i = absSupportSum p i j := by
-  sorry
 noncomputable def probSuccessRobust {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
   if absSupportSum p i j = 0 then 1 / ((2 : ℕ) : ℝ) else probSuccess p i j
-theorem probSuccessRobust_eq_probSuccess {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : 0 < absSupportSum p i j) :
-    probSuccessRobust p i j = probSuccess p i j := by
-  sorry
-theorem probSuccessRobust_zero_denom {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : absSupportSum p i j = 0) :
-    probSuccessRobust p i j = 1 / ((2 : ℕ) : ℝ) := by
-  sorry
 theorem probSuccessRobust_mem_Icc {n : ℕ} (p : Profile n) (i j : Fin n) :
     0 ≤ probSuccessRobust p i j ∧ probSuccessRobust p i j ≤ 1 := by
   sorry
 theorem probSuccessRobust_add_symm {n : ℕ} (p : Profile n) (i j : Fin n) :
     probSuccessRobust p i j + probSuccessRobust p j i = 1 := by
   sorry
-theorem absSupportSum_eq_zero_of_pos_eq {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : p.pos i = p.pos j) : absSupportSum p i j = 0 := by
-  sorry
-theorem absSupportSum_eq_zero_of_weights_zero {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : ∀ k, p.weight k = 0) : absSupportSum p i j = 0 := by
-  sorry
 noncomputable def pairwiseVoteRobust {n : ℕ} (p : Profile n) (span : ℝ) (j m : Fin n) : ℝ :=
   if 0 < span then unnormPairwiseVote p (p.pos j) (p.pos m) / span
   else unnormPairwiseVote p (p.pos j) (p.pos m)
 noncomputable def totalSupportRobust {n : ℕ} (p : Profile n) (span : ℝ) (j : Fin n) : ℝ :=
   ∑ m : Fin n, pairwiseVoteRobust p span j m
-theorem pairwiseVoteRobust_eq_pairwiseVote {n : ℕ} (p : Profile n) {span : ℝ}
-    (h : 0 < span) (j m : Fin n) :
-    pairwiseVoteRobust p span j m = pairwiseVote p span j m := by
-  sorry
-theorem pairwiseVoteRobust_of_nonpos {n : ℕ} (p : Profile n) {span : ℝ}
-    (h : ¬ 0 < span) (j m : Fin n) :
-    pairwiseVoteRobust p span j m = unnormPairwiseVote p (p.pos j) (p.pos m) := by
-  sorry
-theorem pairwiseVote_span_zero {n : ℕ} (p : Profile n) (j m : Fin n) :
-    pairwiseVote p 0 j m = 0 := by
-  sorry
-theorem totalSupport_span_zero {n : ℕ} (p : Profile n) (j : Fin n) :
-    totalSupport p 0 j = 0 := by
-  sorry
-theorem pairwiseVoteRobust_antisymm {n : ℕ} (p : Profile n) (span : ℝ) (j m : Fin n) :
-    pairwiseVoteRobust p span j m = -pairwiseVoteRobust p span m j := by
-  sorry
-theorem pairwiseVoteRobust_self {n : ℕ} (p : Profile n) (span : ℝ) (j : Fin n) :
-    pairwiseVoteRobust p span j j = 0 := by
-  sorry
-theorem totalSupportRobust_eq {n : ℕ} (p : Profile n) (span : ℝ) (j : Fin n) :
-    totalSupportRobust p span j =
-      if 0 < span then
-        ((∑ m : Fin n, weightedL1 p (p.pos m)) - (n : ℝ) * weightedL1 p (p.pos j)) / span
-      else
-        (∑ m : Fin n, weightedL1 p (p.pos m)) - (n : ℝ) * weightedL1 p (p.pos j) := by
-  sorry
-theorem totalSupportRobust_le_iff_weightedL1_ge {n : ℕ} (hn : 0 < n) (p : Profile n)
-    (span : ℝ) (j₁ j₂ : Fin n) :
-    totalSupportRobust p span j₁ ≤ totalSupportRobust p span j₂ ↔
-      weightedL1 p (p.pos j₂) ≤ weightedL1 p (p.pos j₁) := by
-  sorry
 theorem weightedMedian_maximizes_totalSupportRobust {n : ℕ} (hn : 0 < n) (p : Profile n)
     (span : ℝ) {j : Fin n} (hj : IsWeightedMedian p (p.pos j)) (m : Fin n) :
     totalSupportRobust p span m ≤ totalSupportRobust p span j := by
@@ -451,30 +399,8 @@ def WeightedMajorityPref {n : ℕ} (p : Profile n) (μ y : ℝ) : Prop :=
   majorityWeight p y μ ≤ majorityWeight p μ y
 def IsWeightedMajorityWinner {n : ℕ} (p : Profile n) (μ : ℝ) : Prop :=
   ∀ y : ℝ, WeightedMajorityPref p μ y
-theorem sum_left_add_sum_right {n : ℕ} (p : Profile n) (μ : ℝ) :
-    (∑ k ∈ Finset.univ.filter (fun k => p.pos k ≤ μ), p.weight k) +
-    (∑ k ∈ Finset.univ.filter (fun k => μ < p.pos k), p.weight k) = p.totalWeight := by
-  sorry
-theorem sum_ge_add_sum_lt {n : ℕ} (p : Profile n) (μ : ℝ) :
-    (∑ k ∈ Finset.univ.filter (fun k => μ ≤ p.pos k), p.weight k) +
-    (∑ k ∈ Finset.univ.filter (fun k => p.pos k < μ), p.weight k) = p.totalWeight := by
-  sorry
 theorem weightedMedian_isWeightedMajorityWinner {n : ℕ} (p : Profile n) {μ : ℝ}
     (hμ : IsWeightedMedian p μ) : IsWeightedMajorityWinner p μ := by
-  sorry
-noncomputable def exampleProfile : Profile 2 where
-  pos := ![4, 10]
-  cap := ![2, 1]
-  sal := ![1, 1]
-  cap_nonneg := by intro k; fin_cases k <;> norm_num
-  sal_nonneg := by intro k; fin_cases k <;> norm_num
-  sal_le_one := by intro k; fin_cases k <;> norm_num
-theorem aggregateDistance_ne_weightedMajority_example :
-    majorityWeight exampleProfile 0 10 = 2 ∧
-    majorityWeight exampleProfile 10 0 = 1 ∧
-    WeightedMajorityPref exampleProfile 0 10 ∧
-    unnormPairwiseVote exampleProfile 0 10 = -6 ∧
-    ¬ IsCondorcetWinner exampleProfile 0 := by
   sorry
 def learnAfter (o : OfferOutcome) (k : ℕ) : ℤ :=
   (k : ℤ) * learnDelta o
@@ -486,42 +412,14 @@ noncomputable def updateRiskClamped (r β Si : ℝ) (L : ℤ) : ℝ :=
 noncomputable def riskTrajectoryClamped (r β Si : ℝ) (o : OfferOutcome) : ℕ → ℝ
   | 0 => r
   | k + 1 => updateRiskClamped (riskTrajectoryClamped r β Si o k) β Si (learnAfter o (k + 1))
-theorem learnAfter_succ (o : OfferOutcome) (k : ℕ) :
-    learnAfter o (k + 1) = learnAfter o k + learnDelta o := by
-  sorry
-theorem riskTrajectory_eq_iterateRisk (r β Si : ℝ) (o : OfferOutcome) (k : ℕ) :
-    riskTrajectory r β Si o k = (iterateRisk r β Si o k).1 := by
-  sorry
 theorem riskTrajectory_closed_form (r β Si : ℝ) (o : OfferOutcome) (k : ℕ) :
     riskTrajectory r β Si o k =
       r + β * Si * (learnDelta o : ℝ) * ((k : ℝ) * ((k : ℝ) + 1) / ((2 : ℕ) : ℝ)) := by
-  sorry
-theorem riskTrajectory_loss_lt {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si)
-    (o : OfferOutcome) (ho : learnDelta o = -3) (B : ℝ) :
-    ∃ k : ℕ, riskTrajectory r β Si o k < B := by
-  sorry
-theorem riskTrajectory_win_gt {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si)
-    (o : OfferOutcome) (ho : learnDelta o = 3) (B : ℝ) :
-    ∃ k : ℕ, B < riskTrajectory r β Si o k := by
-  sorry
-theorem riskTrajectory_loss_escapes {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si)
-    (o : OfferOutcome) (ho : learnDelta o = -3) :
-    ∃ k : ℕ, riskTrajectory r β Si o k < -1 ∧ riskTrajectory r β Si o k < 1 / 2 := by
-  sorry
-theorem riskTrajectory_win_escapes {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si)
-    (o : OfferOutcome) (ho : learnDelta o = 3) :
-    ∃ k : ℕ, 1 < riskTrajectory r β Si o k ∧ 2 < riskTrajectory r β Si o k := by
   sorry
 noncomputable def lossRoundBound (β Si : ℝ) : ℕ :=
   ⌈((2 : ℕ) : ℝ) / (β * Si)⌉₊ + 1
 noncomputable def winRoundBound (β Si : ℝ) : ℕ :=
   ⌈1 / (β * Si)⌉₊ + 1
-theorem lossRoundBound_ge {β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si) :
-    ((2 : ℕ) : ℝ) / (β * Si) ≤ (lossRoundBound β Si : ℝ) := by
-  sorry
-theorem winRoundBound_ge {β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si) :
-    1 / (β * Si) ≤ (winRoundBound β Si : ℝ) := by
-  sorry
 theorem riskTrajectory_loss_below_bound {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si)
     (hr : r ≤ 1) (o : OfferOutcome) (ho : learnDelta o = -3) :
     riskTrajectory r β Si o (lossRoundBound β Si) < -1 := by
@@ -534,76 +432,23 @@ theorem updateRiskClamped_mem_Icc (r β Si : ℝ) (L : ℤ) :
     1 / ((2 : ℕ) : ℝ) ≤ updateRiskClamped r β Si L ∧
       updateRiskClamped r β Si L ≤ ((2 : ℕ) : ℝ) := by
   sorry
-theorem updateRiskClamped_eq_updateRisk {r β Si : ℝ} {L : ℤ}
-    (h1 : 1 / ((2 : ℕ) : ℝ) ≤ updateRisk r β Si L)
-    (h2 : updateRisk r β Si L ≤ ((2 : ℕ) : ℝ)) :
-    updateRiskClamped r β Si L = updateRisk r β Si L := by
-  sorry
 theorem riskTrajectoryClamped_mem_Icc (r β Si : ℝ) (o : OfferOutcome) (k : ℕ) :
     1 / ((2 : ℕ) : ℝ) ≤ riskTrajectoryClamped r β Si o (k + 1) ∧
       riskTrajectoryClamped r β Si o (k + 1) ≤ ((2 : ℕ) : ℝ) := by
   sorry
 noncomputable def clampUnit (x : ℝ) : ℝ := max (-1) (min 1 x)
-theorem clampUnit_mem (x : ℝ) : -1 ≤ clampUnit x ∧ clampUnit x ≤ 1 := by
-  sorry
-theorem clampUnit_eq_self {x : ℝ} (h1 : -1 ≤ x) (h2 : x ≤ 1) : clampUnit x = x := by
-  sorry
 noncomputable def riskScoreRobust (Sact Smax Smin : ℝ) : ℝ :=
   if Smax ≤ Smin then 0 else clampUnit (riskScore Sact Smax Smin)
 noncomputable def riskFactorRobust (R : ℝ) : ℝ :=
   riskFactor (clampUnit R)
-theorem riskScoreRobust_eq_riskScore {Sact Smax Smin : ℝ}
-    (hmin : Smin ≤ Sact) (hmax : Sact ≤ Smax) (hlt : Smin < Smax) :
-    riskScoreRobust Sact Smax Smin = riskScore Sact Smax Smin := by
-  sorry
-theorem riskScoreRobust_mem_Icc (Sact Smax Smin : ℝ) :
-    -1 ≤ riskScoreRobust Sact Smax Smin ∧ riskScoreRobust Sact Smax Smin ≤ 1 := by
-  sorry
-theorem riskFactorRobust_eq_riskFactor {R : ℝ} (h1 : -1 ≤ R) (h2 : R ≤ 1) :
-    riskFactorRobust R = riskFactor R := by
-  sorry
-theorem riskFactorRobust_mem_Icc (R : ℝ) :
-    1 / ((2 : ℕ) : ℝ) ≤ riskFactorRobust R ∧ riskFactorRobust R ≤ ((2 : ℕ) : ℝ) := by
-  sorry
 noncomputable def clampProb (x : ℝ) : ℝ := max 0 (min 1 x)
-theorem clampProb_mem (x : ℝ) : 0 ≤ clampProb x ∧ clampProb x ≤ 1 := by
-  sorry
-theorem clampProb_eq_self {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ 1) : clampProb x = x := by
-  sorry
 noncomputable def probStatusQuoRobust {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n) : ℝ :=
   ∏ k ∈ Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j),
     (clampProb (S k) * clampProb (P k) + (1 - clampProb (S k)))
-theorem probStatusQuoRobust_eq_probStatusQuo {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n)
-    (hS : ∀ k, k ≠ i → k ≠ j → 0 ≤ S k ∧ S k ≤ 1)
-    (hP : ∀ k, k ≠ i → k ≠ j → 0 ≤ P k ∧ P k ≤ 1) :
-    probStatusQuoRobust S P i j = probStatusQuo S P i j := by
-  sorry
-theorem probStatusQuoRobust_mem_Icc {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n) :
-    0 ≤ probStatusQuoRobust S P i j ∧ probStatusQuoRobust S P i j ≤ 1 := by
-  sorry
 noncomputable def normDistRobust (xi xj span : ℝ) : ℝ :=
   if 0 < span then clampProb (|xi - xj| / span) else 0
-theorem normDistRobust_mem (xi xj span : ℝ) :
-    0 ≤ normDistRobust xi xj span ∧ normDistRobust xi xj span ≤ 1 := by
-  sorry
-theorem normDistRobust_eq {xi xj span : ℝ} (h : 0 < span) (hd : |xi - xj| ≤ span) :
-    normDistRobust xi xj span = |xi - xj| / span := by
-  sorry
 noncomputable def utilBaseRobust (b r : ℝ) : ℝ :=
   utilBase (clampProb b) (max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) r))
-theorem clampExp_pos (r : ℝ) :
-    0 < max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) r) := by
-  sorry
-theorem clampExp_eq_self {r : ℝ} (h1 : 1 / ((2 : ℕ) : ℝ) ≤ r) (h2 : r ≤ ((2 : ℕ) : ℝ)) :
-    max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) r) = r := by
-  sorry
-theorem utilBaseRobust_bounds (b r : ℝ) :
-    -((2 : ℕ) : ℝ) ≤ utilBaseRobust b r ∧ utilBaseRobust b r ≤ ((2 : ℕ) : ℝ) := by
-  sorry
-theorem utilBaseRobust_eq_utilBase {b r : ℝ} (hb0 : 0 ≤ b) (hb1 : b ≤ 1)
-    (hr1 : 1 / ((2 : ℕ) : ℝ) ≤ r) (hr2 : r ≤ ((2 : ℕ) : ℝ)) :
-    utilBaseRobust b r = utilBase b r := by
-  sorry
 noncomputable def utilSuccessRobust (d r : ℝ) : ℝ :=
   utilBaseRobust (1 / ((2 : ℕ) : ℝ) - 1 / ((2 : ℕ) : ℝ) * d) r
 noncomputable def utilFailRobust (d r : ℝ) : ℝ :=
@@ -622,70 +467,14 @@ noncomputable def utilBetterRobust (xi xj μ span r : ℝ) : ℝ :=
   utilBaseRobust (betterBaseRobust xi xj μ span) r
 noncomputable def utilWorseRobust (xi xj μ span r : ℝ) : ℝ :=
   utilBaseRobust (worseBaseRobust xi xj μ span) r
-theorem betterBaseRobust_mem (xi xj μ span : ℝ) :
-    0 ≤ betterBaseRobust xi xj μ span ∧ betterBaseRobust xi xj μ span ≤ 1 := by
-  sorry
-theorem worseBaseRobust_mem (xi xj μ span : ℝ) :
-    0 ≤ worseBaseRobust xi xj μ span ∧ worseBaseRobust xi xj μ span ≤ 1 := by
-  sorry
-theorem betterBaseRobust_eq_betterBase {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
-    (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
-    betterBaseRobust xi xj μ (xmax - xmin) = betterBase xi xj μ (xmax - xmin) := by
-  sorry
-theorem worseBaseRobust_eq_worseBase {xmin xmax xi xj μ : ℝ} (hspan : 0 < xmax - xmin)
-    (hi : xmin ≤ xi ∧ xi ≤ xmax) (hj : xmin ≤ xj ∧ xj ≤ xmax) (hμ : xmin ≤ μ ∧ μ ≤ xmax) :
-    worseBaseRobust xi xj μ (xmax - xmin) = worseBase xi xj μ (xmax - xmin) := by
-  sorry
-theorem utilSuccessRobust_eq {d r : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
-    (hr1 : 1 / ((2 : ℕ) : ℝ) ≤ r) (hr2 : r ≤ ((2 : ℕ) : ℝ)) :
-    utilSuccessRobust d r = utilSuccess d r := by
-  sorry
-theorem utilFailRobust_eq {d r : ℝ} (hd0 : 0 ≤ d) (hd1 : d ≤ 1)
-    (hr1 : 1 / ((2 : ℕ) : ℝ) ≤ r) (hr2 : r ≤ ((2 : ℕ) : ℝ)) :
-    utilFailRobust d r = utilFail d r := by
-  sorry
-theorem utilStatusQuoRobust_eq {r : ℝ}
-    (hr1 : 1 / ((2 : ℕ) : ℝ) ≤ r) (hr2 : r ≤ ((2 : ℕ) : ℝ)) :
-    utilStatusQuoRobust r = utilStatusQuo r := by
-  sorry
-theorem robust_utilities_bounds (d r xi xj μ span : ℝ) :
-    (-((2 : ℕ) : ℝ) ≤ utilSuccessRobust d r ∧ utilSuccessRobust d r ≤ ((2 : ℕ) : ℝ)) ∧
-    (-((2 : ℕ) : ℝ) ≤ utilFailRobust d r ∧ utilFailRobust d r ≤ ((2 : ℕ) : ℝ)) ∧
-    (-((2 : ℕ) : ℝ) ≤ utilStatusQuoRobust r ∧ utilStatusQuoRobust r ≤ ((2 : ℕ) : ℝ)) ∧
-    (-((2 : ℕ) : ℝ) ≤ utilBetterRobust xi xj μ span r ∧
-      utilBetterRobust xi xj μ span r ≤ ((2 : ℕ) : ℝ)) ∧
-    (-((2 : ℕ) : ℝ) ≤ utilWorseRobust xi xj μ span r ∧
-      utilWorseRobust xi xj μ span r ≤ ((2 : ℕ) : ℝ)) := by
-  sorry
 noncomputable def perceivedExpectedUtility
     (Sj P Q T d rji xi xj μ span : ℝ) : ℝ :=
   expectedUtility Sj P Q T (utilSuccess d rji) (utilFail d rji) (utilStatusQuo rji)
     (utilBetter xi xj μ span rji) (utilWorse xi xj μ span rji)
-theorem perceivedExpectedUtility_eq (Sj P Q T d rji xi xj μ span : ℝ) :
-    perceivedExpectedUtility Sj P Q T d rji xi xj μ span =
-      expectedUtility Sj P Q T (utilSuccess d rji) (utilFail d rji) (utilStatusQuo rji)
-        (utilBetter xi xj μ span rji) (utilWorse xi xj μ span rji) := by
-  sorry
-theorem perceivedExpectedUtility_risk_neutral (Sj P Q T d xi xj μ span : ℝ) :
-    perceivedExpectedUtility Sj P Q T d 1 xi xj μ span =
-      2 * d * (((2 : ℕ) : ℝ) * Sj * P + 1 - ((2 : ℕ) : ℝ) * Sj) -
-        (1 - Q) * (T * utilBetter xi xj μ span 1 + (1 - T) * utilWorse xi xj μ span 1) := by
-  sorry
-theorem perceivedExpectedUtility_self_statusQuo (Sj P T rji xi xj μ span : ℝ) :
-    perceivedExpectedUtility Sj P 1 T 0 rji xi xj μ span = 0 := by
-  sorry
-theorem perceivedExpectedUtility_mono_P {Sj P₁ P₂ Q T d rji xi xj μ span : ℝ}
-    (hS : 0 ≤ Sj) (hd0 : 0 ≤ d) (hd1 : d ≤ 1) (hr : 0 < rji) (hP : P₁ ≤ P₂) :
-    perceivedExpectedUtility Sj P₁ Q T d rji xi xj μ span ≤
-      perceivedExpectedUtility Sj P₂ Q T d rji xi xj μ span := by
-  sorry
 noncomputable def clampSalience (s : ℝ) : ℝ := clampProb s
 noncomputable def clampProbability (x : ℝ) : ℝ := clampProb x
 noncomputable def probPositiveChangeRobust (xi xj μ : ℝ) : ℝ :=
   clampProb (probPositiveChange xi xj μ)
-theorem probPositiveChangeRobust_eq (xi xj μ : ℝ) :
-    probPositiveChangeRobust xi xj μ = probPositiveChange xi xj μ := by
-  sorry
 noncomputable def expectedUtilityRobust (Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ) : ℝ :=
   expectedUtility (clampSalience Sj) (clampProbability P) (clampProbability Q)
     (clampProbability T) (max (-((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) Usi))
@@ -701,15 +490,6 @@ noncomputable def robustPipelineEU {n : ℕ} (p : Profile n) (span : ℝ)
     (utilSuccessRobust d r) (utilFailRobust d r) (utilStatusQuoRobust r)
     (utilBetterRobust (p.pos i) (p.pos j) μ span r)
     (utilWorseRobust (p.pos i) (p.pos j) μ span r)
-theorem clampRange_mem (x : ℝ) :
-    -((2 : ℕ) : ℝ) ≤ max (-((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) x) ∧
-      max (-((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) x) ≤ ((2 : ℕ) : ℝ) := by
-  sorry
-theorem convex_bounds {a b w : ℝ} (hw0 : 0 ≤ w) (hw1 : w ≤ 1)
-    (ha1 : -((2 : ℕ) : ℝ) ≤ a) (ha2 : a ≤ ((2 : ℕ) : ℝ))
-    (hb1 : -((2 : ℕ) : ℝ) ≤ b) (hb2 : b ≤ ((2 : ℕ) : ℝ)) :
-    -((2 : ℕ) : ℝ) ≤ w * a + (1 - w) * b ∧ w * a + (1 - w) * b ≤ ((2 : ℕ) : ℝ) := by
-  sorry
 theorem expectedUtility_bounds {Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ}
     (hS0 : 0 ≤ Sj) (hS1 : Sj ≤ 1) (hP0 : 0 ≤ P) (hP1 : P ≤ 1)
     (hQ0 : 0 ≤ Q) (hQ1 : Q ≤ 1) (hT0 : 0 ≤ T) (hT1 : T ≤ 1)
@@ -720,10 +500,6 @@ theorem expectedUtility_bounds {Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ}
     (hwi : -((2 : ℕ) : ℝ) ≤ Uwi ∧ Uwi ≤ ((2 : ℕ) : ℝ)) :
     -((4 : ℕ) : ℝ) ≤ expectedUtility Sj P Q T Usi Ufi Usq Ubi Uwi ∧
       expectedUtility Sj P Q T Usi Ufi Usq Ubi Uwi ≤ ((4 : ℕ) : ℝ) := by
-  sorry
-theorem expectedUtilityRobust_bounds (Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ) :
-    -((4 : ℕ) : ℝ) ≤ expectedUtilityRobust Sj P Q T Usi Ufi Usq Ubi Uwi ∧
-      expectedUtilityRobust Sj P Q T Usi Ufi Usq Ubi Uwi ≤ ((4 : ℕ) : ℝ) := by
   sorry
 theorem robustPipelineEU_bounds {n : ℕ} (p : Profile n) (span : ℝ)
     (S Pext : Fin n → ℝ) (i j : Fin n) (μ r : ℝ) :
@@ -737,40 +513,6 @@ def emptyProfile : Profile 0 where
   cap_nonneg := fun i => i.elim0
   sal_nonneg := fun i => i.elim0
   sal_le_one := fun i => i.elim0
-theorem absSupportSum_emptyProfile (i j : Fin 0) : absSupportSum emptyProfile i j = 0 := by
-  sorry
-theorem probSuccess_emptyProfile (i j : Fin 0) : probSuccess emptyProfile i j = 0 := by
-  sorry
-theorem probSuccessRobust_emptyProfile (i j : Fin 0) :
-    probSuccessRobust emptyProfile i j = 1 / ((2 : ℕ) : ℝ) := by
-  sorry
-theorem probSuccessRobust_of_pos_eq {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : p.pos i = p.pos j) :
-    probSuccessRobust p i j = 1 / ((2 : ℕ) : ℝ) := by
-  sorry
-theorem probSuccessRobust_of_weights_zero {n : ℕ} (p : Profile n) (i j : Fin n)
-    (h : ∀ k, p.weight k = 0) :
-    probSuccessRobust p i j = 1 / ((2 : ℕ) : ℝ) := by
-  sorry
-theorem weightedL1_eq_of_weights_zero {n : ℕ} (p : Profile n) (h : ∀ k, p.weight k = 0)
-    (y z : ℝ) : weightedL1 p y = weightedL1 p z := by
-  sorry
-theorem isWeightedMedian_of_weights_zero {n : ℕ} (p : Profile n) (h : ∀ k, p.weight k = 0)
-    (μ : ℝ) : IsWeightedMedian p μ := by
-  sorry
-theorem unnormPairwiseVote_of_weights_zero {n : ℕ} (p : Profile n) (h : ∀ k, p.weight k = 0)
-    (y z : ℝ) : unnormPairwiseVote p y z = 0 := by
-  sorry
-theorem totalSupportRobust_of_weights_zero {n : ℕ} (p : Profile n) (h : ∀ k, p.weight k = 0)
-    (span : ℝ) (j : Fin n) : totalSupportRobust p span j = 0 := by
-  sorry
-theorem probStatusQuoRobust_no_third_party {n : ℕ} (S P : Fin n → ℝ) (i j : Fin n)
-    (h : Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j) = ∅) :
-    probStatusQuoRobust S P i j = 1 := by
-  sorry
-theorem riskScoreRobust_of_degenerate {Sact Smax Smin : ℝ} (h : Smax ≤ Smin) :
-    riskScoreRobust Sact Smax Smin = 0 := by
-  sorry
 noncomputable def perceivedExpectedUtilityRobust {n : ℕ} (p : Profile n) (span : ℝ)
     (S Pext : Fin n → ℝ) (i j : Fin n) (μ Rji : ℝ) : ℝ :=
   let d := normDistRobust (p.pos i) (p.pos j) span
@@ -786,21 +528,11 @@ theorem perceivedExpectedUtilityRobust_bounds {n : ℕ} (p : Profile n) (span : 
       perceivedExpectedUtilityRobust p span S Pext i j μ Rji ≤ ((4 : ℕ) : ℝ) := by
   sorry
 noncomputable def learnRobust (L : ℤ) : ℝ := max (-1) (min 1 (L : ℝ))
-theorem learnRobust_mem (L : ℤ) : -1 ≤ learnRobust L ∧ learnRobust L ≤ 1 := by
-  sorry
-theorem learnRobust_eq {L : ℤ} (h1 : -1 ≤ (L : ℝ)) (h2 : (L : ℝ) ≤ 1) :
-    learnRobust L = (L : ℝ) := by
-  sorry
 noncomputable def updateRiskRobust (r β Si : ℝ) (L : ℤ) : ℝ :=
   max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) (r + β * Si * learnRobust L))
 theorem updateRiskRobust_mem_Icc (r β Si : ℝ) (L : ℤ) :
     1 / ((2 : ℕ) : ℝ) ≤ updateRiskRobust r β Si L ∧
       updateRiskRobust r β Si L ≤ ((2 : ℕ) : ℝ) := by
-  sorry
-theorem updateRiskRobust_eq_updateRisk {r β Si : ℝ} {L : ℤ}
-    (h1 : -1 ≤ (L : ℝ)) (h2 : (L : ℝ) ≤ 1)
-    (hlo : 1 / ((2 : ℕ) : ℝ) ≤ updateRisk r β Si L) (hhi : updateRisk r β Si L ≤ ((2 : ℕ) : ℝ)) :
-    updateRiskRobust r β Si L = updateRisk r β Si L := by
   sorry
 noncomputable def riskTrajectoryRobust (r β Si : ℝ) (o : OfferOutcome) : ℕ → ℝ
   | 0 => r
@@ -808,5 +540,267 @@ noncomputable def riskTrajectoryRobust (r β Si : ℝ) (o : OfferOutcome) : ℕ 
 theorem riskTrajectoryRobust_mem_Icc (r β Si : ℝ) (o : OfferOutcome) (k : ℕ) :
     1 / ((2 : ℕ) : ℝ) ≤ riskTrajectoryRobust r β Si o (k + 1) ∧
       riskTrajectoryRobust r β Si o (k + 1) ≤ ((2 : ℕ) : ℝ) := by
+  sorry
+noncomputable def playerEU {n : ℕ} (p : Profile n) (span μ Q r P : ℝ) (i j : Fin n) : ℝ :=
+  let d := |p.pos i - p.pos j| / span
+  expectedUtility (p.sal j) P Q (probPositiveChange (p.pos i) (p.pos j) μ)
+    (utilSuccess d r) (utilFail d r) (utilStatusQuo r)
+    (utilBetter (p.pos i) (p.pos j) μ span r)
+    (utilWorse (p.pos i) (p.pos j) μ span r)
+noncomputable def offerScenario {n : ℕ} (p : Profile n) (span μ Qi Qj ri rj Pij Pji : ℝ)
+    (i j : Fin n) : Scenario :=
+  classifyScenario (playerEU p span μ Qi ri Pij i j) (playerEU p span μ Qj rj Pji j i)
+noncomputable def offerScenarioPrinted {n : ℕ} (p : Profile n) (span μ Qi Qj ri rj : ℝ)
+    (i j : Fin n) : Scenario :=
+  offerScenario p span μ Qi Qj ri rj (probSuccessPrinted p i j) (probSuccessPrinted p j i) i j
+noncomputable def offerScenarioRefined {n : ℕ} (p : Profile n) (span μ Qi Qj ri rj : ℝ)
+    (i j : Fin n) : Scenario :=
+  offerScenario p span μ Qi Qj ri rj (probSuccess p i j) (probSuccess p j i) i j
+noncomputable def euProbThreshold (Sj Q T Usi Ufi Usq Ubi Uwi : ℝ) : ℝ :=
+  -(expectedUtility Sj 0 Q T Usi Ufi Usq Ubi Uwi) / (Sj * (Usi - Ufi))
+theorem classifyScenario_ne_of_sign_flip {ei₁ ei₂ ej : ℝ}
+    (h : (0 < ei₁ ∧ ei₂ ≤ 0) ∨ (ei₁ ≤ 0 ∧ 0 < ei₂)) :
+    classifyScenario ei₁ ej ≠ classifyScenario ei₂ ej := by
+  sorry
+theorem expectedUtility_pos_iff_gt_threshold {Sj P Q T Usi Ufi Usq Ubi Uwi : ℝ}
+    (hSj : 0 < Sj) (hU : Ufi < Usi) :
+    0 < expectedUtility Sj P Q T Usi Ufi Usq Ubi Uwi ↔
+      euProbThreshold Sj Q T Usi Ufi Usq Ubi Uwi < P := by
+  sorry
+theorem phantom_challenge_of_prob_gt_one {Sj P_bad P_valid Q T Usi Ufi Usq Ubi Uwi ej : ℝ}
+    (hSj : 0 < Sj) (hU : Ufi < Usi)
+    (hno : expectedUtility Sj 1 Q T Usi Ufi Usq Ubi Uwi ≤ 0)
+    (hvalid : P_valid ≤ 1)
+    (hbad : euProbThreshold Sj Q T Usi Ufi Usq Ubi Uwi < P_bad) :
+    1 < P_bad ∧
+    expectedUtility Sj P_valid Q T Usi Ufi Usq Ubi Uwi ≤ 0 ∧
+    0 < expectedUtility Sj P_bad Q T Usi Ufi Usq Ubi Uwi ∧
+    classifyScenario (expectedUtility Sj P_bad Q T Usi Ufi Usq Ubi Uwi) ej ≠
+      classifyScenario (expectedUtility Sj P_valid Q T Usi Ufi Usq Ubi Uwi) ej := by
+  sorry
+theorem probSuccessPrinted_out_of_unit_of_mixed_support {n : ℕ} (p : Profile n) (i j : Fin n)
+    (hneg : 0 < ∑ k ∈ Finset.univ.filter (fun k => netSupport p i j k < 0), (-netSupport p i j k))
+    (hgt : (∑ k ∈ Finset.univ.filter (fun k => netSupport p i j k < 0), (-netSupport p i j k)) <
+      ∑ k ∈ Finset.univ.filter (fun k => 0 < netSupport p i j k), netSupport p i j k) :
+    1 < probSuccessPrinted p i j ∧ probSuccessPrinted p j i < 0 ∧
+      1 / ((2 : ℕ) : ℝ) < probSuccess p i j ∧ probSuccess p i j < 1 := by
+  sorry
+noncomputable def cs2Profile : Profile 10 where
+  pos := ![((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ),
+           ((10 : ℕ) : ℝ), ((10 : ℕ) : ℝ), ((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((7 : ℕ) : ℝ)]
+  cap := ![((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((3 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((5 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((5 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  sal := ![((80 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((40 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((20 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((80 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((60 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((60 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((90 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((10 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           1, ((70 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  cap_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_le_one := by intro i; fin_cases i <;> norm_num
+theorem cs2_belgium_france_scenario_flip :
+    probSuccessPrinted cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) ∧
+    probSuccess cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.jAcquiesces ∧
+    offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.conflict ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 ≠
+      offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 := by
+  sorry
+noncomputable def cs3Profile : Profile 8 where
+  pos := ![1, ((2 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ),
+           ((5 : ℕ) : ℝ), ((5 : ℕ) : ℝ), ((8 : ℕ) : ℝ), ((10 : ℕ) : ℝ)]
+  cap := ![((24 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((20 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((64 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((7 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((21 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((30 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  sal := ![((70 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), 1, 1, ((60 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           1, ((25 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), 1, ((70 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  cap_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_le_one := by intro i; fin_cases i <;> norm_num
+theorem cs3_ghalibaf_jalili_scenario_flip :
+    probSuccess cs3Profile 4 0 = ((2285 : ℕ) : ℝ) / ((2701 : ℕ) : ℝ) ∧
+    offerScenarioPrinted cs3Profile ((9 : ℕ) : ℝ) ((5 : ℕ) : ℝ) 1 1 1 1 4 0 = Scenario.jAcquiesces ∧
+    offerScenarioRefined cs3Profile ((9 : ℕ) : ℝ) ((5 : ℕ) : ℝ) 1 1 1 1 4 0 = Scenario.compromise ∧
+    offerScenarioPrinted cs3Profile ((9 : ℕ) : ℝ) ((5 : ℕ) : ℝ) 1 1 1 1 4 0 ≠
+      offerScenarioRefined cs3Profile ((9 : ℕ) : ℝ) ((5 : ℕ) : ℝ) 1 1 1 1 4 0 := by
+  sorry
+def netSupportPos {n : ℕ} (p : Profile n) (xi xj : ℝ) (k : Fin n) : ℝ :=
+  p.weight k * (|p.pos k - xj| - |p.pos k - xi|)
+noncomputable def absSupportSumPos {n : ℕ} (p : Profile n) (xi xj : ℝ) : ℝ :=
+  ∑ k : Fin n, |netSupportPos p xi xj k|
+noncomputable def probSuccessPosRobust {n : ℕ} (p : Profile n) (xi xj : ℝ) : ℝ :=
+  if absSupportSumPos p xi xj = 0 then 1 / ((2 : ℕ) : ℝ)
+  else (∑ k ∈ Finset.univ.filter (fun k => 0 < netSupportPos p xi xj k),
+    netSupportPos p xi xj k) / absSupportSumPos p xi xj
+theorem probSuccessPosRobust_eq_probSuccessRobust {n : ℕ} (p : Profile n) (i j : Fin n) :
+    probSuccessPosRobust p (p.pos i) (p.pos j) = probSuccessRobust p i j := by
+  sorry
+theorem probSuccessPosRobust_emptyProfile (xi xj : ℝ) :
+    probSuccessPosRobust emptyProfile xi xj = 1 / ((2 : ℕ) : ℝ) := by
+  sorry
+theorem emptyProfile_totalWeight_and_median (μ : ℝ) :
+    emptyProfile.totalWeight = 0 ∧ IsWeightedMedian emptyProfile μ := by
+  sorry
+theorem unnormPairwiseVote_eq_majority_sub_interior {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) :
+    unnormPairwiseVote p y z =
+      (z - y) * (majorityWeight p y z - majorityWeight p z y) -
+      ((2 : ℕ) : ℝ) *
+        (∑ k ∈ Finset.univ.filter (fun k => y < p.pos k ∧ p.pos k < (y + z) / ((2 : ℕ) : ℝ)),
+          p.weight k * (p.pos k - y)) +
+      ((2 : ℕ) : ℝ) *
+        (∑ k ∈ Finset.univ.filter (fun k => (y + z) / ((2 : ℕ) : ℝ) < p.pos k ∧ p.pos k < z),
+          p.weight k * (z - p.pos k)) := by
+  sorry
+theorem unnormPairwiseVote_eq_of_no_interior {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) (hno : ∀ k : Fin n, y < p.pos k → p.pos k < z → p.weight k = 0) :
+    unnormPairwiseVote p y z = (z - y) * (majorityWeight p y z - majorityWeight p z y) := by
+  sorry
+theorem aggregateDistance_iff_weightedMajority_of_no_interior {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) (hno : ∀ k : Fin n, y < p.pos k → p.pos k < z → p.weight k = 0) :
+    0 ≤ unnormPairwiseVote p y z ↔ WeightedMajorityPref p y z := by
+  sorry
+theorem exists_left_interior_voter_of_divergence {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) (hmaj : WeightedMajorityPref p y z) (hdist : unnormPairwiseVote p y z < 0) :
+    ∃ k : Fin n, 0 < p.weight k ∧ y < p.pos k ∧ p.pos k < (y + z) / ((2 : ℕ) : ℝ) := by
+  sorry
+theorem exists_right_interior_voter_of_divergence {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) (hmaj : WeightedMajorityPref p z y) (hdist : 0 < unnormPairwiseVote p y z) :
+    ∃ k : Fin n, 0 < p.weight k ∧ (y + z) / ((2 : ℕ) : ℝ) < p.pos k ∧ p.pos k < z := by
+  sorry
+theorem exists_interior_voter_of_divergence {n : ℕ} (p : Profile n) {y z : ℝ}
+    (hyz : y < z) (hdis : ¬ (0 ≤ unnormPairwiseVote p y z ↔ WeightedMajorityPref p y z)) :
+    ∃ k : Fin n, 0 < p.weight k ∧ y < p.pos k ∧ p.pos k < z := by
+  sorry
+theorem weightedMedian_shared_winner {n : ℕ} (p : Profile n) {μ : ℝ}
+    (hμ : IsWeightedMedian p μ) :
+    IsCondorcetWinner p μ ∧ IsWeightedMajorityWinner p μ := by
+  sorry
+noncomputable def probSuccessMajority {n : ℕ} (p : Profile n) (i j : Fin n) : ℝ :=
+  let denom := majorityWeight p (p.pos i) (p.pos j) + majorityWeight p (p.pos j) (p.pos i)
+  if denom = 0 then 1 / ((2 : ℕ) : ℝ)
+  else majorityWeight p (p.pos i) (p.pos j) / denom
+noncomputable def offerScenarioMajority {n : ℕ} (p : Profile n) (span μ Qi Qj ri rj : ℝ)
+    (i j : Fin n) : Scenario :=
+  offerScenario p span μ Qi Qj ri rj (probSuccessMajority p i j) (probSuccessMajority p j i) i j
+noncomputable def divergenceProfile3 : Profile 3 where
+  pos := ![0, ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ)]
+  cap := ![((10 : ℕ) : ℝ) / ((7 : ℕ) : ℝ), ((2 : ℕ) : ℝ), ((2 : ℕ) : ℝ)]
+  sal := ![((7 : ℕ) : ℝ) / ((10 : ℕ) : ℝ), 1, 1]
+  cap_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_le_one := by intro i; fin_cases i <;> norm_num
+theorem divergenceProfile3_scenario_flip :
+    unnormPairwiseVote divergenceProfile3 0 ((10 : ℕ) : ℝ) = -((6 : ℕ) : ℝ) ∧
+    majorityWeight divergenceProfile3 0 ((10 : ℕ) : ℝ) = ((3 : ℕ) : ℝ) ∧
+    majorityWeight divergenceProfile3 ((10 : ℕ) : ℝ) 0 = ((2 : ℕ) : ℝ) ∧
+    offerScenarioRefined divergenceProfile3 ((10 : ℕ) : ℝ) ((4 : ℕ) : ℝ) 1 1 1 1 0 2 =
+      Scenario.compromise ∧
+    offerScenarioMajority divergenceProfile3 ((10 : ℕ) : ℝ) ((4 : ℕ) : ℝ) 1 1 1 1 0 2 =
+      Scenario.conflict ∧
+    offerScenarioRefined divergenceProfile3 ((10 : ℕ) : ℝ) ((4 : ℕ) : ℝ) 1 1 1 1 0 2 ≠
+      offerScenarioMajority divergenceProfile3 ((10 : ℕ) : ℝ) ((4 : ℕ) : ℝ) 1 1 1 1 0 2 := by
+  sorry
+noncomputable def cs1Profile : Profile 17 where
+  pos := ![((1425 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1420 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1420 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1410 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1410 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1410 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1400 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1395 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1390 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1375 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1340 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1335 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1325 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1300 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1300 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((1290 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((1285 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  cap := ![((65 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((85 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((55 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((70 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((50 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((65 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((85 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((95 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((60 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((95 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((45 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           1, ((105 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((60 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((80 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  sal := ![((80 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((85 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((65 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((90 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((85 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((90 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((80 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((95 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((90 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((90 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((70 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((85 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
+           ((75 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)]
+  cap_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_nonneg := by intro i; fin_cases i <;> norm_num
+  sal_le_one := by intro i; fin_cases i <;> norm_num
+theorem cs1_saudi_ecuador_rule_divergence :
+    unnormPairwiseVote cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) < 0 ∧
+    majorityWeight cs1Profile (cs1Profile.pos 12) (cs1Profile.pos 0) <
+      majorityWeight cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) ∧
+    offerScenarioRefined cs1Profile (((14 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) (((55 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) 1 1 1 1 0 12 =
+      Scenario.compromise ∧
+    offerScenarioMajority cs1Profile (((14 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) (((55 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) 1 1 1 1 0 12 =
+      Scenario.conflict ∧
+    offerScenarioRefined cs1Profile (((14 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) (((55 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) 1 1 1 1 0 12 ≠
+      offerScenarioMajority cs1Profile (((14 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)) (((55 : ℕ) : ℝ) / ((4 : ℕ) : ℝ)) 1 1 1 1 0 12 := by
+  sorry
+noncomputable def endogenousEU (Sj P d r : ℝ) : ℝ :=
+  expectedUtility Sj P 1 0 (utilSuccess d r) (utilFail d r) (utilStatusQuo r) 0 0
+theorem endogenousEU_pos_of_r_mem_Ioc {Sj P d r : ℝ}
+    (hd0 : 0 < d) (hd1 : d < 1) (hSj0 : 0 ≤ Sj) (hSj1 : Sj ≤ 1)
+    (hP : 1 / ((2 : ℕ) : ℝ) < P) (hP1 : P ≤ 1) (hr0 : 0 < r) (hr1 : r ≤ 1) :
+    0 < endogenousEU Sj P d r := by
+  sorry
+theorem endogenousEU_neg_of_r_neg {Sj P d r : ℝ}
+    (hd0 : 0 < d) (hd1 : d < 1) (hSj0 : 0 ≤ Sj) (hSj1 : Sj ≤ 1)
+    (hP : 1 / ((2 : ℕ) : ℝ) < P) (hP1 : P ≤ 1) (hr : r < 0) :
+    endogenousEU Sj P d r < 0 := by
+  sorry
+noncomputable def bargainingStep (Sj P d β Si : ℝ) (o : OfferOutcome) (st : ℝ × ℤ) : ℝ × ℤ :=
+  if 0 < endogenousEU Sj P d st.1 then
+    let L' := updateLearn st.2 o
+    (updateRisk st.1 β Si L', L')
+  else st
+noncomputable def bargainingStepClamped (Sj P d β Si : ℝ) (o : OfferOutcome) (st : ℝ × ℤ) : ℝ × ℤ :=
+  if 0 < endogenousEU Sj P d st.1 then
+    let L' := updateLearn st.2 o
+    (updateRiskClamped st.1 β Si L', L')
+  else st
+noncomputable def bargainingRun (Sj P d β Si r₀ : ℝ) (o : OfferOutcome) (k : ℕ) : ℝ × ℤ :=
+  Nat.rec (motive := fun _ => ℝ × ℤ) (r₀, 0) (fun _ st => bargainingStep Sj P d β Si o st) k
+noncomputable def bargainingRunClamped (Sj P d β Si r₀ : ℝ) (o : OfferOutcome) (k : ℕ) : ℝ × ℤ :=
+  Nat.rec (motive := fun _ => ℝ × ℤ) (r₀, 0) (fun _ st => bargainingStepClamped Sj P d β Si o st) k
+theorem bargainingRunClamped_stays_pos {Sj P d β Si r₀ : ℝ} {o : OfferOutcome}
+    (hd0 : 0 < d) (hd1 : d < 1) (hSj0 : 0 ≤ Sj) (hSj1 : Sj ≤ 1)
+    (hP : 1 / ((2 : ℕ) : ℝ) < P) (hP1 : P ≤ 1) (hβ : 0 < β) (hS : 0 < Si)
+    (hrlo : 1 / ((2 : ℕ) : ℝ) ≤ r₀) (hrhi : r₀ ≤ 1)
+    (ho : learnDelta o < 0) :
+    ∀ k : ℕ,
+      1 / ((2 : ℕ) : ℝ) ≤ (bargainingRunClamped Sj P d β Si r₀ o k).1 ∧
+      (bargainingRunClamped Sj P d β Si r₀ o k).1 ≤ 1 ∧
+      (bargainingRunClamped Sj P d β Si r₀ o k).2 ≤ 0 ∧
+      0 < endogenousEU Sj P d (bargainingRunClamped Sj P d β Si r₀ o k).1 := by
+  sorry
+theorem bargainingRun_exists_nonpos {Sj P d β Si r₀ : ℝ} {o : OfferOutcome}
+    (hd0 : 0 < d) (hd1 : d < 1) (hSj0 : 0 ≤ Sj) (hSj1 : Sj ≤ 1)
+    (hP : 1 / ((2 : ℕ) : ℝ) < P) (hP1 : P ≤ 1) (hβ : 0 < β) (hS : 0 < Si)
+    (hrlo : 1 / ((2 : ℕ) : ℝ) ≤ r₀) (hrhi : r₀ ≤ 1)
+    (ho : learnDelta o < 0) :
+    ∃ k : ℕ, (bargainingRun Sj P d β Si r₀ o k).1 ≤ 0 := by
+  sorry
+theorem cs3_ghalibaf_jalili_reachable_escape_and_flip (ej : ℝ) :
+    let Sj := ((7 : ℕ) : ℝ) / ((10 : ℕ) : ℝ)
+    let P := ((2285 : ℕ) : ℝ) / ((2701 : ℕ) : ℝ)
+    let d := ((4 : ℕ) : ℝ) / ((9 : ℕ) : ℝ)
+    let β := 1 / ((100 : ℕ) : ℝ)
+    let Si := (1 : ℝ)
+    (bargainingRun Sj P d β Si 1 OfferOutcome.confrontationILoses 6).1 = ((37 : ℕ) : ℝ) / ((100 : ℕ) : ℝ) ∧
+    (bargainingRun Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1 = -(((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ)) ∧
+    (bargainingRunClamped Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1 = 1 / ((2 : ℕ) : ℝ) ∧
+    classifyScenario (endogenousEU Sj P d (bargainingRun Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1) ej ≠
+      classifyScenario (endogenousEU Sj P d (bargainingRunClamped Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1) ej := by
   sorry
 end Preana

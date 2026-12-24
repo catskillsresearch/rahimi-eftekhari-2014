@@ -20,7 +20,8 @@ PARAPHRASE = ROOT / "source_paraphrase.md"
 
 MODULE_TITLES: dict[str, str] = {
     "ROOT": "Library root",
-    "Extensions": "Extensions beyond the paper: robust guards and stronger results",
+    "Extensions": "Supporting robustness guards and boundary bounds",
+    "Decisions": "Offer-scenario decisions, rule divergence, and reachable trajectories",
     "Basic": "Stakeholder profiles, pairwise votes, and the weighted median voter",
     "Probabilities": "Success, status-quo, and positive-change probabilities",
     "ExpectedUtility": "Component utilities, expected utility of a challenge, and offer scenarios",
@@ -36,6 +37,7 @@ MODULE_ITEMS: dict[str, list[str]] = {
     "RiskLearning": ["D11", "D12", "T14", "D13", "D14", "T15"],
     "CaseStudies": ["E1", "E2", "E3"],
     "Extensions": ["X1", "X2", "X3", "X4", "X5", "X6", "X7"],
+    "Decisions": ["X8", "X9", "X10", "X11"],
 }
 
 SECTION_BLURBS: dict[str, str] = {
@@ -76,6 +78,16 @@ SECTION_BLURBS: dict[str, str] = {
         "presidential election (E3, Table 4). The input data are encoded exactly as rational "
         "numbers, and total weights, initial weighted medians, and the Table 1 versus Table 2 "
         "discrepancy on MILITARY's initial position are checked by exact rational arithmetic."
+    ),
+    "Section8": (
+        "Decision-level consequences of the robustness extensions beyond the paper: when the "
+        "refined Eq. (4) win probability changes Preana's selected offer scenario, illustrated on "
+        "Case Studies 2 and 3 (X8); non-vacuous empty-profile coverage via a position-based win "
+        "probability (X9); an exact decomposition characterizing when Preana's aggregate-distance "
+        "rule diverges from weighted majority on the line, with a 3-player tightness example and "
+        "a Case Study 1 scenario flip (X10); and endogenous multi-round bargaining trajectories "
+        "showing risk inversion below zero, reachable escape, and a round-8 scenario flip between "
+        "clamped and unclamped updates at Case Study 3 parameters (X11)."
     ),
     "Section7": (
         "Extensions beyond the paper, added after the Palomar review: robust guarded variants of "

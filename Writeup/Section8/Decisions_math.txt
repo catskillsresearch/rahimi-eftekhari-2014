@@ -1,0 +1,45 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X8: Offer-Scenario Selection and Impact of the Probability Refinement (Extension beyond the paper)**
+
+Evaluating Preana's six-sector scenario classification (Section 2.7, Figure 3) with the printed Eq. (4) win probability versus the refined $\sum_k |a_k|$ variant yields:
+- **Sign-flip invariance**: flipping the sign of $e_i$ strictly across $0$ changes the selected scenario for every opponent utility $e_j$ (`classifyScenario_ne_of_sign_flip`).
+- **Exact threshold characterization**: for $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0 \iff P > P^*$ where $P^* = -E(U)(0) / (S_j (U_{si} - U_{fi}))$ (`expectedUtility_pos_iff_gt_threshold`).
+- **Out-of-range challenge theorem**: whenever $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, any out-of-range $P_{\text{bad}} > P^*$ yields $E(U)(P_{\text{bad}}) > 0$ and selects a different scenario from every valid $P \in [0, 1]$ (`phantom_challenge_of_prob_gt_one`).
+- **Mixed support**: whenever both positive and negative support sums are nonzero and unequal, the printed Eq. (4) formula exceeds $1$ in one direction and is negative in the other, while the refined formula stays in $(1/2, 1)$ (`probSuccessPrinted_out_of_unit_of_mixed_support`).
+- **Case-study scenario flips**: at $Q = 1, r = 1$, in Case Study 2 (Belgium vs France) the printed Eq. (4) probabilities $341/5$ and $-336/5$ select `jAcquiesces` whereas the refined probabilities $341/677$ and $336/677$ select `conflict` (`cs2_belgium_france_scenario_flip`); in Case Study 3 (Ghalibaf vs Jalili) the printed formula selects `jAcquiesces` whereas the refined probabilities $2285/2701$ and $416/2701$ select `compromise` (`cs3_ghalibaf_jalili_scenario_flip`).
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X9: Non-Vacuous Empty-Profile Coverage (Extension beyond the paper)**
+
+A position-based robust win probability `probSuccessPosRobust p xi xj` takes arbitrary real positions $x_i, x_j \in \mathbb{R}$, agrees with `probSuccessRobust` on indexed players, and evaluates non-vacuously on `emptyProfile : Profile 0` to $1/2$ for every $x_i, x_j \in \mathbb{R}$. On `emptyProfile`, the total weight is $0$ and every $\mu \in \mathbb{R}$ is a weighted median.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X10: Divergence Characterization Between Aggregate Distance and Weighted Majority (Extension beyond the paper)**
+
+For any profile $p$ and positions $y < z$ with midpoint $m = (y + z)/2$, Preana's unnormalized pairwise vote satisfies the exact decomposition
+$$\tilde{v}(y, z) = (z - y)\bigl(M(y, z) - M(z, y)\bigr) - 2 \sum_{y < x_k < m} w_k (x_k - y) + 2 \sum_{m < x_k < z} w_k (z - x_k).$$
+Consequently:
+- When no positive-weight player lies strictly in $(y, z)$, $\tilde{v}(y, z) = (z - y)(M(y, z) - M(z, y))$, so aggregate distance and weighted majority agree identically (`unnormPairwiseVote_eq_of_no_interior`, `aggregateDistance_iff_weightedMajority_of_no_interior`).
+- Any divergence requires a positive-weight interior voter strictly in $(y, z)$, and directionally in $(y, m)$ when majority favors $y$ while distance favors $z$ (and in $(m, z)$ in the reverse case) (`exists_left_interior_voter_of_divergence`, `exists_right_interior_voter_of_divergence`, `exists_interior_voter_of_divergence`).
+- Both rules share every weighted median as a weak Condorcet and weighted-majority winner (`weightedMedian_shared_winner`).
+- Tightness and offer-decision impact: in a 3-player profile with a single interior voter at $4 \in (0, 5)$ (`divergenceProfile3_scenario_flip`) and in Case Study 1 (Saudi Arabia vs Ecuador, `cs1_saudi_ecuador_rule_divergence`), the two rules diverge and flip the selected offer scenario at $Q = 1, r = 1$ from `compromise` (aggregate distance) to `conflict` (weighted majority).
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X11: Endogenous Bargaining Trajectories, Risk Inversion, and Clamping Impact (Extension beyond the paper)**
+
+In an endogenous multi-round bargaining loop (`bargainingRun` and `bargainingRunClamped`), player $i$ initiates a challenge in round $k$ whenever `endogenousEU` at the current risk factor $r_k$ is strictly positive, recording outcome $o$ and updating $(L, r)$ via Eq. (7) (unclamped or clamped to $[1/2, 2]$); otherwise $i$ stays in stalemate.
+- **Risk-inversion theorem**: for $0 < d < 1$, $S_j \in [0, 1]$, and $P \in (1/2, 1]$, `endogenousEU` at $Q = 1$ is strictly positive for all $r \in (0, 1]$ (by concavity of $x \mapsto x^r$) and strictly negative for all $r < 0$ (by AM-GM on $a^r, c^r$) (`endogenousEU_pos_of_r_mem_Ioc`, `endogenousEU_neg_of_r_neg`).
+- **General reachable escape**: under any losing outcome (`learnDelta o < 0`), the clamped trajectory remains in $[1/2, 1]$ with positive expected utility at every round (`bargainingRunClamped_stays_pos`), whereas the unclamped endogenous trajectory reaches a finite round with $r_k \le 0$ (`bargainingRun_exists_nonpos`).
+- **Case Study 3 instantiation**: at Ghalibaf vs Jalili parameters ($\beta = 0.01$, $S_i = 1$, $S_j = 7/10$, $P = 2285/2701$, $d = 4/9$, $r_0 = 1$, `confrontationILoses`), the unclamped trajectory escapes $[1/2, 2]$ at round 6 ($r_6 = 37/100$) and crosses below $0$ at round 8 ($r_8 = -8/100$), while the clamped trajectory stays at $1/2$, flipping `classifyScenario` at reachable round 8 for every opponent utility $e_j$ (`cs3_ghalibaf_jalili_reachable_escape_and_flip`).
+
+</div>

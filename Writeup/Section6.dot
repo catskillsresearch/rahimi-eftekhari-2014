@@ -11,9 +11,11 @@ digraph Section6 {
   "ROOT" -> "Basic";
   "CaseStudies" [label="CaseStudies: oil, EU\nemissions, Iran 2013 (E1-E3)"];
   "ROOT" -> "CaseStudies";
+  "Decisions" [label="Decisions: scenario flips,\nrule divergence, trajectories\n(X8-X11)"];
+  "ROOT" -> "Decisions";
   "ExpectedUtility" [label="ExpectedUtility: utilities,\nE(U), scenarios (D7-D10,\nT10-T13)"];
   "ROOT" -> "ExpectedUtility";
-  "Extensions" [label="Extensions: robust guards,\nstronger results (X1-X6)"];
+  "Extensions" [label="Extensions: supporting\nrobustness guards and bounds\n(X1-X7)"];
   "ROOT" -> "Extensions";
   "Probabilities" [label="Probabilities: P, Q, T (D4-D6,\nT5-T9)"];
   "ROOT" -> "Probabilities";

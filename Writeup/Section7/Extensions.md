@@ -1,4 +1,4 @@
-# Extensions beyond the paper: robust guards and stronger results
+# Supporting robustness guards and boundary bounds
 
 @import "Extensions_math.txt" {code_block=false}
 

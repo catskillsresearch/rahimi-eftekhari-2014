@@ -320,11 +320,45 @@ The perceived expected utility is the expected-utility formula with $U_{si}$, $U
 - **Outcome:** Extension beyond the paper. Formalized and proved (`Preana.riskScoreRobust`, `Preana.riskFactorRobust`, `Preana.probStatusQuoRobust`, `Preana.normDistRobust`, `Preana.utilBaseRobust`, `Preana.expectedUtilityRobust_bounds`, `Preana.robustPipelineEU_bounds`).
 
 ### X7. Boundary Cases: Explicit Guards and Stronger Results (Extension beyond the paper)
-- Empty player set: on the profile with no players, the repaired success probability is 0 in both directions, while the robust probability is 1/2 in both directions.
+- Empty player set: handled non-vacuously via the position-based robust win probability in item X9 (`probSuccessPosRobust_emptyProfile`, evaluating to $1/2$ for all real positions $x_i, x_j \in \mathbb{R}$), alongside total weight $0$ and every real number being a weighted median.
 - Coincident positions and all weights zero: in both cases the robust success probability is 1/2. When all voting weights are zero, every position is a weighted median, and the robust total support of every player is 0 for every span.
 - No third party: when no player other than $i$ and $j$ remains, the robust status-quo probability is 1 (the empty product).
 - Degenerate salience range: when $S_{\max} \le S_{\min}$, the robust risk score is 0, risk neutral.
 - Learning values outside $[-1, 1]$ and $\beta$ outside $(0, 1)$: the robust learning entry clamps the integer learning value to $[-1, 1]$, and the robust learning update clamps its result to $[1/2, 2]$. It lies in $[1/2, 2]$ for every $r$, $\beta$, $S_i$ and $L$, and agrees with Eq. 7 when $L \in [-1, 1]$ and the Eq. 7 result is in $[1/2, 2]$. Its repeated-outcome trajectory stays in $[1/2, 2]$ after every round.
 - Robust perceived expected utility (Eq. 3): built from the robust pieces with the component utilities at the robust risk factor of the perceived score, it lies in $[-4, 4]$ with no hypotheses.
 
-- **Outcome:** Extension beyond the paper. Formalized and proved (`probSuccessRobust_emptyProfile`, `probSuccessRobust_of_pos_eq`, `probSuccessRobust_of_weights_zero`, `isWeightedMedian_of_weights_zero`, `totalSupportRobust_of_weights_zero`, `probStatusQuoRobust_no_third_party`, `riskScoreRobust_of_degenerate`, `updateRiskRobust`, `updateRiskRobust_mem_Icc`, `updateRiskRobust_eq_updateRisk`, `riskTrajectoryRobust_mem_Icc`, `perceivedExpectedUtilityRobust_bounds`).
+- **Outcome:** Extension beyond the paper. Formalized and proved (`probSuccessRobust_of_pos_eq`, `probSuccessRobust_of_weights_zero`, `isWeightedMedian_of_weights_zero`, `totalSupportRobust_of_weights_zero`, `probStatusQuoRobust_no_third_party`, `riskScoreRobust_of_degenerate`, `updateRiskRobust`, `updateRiskRobust_mem_Icc`, `updateRiskRobust_eq_updateRisk`, `riskTrajectoryRobust_mem_Icc`, `perceivedExpectedUtilityRobust_bounds`).
+
+### X8. Offer-Scenario Selection and Impact of the Probability Refinement (Extension beyond the paper)
+Evaluating Preana's six-sector scenario classification (Section 2.7, Figure 3) with the printed Eq. (4) win probability versus the refined $\sum_k |a_k|$ variant yields:
+- **Sign-flip invariance**: flipping the sign of $e_i$ strictly across $0$ changes the selected scenario for every opponent utility $e_j$ (`classifyScenario_ne_of_sign_flip`).
+- **Exact threshold characterization**: for $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0 \iff P > P^*$ where $P^* = -E(U)(0) / (S_j (U_{si} - U_{fi}))$ (`expectedUtility_pos_iff_gt_threshold`).
+- **Out-of-range challenge theorem**: whenever $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, any out-of-range $P_{\text{bad}} > P^*$ yields $E(U)(P_{\text{bad}}) > 0$ and selects a different scenario from every valid $P \in [0, 1]$ (`phantom_challenge_of_prob_gt_one`).
+- **Mixed support**: whenever both positive and negative support sums are nonzero and unequal, the printed Eq. (4) formula exceeds $1$ in one direction and is negative in the other, while the refined formula stays in $(1/2, 1)$ (`probSuccessPrinted_out_of_unit_of_mixed_support`).
+- **Case-study scenario flips**: at $Q = 1, r = 1$, in Case Study 2 (Belgium vs France) the printed Eq. (4) probabilities $341/5$ and $-336/5$ select `jAcquiesces` whereas the refined probabilities $341/677$ and $336/677$ select `conflict` (`cs2_belgium_france_scenario_flip`); in Case Study 3 (Ghalibaf vs Jalili) the printed formula selects `jAcquiesces` whereas the refined probabilities $2285/2701$ and $416/2701$ select `compromise` (`cs3_ghalibaf_jalili_scenario_flip`).
+
+- **Outcome:** Extension beyond the paper. Formalized and proved in `Preana/Decisions.lean`.
+
+### X9. Non-Vacuous Empty-Profile Coverage (Extension beyond the paper)
+A position-based robust win probability `probSuccessPosRobust p xi xj` takes arbitrary real positions $x_i, x_j \in \mathbb{R}$, agrees with `probSuccessRobust` on indexed players, and evaluates non-vacuously on `emptyProfile : Profile 0` to $1/2$ for every $x_i, x_j \in \mathbb{R}$. On `emptyProfile`, the total weight is $0$ and every $\mu \in \mathbb{R}$ is a weighted median.
+
+- **Outcome:** Extension beyond the paper. Formalized and proved (`probSuccessPosRobust_eq_probSuccessRobust`, `probSuccessPosRobust_emptyProfile`, `emptyProfile_totalWeight_and_median`).
+
+### X10. Divergence Characterization Between Aggregate Distance and Weighted Majority (Extension beyond the paper)
+For any profile $p$ and positions $y < z$ with midpoint $m = (y + z)/2$, Preana's unnormalized pairwise vote satisfies the exact decomposition
+$$\tilde{v}(y, z) = (z - y)\bigl(M(y, z) - M(z, y)\bigr) - 2 \sum_{y < x_k < m} w_k (x_k - y) + 2 \sum_{m < x_k < z} w_k (z - x_k).$$
+Consequently:
+- When no positive-weight player lies strictly in $(y, z)$, $\tilde{v}(y, z) = (z - y)(M(y, z) - M(z, y))$, so aggregate distance and weighted majority agree identically (`unnormPairwiseVote_eq_of_no_interior`, `aggregateDistance_iff_weightedMajority_of_no_interior`).
+- Any divergence requires a positive-weight interior voter strictly in $(y, z)$, and directionally in $(y, m)$ when majority favors $y$ while distance favors $z$ (and in $(m, z)$ in the reverse case) (`exists_left_interior_voter_of_divergence`, `exists_right_interior_voter_of_divergence`, `exists_interior_voter_of_divergence`).
+- Both rules share every weighted median as a weak Condorcet and weighted-majority winner (`weightedMedian_shared_winner`).
+- Tightness and offer-decision impact: in a 3-player profile with a single interior voter at $4 \in (0, 5)$ (`divergenceProfile3_scenario_flip`) and in Case Study 1 (Saudi Arabia vs Ecuador, `cs1_saudi_ecuador_rule_divergence`), the two rules diverge and flip the selected offer scenario at $Q = 1, r = 1$ from `compromise` (aggregate distance) to `conflict` (weighted majority).
+
+- **Outcome:** Extension beyond the paper. Formalized and proved in `Preana/Decisions.lean`.
+
+### X11. Endogenous Bargaining Trajectories, Risk Inversion, and Clamping Impact (Extension beyond the paper)
+In an endogenous multi-round bargaining loop (`bargainingRun` and `bargainingRunClamped`), player $i$ initiates a challenge in round $k$ whenever `endogenousEU` at the current risk factor $r_k$ is strictly positive, recording outcome $o$ and updating $(L, r)$ via Eq. (7) (unclamped or clamped to $[1/2, 2]$); otherwise $i$ stays in stalemate.
+- **Risk-inversion theorem**: for $0 < d < 1$, $S_j \in [0, 1]$, and $P \in (1/2, 1]$, `endogenousEU` at $Q = 1$ is strictly positive for all $r \in (0, 1]$ (by concavity of $x \mapsto x^r$) and strictly negative for all $r < 0$ (by AM-GM on $a^r, c^r$) (`endogenousEU_pos_of_r_mem_Ioc`, `endogenousEU_neg_of_r_neg`).
+- **General reachable escape**: under any losing outcome (`learnDelta o < 0`), the clamped trajectory remains in $[1/2, 1]$ with positive expected utility at every round (`bargainingRunClamped_stays_pos`), whereas the unclamped endogenous trajectory reaches a finite round with $r_k \le 0$ (`bargainingRun_exists_nonpos`).
+- **Case Study 3 instantiation**: at Ghalibaf vs Jalili parameters ($\beta = 0.01$, $S_i = 1$, $S_j = 7/10$, $P = 2285/2701$, $d = 4/9$, $r_0 = 1$, `confrontationILoses`), the unclamped trajectory escapes $[1/2, 2]$ at round 6 ($r_6 = 37/100$) and crosses below $0$ at round 8 ($r_8 = -8/100$), while the clamped trajectory stays at $1/2$, flipping `classifyScenario` at reachable round 8 for every opponent utility $e_j$ (`cs3_ghalibaf_jalili_reachable_escape_and_flip`).
+
+- **Outcome:** Extension beyond the paper. Formalized and proved in `Preana/Decisions.lean`.

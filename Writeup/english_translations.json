@@ -1,6 +1,6 @@
 {
   "ROOT": {
-    "__module_summary__": "Root import barrel re-exporting all six modules of the Preana library (Basic, Probabilities, ExpectedUtility, RiskLearning, CaseStudies, and Extensions)."
+    "__module_summary__": "Root import barrel re-exporting all seven modules of the Preana library (Basic, Probabilities, ExpectedUtility, RiskLearning, CaseStudies, Extensions, and Decisions)."
   },
   "Basic": {
     "Profile": "A stakeholder profile with $n$ players: functions $\\operatorname{pos}, \\operatorname{cap}, \\operatorname{sal} : \\operatorname{Fin} n \\to \\mathbb{R}$ giving each player's position $x_i$, capability $c_i$, and salience $s_i$, together with proofs that $0 \\le c_i$, $0 \\le s_i$, and $s_i \\le 1$ for every $i$.",
@@ -245,5 +245,51 @@
     "riskScoreRobust_of_degenerate": "Extension beyond the paper. If $S_{\\max} \\le S_{\\min}$, the robust risk score is $0$ (risk neutral).",
     "perceivedExpectedUtilityRobust": "Extension beyond the paper. The robust perceived expected utility (Eq. 3) built from robust pieces, with the component utilities evaluated at the robust risk factor of the perceived score.",
     "perceivedExpectedUtilityRobust_bounds": "Extension beyond the paper. For every profile, span, parameter functions, players, median and perceived score, the robust perceived expected utility lies in $[-4, 4]$, with no hypotheses."
+  },
+  "Decisions": {
+    "playerEU": "Expected utility of player $i$ challenging player $j$ under win probability $P$, status-quo probability $Q$, risk factor $r$, issue span $\\Delta$, and median $\\mu$.",
+    "offerScenario": "Preana's six-sector offer scenario classification (Section 2.7, Figure 3) for pair $(i, j)$ under win probabilities $P_{ij}, P_{ji}$, status-quo probabilities $Q_i, Q_j$, and risk factors $r_i, r_j$.",
+    "offerScenarioPrinted": "Offer scenario selected using the printed Eq. (4) win probability.",
+    "offerScenarioRefined": "Offer scenario selected using the refined Eq. (4) win probability with $\\sum_k |a_k|$ in the denominator.",
+    "euProbThreshold": "The zero-utility win-probability threshold $P^*$ at which expected utility crosses zero, equal to $-E(U)(0)$ divided by $S_j (U_{si} - U_{fi})$.",
+    "classifyScenario_ne_of_sign_flip": "If $e_{i,1}$ and $e_{i,2}$ lie strictly on opposite sides of $0$, then the classified scenarios for $(e_{i,1}, e_j)$ and $(e_{i,2}, e_j)$ differ for every opponent utility $e_j$.",
+    "expectedUtility_pos_iff_gt_threshold": "Whenever $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0$ if and only if $P > P^*$.",
+    "phantom_challenge_of_prob_gt_one": "If $E(U)(1) \\le 0$ so no valid probability $P \\in [0, 1]$ yields positive expected utility, then any out-of-range $P_{\\mathrm{bad}} > P^*$ yields $P_{\\mathrm{bad}} > 1$, positive expected utility, and a strictly different classified scenario from every valid $P_{\\mathrm{valid}} \\le 1$.",
+    "probSuccessPrinted_out_of_unit_of_mixed_support": "Whenever both positive and negative support sums are positive and the positive sum exceeds the negative sum, the printed Eq. (4) probability exceeds $1$ in one direction and is negative in the reverse direction, while the refined probability lies in $(1/2, 1)$.",
+    "cs2Profile": "Exact real-valued encoding of Case Study 2 (Table 3, EU emission standards, 10 players) as a `Profile 10`.",
+    "cs2_belgium_france_scenario_flip": "In Case Study 2 (Belgium vs France, $Q = 1, r = 1$), the printed Eq. (4) win probability is $341/5$ and selects `jAcquiesces`, whereas the refined probability $341/677$ selects `conflict`.",
+    "cs3Profile": "Exact real-valued encoding of Case Study 3 (Table 4, Iran 2013 presidential election, 8 players) as a `Profile 8`.",
+    "cs3_ghalibaf_jalili_scenario_flip": "In Case Study 3 (Ghalibaf vs Jalili, $Q = 1, r = 1$), the printed Eq. (4) formula selects `jAcquiesces`, whereas the refined win probability $2285/2701$ selects `compromise`.",
+    "netSupportPos": "Position-based net support $w_k (|x_k - x_j| - |x_k - x_i|)$ for arbitrary real positions $x_i, x_j \\in \\mathbb{R}$.",
+    "absSupportSumPos": "Position-based absolute-support denominator, equal to the sum over $k$ of $|w_k (|x_k - x_j| - |x_k - x_i|)|$.",
+    "probSuccessPosRobust": "Position-based robust win probability accepting arbitrary real positions $x_i, x_j \\in \\mathbb{R}$ and defaulting to $1/2$ on a zero denominator.",
+    "probSuccessPosRobust_eq_probSuccessRobust": "On any indexed player pair $(i, j)$, `probSuccessPosRobust` agrees with `probSuccessRobust`.",
+    "probSuccessPosRobust_emptyProfile": "Non-vacuous empty-profile evaluation: for every $x_i, x_j \\in \\mathbb{R}$, the position-based robust win probability on `emptyProfile` equals $1/2$.",
+    "emptyProfile_totalWeight_and_median": "On `emptyProfile`, total weight is $0$ and every $\\mu \\in \\mathbb{R}$ is a weighted median.",
+    "unnormPairwiseVote_eq_majority_sub_interior": "Exact decomposition for $y < z$ with midpoint $m = (y + z)/2$: $\\tilde{v}(y, z) = (z - y)(M(y, z) - M(z, y)) - 2\\sum_{y < x_k < m} w_k(x_k - y) + 2\\sum_{m < x_k < z} w_k(z - x_k)$.",
+    "unnormPairwiseVote_eq_of_no_interior": "When no positive-weight player lies strictly in $(y, z)$, $\\tilde{v}(y, z) = (z - y)(M(y, z) - M(z, y))$.",
+    "aggregateDistance_iff_weightedMajority_of_no_interior": "When no positive-weight player lies strictly in $(y, z)$, aggregate distance weakly prefers $y$ to $z$ if and only if weighted majority does.",
+    "exists_left_interior_voter_of_divergence": "If $y < z$, weighted majority weakly prefers $y$ to $z$, and aggregate distance strictly prefers $z$ to $y$, then some positive-weight player lies strictly in $(y, (y + z)/2)$.",
+    "exists_right_interior_voter_of_divergence": "If $y < z$, weighted majority weakly prefers $z$ to $y$, and aggregate distance strictly prefers $y$ to $z$, then some positive-weight player lies strictly in $((y + z)/2, z)$.",
+    "exists_interior_voter_of_divergence": "Any disagreement between aggregate distance and weighted majority on $y < z$ implies the existence of a positive-weight player strictly in $(y, z)$.",
+    "weightedMedian_shared_winner": "Every weighted median $\\mu$ is simultaneously a Condorcet winner under aggregate distance and a weighted-majority winner.",
+    "probSuccessMajority": "Weighted-majority win probability $M(x_i, x_j) / (M(x_i, x_j) + M(x_j, x_i))$, defaulting to $1/2$ on a zero denominator.",
+    "offerScenarioMajority": "Offer scenario selected when win probabilities are computed by weighted majority rather than aggregate distance.",
+    "divergenceProfile3": "Minimal 3-player profile (positions $0, 4, 10$; weights $1, 2, 2$) illustrating interior-voter divergence.",
+    "divergenceProfile3_scenario_flip": "In `divergenceProfile3` ($Q = 1, r = 1$), the interior voter at $4 \\in (0, 5)$ causes weighted majority to favor player $0$ ($3 > 2$) while aggregate distance favors player $2$ ($\\tilde{v} = -6$), flipping the selected scenario from `compromise` to `conflict`.",
+    "cs1Profile": "Exact real-valued encoding of Case Study 1 (Table 1, oil floor price, 17 players) as a `Profile 17`.",
+    "cs1_saudi_ecuador_rule_divergence": "In Case Study 1 (Saudi Arabia vs Ecuador, $Q = 1, r = 1$), weighted majority favors Saudi Arabia whereas aggregate distance favors Ecuador, flipping the selected offer scenario from `compromise` to `conflict`.",
+    "endogenousEU": "Expected utility at $Q = 1$ viewed as a function of the risk factor $r$.",
+    "endogenousEU_pos_of_r_mem_Ioc": "For $0 < d < 1$, $S_j \\in [0, 1]$, and $P \\in (1/2, 1]$, `endogenousEU` is strictly positive for every $r \\in (0, 1]$ (by concavity of $x \\mapsto x^r$).",
+    "endogenousEU_neg_of_r_neg": "Risk-inversion theorem: for $0 < d < 1$, $S_j \\in [0, 1]$, and $P \\in (1/2, 1]$, `endogenousEU` is strictly negative for every $r < 0$.",
+    "bargainingStep": "Single round of the unclamped endogenous bargaining-and-learning dynamics: challenge and update $(L, r)$ via Eq. (7) when `endogenousEU > 0`, otherwise remain in stalemate.",
+    "bargainingStepClamped": "Single round of the clamped endogenous bargaining-and-learning dynamics, clamping the updated risk factor to $[1/2, 2]$.",
+    "bargainingRun": "Multi-round unclamped endogenous bargaining trajectory initialized at $(r_0, 0)$.",
+    "bargainingRunClamped": "Multi-round clamped endogenous bargaining trajectory initialized at $(r_0, 0)$.",
+    "bargainingRun_succ": "Internal recursion equation unfolding one step of `bargainingRun`.",
+    "bargainingRunClamped_succ": "Internal recursion equation unfolding one step of `bargainingRunClamped`.",
+    "bargainingRunClamped_stays_pos": "Under any losing outcome (`learnDelta o < 0`), the clamped endogenous trajectory remains in $[1/2, 1]$ with positive expected utility at every round.",
+    "bargainingRun_exists_nonpos": "Under any losing outcome (`learnDelta o < 0`), the unclamped endogenous trajectory reaches a finite round $k$ with $r_k \\le 0$.",
+    "cs3_ghalibaf_jalili_reachable_escape_and_flip": "At Case Study 3 parameters (Ghalibaf vs Jalili, $\\beta = 0.01$, $S_i = 1$, $S_j = 7/10$, $P = 2285/2701$, $d = 4/9$, $r_0 = 1$, `confrontationILoses`), the unclamped trajectory reaches $r_6 = 37/100 < 1/2$ and $r_8 = -8/100 < 0$ while the clamped trajectory remains at $1/2$, flipping `classifyScenario` at round 8 for every opponent utility $e_j$."
   }
 }

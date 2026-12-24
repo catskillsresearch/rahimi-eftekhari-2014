@@ -71,7 +71,7 @@ The perceived expected utility is the expected-utility formula with $U_{si}$, $U
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item X7: Boundary Cases: Explicit Guards and Stronger Results (Extension beyond the paper)**
 
-- Empty player set: on the profile with no players, the repaired success probability is 0 in both directions, while the robust probability is 1/2 in both directions.
+- Empty player set: handled non-vacuously via the position-based robust win probability in item X9 (`probSuccessPosRobust_emptyProfile`, evaluating to $1/2$ for all real positions $x_i, x_j \in \mathbb{R}$), alongside total weight $0$ and every real number being a weighted median.
 - Coincident positions and all weights zero: in both cases the robust success probability is 1/2. When all voting weights are zero, every position is a weighted median, and the robust total support of every player is 0 for every span.
 - No third party: when no player other than $i$ and $j$ remains, the robust status-quo probability is 1 (the empty product).
 - Degenerate salience range: when $S_{\max} \le S_{\min}$, the robust risk score is 0, risk neutral.

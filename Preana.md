@@ -2,7 +2,7 @@
 bibliography: references.bib
 ---
 
-# Formalization of Preana: Game Theory Based Prediction with Reinforcement Learning
+# Robustness Extensions to the Preana Bargaining Model and Their Effect on Its Predictions
 
 - [Abstract](Writeup/Abstract.md)
 - [Introduction](Writeup/Introduction.md)
@@ -11,5 +11,6 @@ bibliography: references.bib
 - [Expected Utilities and Offer Scenarios](Writeup/Section3.md)
 - [Risk Normalization and Reinforcement Learning](Writeup/Section4.md)
 - [Numeric Case Studies](Writeup/Section5.md)
-- [Extensions Beyond the Paper: Robust Guards and Stronger Results](Writeup/Section7.md)
+- [Offer-Scenario Decisions, Rule Divergence, and Reachable Trajectories](Writeup/Section8.md)
+- [Supporting Robustness Guards and Boundary Bounds](Writeup/Section7.md)
 - [Library Root](Writeup/Section6.md)

@@ -1,1 +1,1 @@
-Root import barrel re-exporting all six modules of the Preana library (Basic, Probabilities, ExpectedUtility, RiskLearning, CaseStudies, and Extensions).
+Root import barrel re-exporting all seven modules of the Preana library (Basic, Probabilities, ExpectedUtility, RiskLearning, CaseStudies, Extensions, and Decisions).
