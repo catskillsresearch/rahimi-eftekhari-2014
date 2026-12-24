@@ -19,6 +19,8 @@ Given a profile with positive span $\Delta > 0$, player $k$'s pairwise support f
 $$v_k^{jm} = c_k s_k \cdot \frac{|x_k - x_m| - |x_k - x_j|}{\Delta}.$$
 The aggregate pairwise vote for $j$ over $m$ is $v^{jm} = \sum_{k} v_k^{jm}$, and player $j$'s total support across all opponents is $\operatorname{TotalSupport}(j) = \sum_{m} v^{jm}$. The unnormalized pairwise vote is $\tilde{v}^{jm} = \sum_k w_k (|x_k - x_m| - |x_k - x_j|) = \Delta \cdot v^{jm}$.
 
+Zero-span convention: the quotient is undefined when $\Delta = 0$; Lean's totalized division then returns $0$ for every normalized vote and every total support.
+
 </div>
 
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
@@ -35,7 +37,7 @@ A position $\mu$ is a Condorcet winner under linear-distance voting if $\tilde{v
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item T1: Antisymmetry of Pairwise Votes**
 
-For any players $j, m$, $v^{jm} = -v^{mj}$ and $v^{jj} = 0$ (and likewise for unnormalized votes $\tilde{v}$).
+For any players $j, m$, $v^{jm} = -v^{mj}$ and $v^{jj} = 0$ (and likewise for unnormalized votes $\tilde{v}$). These normalized identities hold for an arbitrary span, including $\Delta = 0$, where Lean's totalized division returns $0$ for every normalized vote.
 
 </div>
 
@@ -49,12 +51,14 @@ For a profile with $n \ge 1$ players and $\Delta > 0$, player $j$ maximizes $\op
 
 <div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
 
-**AI paraphrase of Eftekhari and Rahimi (2014), item T3: Black's 1D Median Voter Theorem (Condorcet Winner and $L^1$ Optimality)**
+**AI paraphrase of Eftekhari and Rahimi (2014), item T3: Preana's Weighted Aggregate-Distance Analogue of Black's 1D Median Voter Theorem (Condorcet Winner and $L^1$ Optimality)**
 
 If $\mu \in \mathbb{R}$ is a weighted median of $(x, w)$ with $w_k \ge 0$, then:
 1. $\mu$ is a Condorcet winner: $\sum_k w_k (|x_k - y| - |x_k - \mu|) \ge 0$ for every $y \in \mathbb{R}$.
 2. $\mu$ globally minimizes weighted $L^1$ distance: $\sum_k w_k |x_k - \mu| \le \sum_k w_k |x_k - y|$ for every $y \in \mathbb{R}$.
 3. Consequently, any player $j$ whose position $x_j$ is a weighted median maximizes $\operatorname{TotalSupport}(j)$ among all players.
+
+The pairwise comparison is Preana's weighted aggregate-distance rule: it uses the sum of weighted distance differences $\tilde v$, not weighted majority counts, so it differs from weighted majority voting. Comparing positions $0$ and $10$, a voter of weight $2$ at position $4$ and a voter of weight $1$ at position $10$: weighted majority prefers $0$ ($2$ versus $1$), but the aggregate-distance score $\tilde v(0, 10) = 2 \cdot (6 - 4) - 1 \cdot (10 - 0) = -6 < 0$, so $0$ loses to $10$.
 
 </div>
 

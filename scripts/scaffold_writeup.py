@@ -30,6 +30,7 @@ SECTION_IDS = [
     "Section3",
     "Section4",
     "Section5",
+    "Section7",
     "Section6",
 ]
 
@@ -39,6 +40,7 @@ SECTION_TITLES = {
     "Section3": "Expected Utilities and Offer Scenarios",
     "Section4": "Risk Normalization and Reinforcement Learning",
     "Section5": "Numeric Case Studies",
+    "Section7": "Extensions Beyond the Paper: Robust Guards and Stronger Results",
     "Section6": "Library Root",
 }
 
@@ -48,10 +50,11 @@ SECTION_MODULES = {
     "Section3": ["ExpectedUtility"],
     "Section4": ["RiskLearning"],
     "Section5": ["CaseStudies"],
+    "Section7": ["Extensions"],
     "Section6": ["ROOT"],
 }
 
-ALL_MODULES = ["Basic", "Probabilities", "ExpectedUtility", "RiskLearning", "CaseStudies", "ROOT"]
+ALL_MODULES = ["Basic", "Probabilities", "ExpectedUtility", "RiskLearning", "CaseStudies", "Extensions", "ROOT"]
 
 MODULE_GRAPH_LABELS = {
     "Basic": "Basic: profiles, votes, weighted median voter (D1-D3, T1-T4)",
@@ -59,6 +62,7 @@ MODULE_GRAPH_LABELS = {
     "ExpectedUtility": "ExpectedUtility: utilities, E(U), scenarios (D7-D10, T10-T13)",
     "RiskLearning": "RiskLearning: R, r, learning update (D11-D14, T14-T15)",
     "CaseStudies": "CaseStudies: oil, EU emissions, Iran 2013 (E1-E3)",
+    "Extensions": "Extensions: robust guards, stronger results (X1-X6)",
     "ROOT": "Library Root (Preana.lean)",
 }
 

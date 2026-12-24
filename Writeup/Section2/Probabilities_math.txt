@@ -23,7 +23,9 @@ The paper claims the printed formula $P_{\mathrm{printed}}(i, j)$ always lies in
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item T6: Repaired Probability of Success Bounds and Complementarity**
 
-With absolute values in the denominator, $P_{\mathrm{rep}}(i, j) \in [0, 1]$ unconditionally. Moreover, whenever $\sum_k |a_k(i, j)| > 0$, $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$.
+With absolute values in the denominator, $P_{\mathrm{rep}}(i, j) \in [0, 1]$ for every profile, including when the denominator $\sum_k |a_k(i, j)|$ is zero. Moreover, whenever $\sum_k |a_k(i, j)| > 0$, $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$.
+
+Zero-denominator convention: when $\sum_k |a_k(i, j)| = 0$, which happens for distinct players with the same position or when all voting weights are zero, the mathematical quotient is undefined. Lean's totalized division returns $0$ for both $P_{\mathrm{rep}}(i, j)$ and $P_{\mathrm{rep}}(j, i)$, so the range bound $[0, 1]$ holds there but $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 0$. Complementarity $P_{\mathrm{rep}}(i, j) + P_{\mathrm{rep}}(j, i) = 1$ requires the positive-denominator hypothesis $\sum_k |a_k(i, j)| > 0$.
 
 </div>
 

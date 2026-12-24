@@ -13,6 +13,8 @@ digraph Section6 {
   "ROOT" -> "CaseStudies";
   "ExpectedUtility" [label="ExpectedUtility: utilities,\nE(U), scenarios (D7-D10,\nT10-T13)"];
   "ROOT" -> "ExpectedUtility";
+  "Extensions" [label="Extensions: robust guards,\nstronger results (X1-X6)"];
+  "ROOT" -> "Extensions";
   "Probabilities" [label="Probabilities: P, Q, T (D4-D6,\nT5-T9)"];
   "ROOT" -> "Probabilities";
   "RiskLearning" [label="RiskLearning: R, r, learning\nupdate (D11-D14, T14-T15)"];

@@ -1,0 +1,81 @@
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X1: Robust Success Probability (Extension beyond the paper)**
+
+Let $A(i,j) = \sum_k |a_k(i,j)|$. The robust success probability is $P_{\mathrm{rob}}(i,j) = P_{\mathrm{rep}}(i,j)$ if $A(i,j) > 0$, and $P_{\mathrm{rob}}(i,j) = 1/2$ if $A(i,j) = 0$. The fallback $1/2$ means "undecided". $A(i,j) = 0$ happens for distinct players with the same position and when all voting weights are zero.
+- (a) $P_{\mathrm{rob}} = P_{\mathrm{rep}}$ whenever $A(i,j) > 0$.
+- (b) $P_{\mathrm{rob}}(i,j) \in [0, 1]$ and $P_{\mathrm{rob}}(i,j) + P_{\mathrm{rob}}(j,i) = 1$ for every profile, with no hypothesis.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X2: Finite-Round Escape Under a Repeated Outcome, and a Clamped Update (Extension beyond the paper)**
+
+Starting from zero learning, after each round with the same outcome $o$ the learning entry is $L_k = k \Delta(o)$, and the trajectory is $r_0 = r$, $r_{k+1} = r_k + \beta S_i L_{k+1}$. Its closed form is $r_k = r + \beta S_i \Delta(o)\, k(k+1)/2$.
+- If $\beta > 0$, $S_i > 0$ and $\Delta(o) = -3$ (repeated loss), then $r_k < -1$ for some $k$; if $r \le 1$, this holds at $k = \lceil 2/(\beta S_i) \rceil + 1$.
+- If $\beta > 0$, $S_i > 0$ and $\Delta(o) = 3$ (repeated win), then $r_k > 1$ for some $k$; if $r \ge -1$, this holds at $k = \lceil 1/(\beta S_i) \rceil + 1$.
+- The clamped update is the Eq. 7 update projected onto $[1/2, 2]$. It always lands in $[1/2, 2]$, agrees with Eq. 7 when the Eq. 7 result is in $[1/2, 2]$, and its repeated-outcome trajectory stays in $[1/2, 2]$ after every round $k \ge 1$, for every $\beta$, $S_i$, $r$ and outcome.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X3: Black's Median Voter Theorem for Weighted Majority (Extension beyond the paper)**
+
+The weighted-majority weight for $y$ over $z$ is the total weight of voters strictly closer to $y$ than to $z$. Position $\mu$ is weakly preferred by weighted majority to $y$ if this weight for $y$ over $\mu$ is at most the weight for $\mu$ over $y$.
+- If $\mu$ is a weighted median, then $\mu$ is weakly preferred by weighted majority to every real alternative $y$. This is the weighted-majority form of Black's theorem for distance-based preferences on the line.
+- The aggregate-distance rule of T3 differs from weighted majority. With a voter of weight $2$ at position $4$ and a voter of weight $1$ at position $10$, weighted majority prefers $0$ to $10$ (weights $2$ vs $1$), but the aggregate-distance score of $0$ over $10$ is $-6$, so $0$ is not an aggregate-distance Condorcet winner.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X4: Robust Normalized Votes and Zero Span (Extension beyond the paper)**
+
+The robust pairwise vote is $\tilde v(x_j, x_m) / \operatorname{span}$ if $\operatorname{span} > 0$, and the unnormalized vote $\tilde v(x_j, x_m)$ otherwise. The robust total support is the sum of robust pairwise votes.
+- At span $0$, the original normalized vote and total support are $0$ for every pair, by Lean's totalized division.
+- (a) The robust vote equals the normalized vote when $\operatorname{span} > 0$.
+- (b) For every span, the robust vote is antisymmetric and the robust self-vote is $0$. For $n \ge 1$ and every span, robust total support orders players exactly as reverse weighted $L^1$ distance, and a player at a weighted median maximizes robust total support.
+- The original results `totalSupport_le_iff_weightedL1_ge` (T2) and `weightedMedian_maximizes_totalSupport` (T3) require $0 < \operatorname{span}$; the original identities `pairwiseVote_antisymm`, `pairwiseVote_self` and `totalSupport_eq` hold for every span.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X5: Perceived Expected Utility with Exponent $r_{ji}$ (Eq. 3) (Extension beyond the paper)**
+
+The perceived expected utility is the expected-utility formula with $U_{si}$, $U_{fi}$, $U_{sq}$, $U_{bi}$ and $U_{wi}$ all evaluated at the perceived exponent $r_{ji}$.
+- At $r_{ji} = 1$ it equals $2d(2 S_j P + 1 - 2 S_j) - (1 - Q)(T U_{bi} + (1 - T) U_{wi})$, with $U_{bi}, U_{wi}$ at exponent $1$.
+- A self-challenge ($d = 0$) under status quo ($Q = 1$) gives $0$.
+- It is non-decreasing in $P$ when $S_j \ge 0$, $d \in [0, 1]$ and $r_{ji} > 0$.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X6: Other Robust Guards and the Robust Pipeline (Extension beyond the paper)**
+
+- Robust risk score: $0$ (risk neutral) when $S_{\max} \le S_{\min}$; otherwise the Eq. 5 score clamped to $[-1, 1]$. It lies in $[-1, 1]$ for all inputs.
+- Robust risk factor: Eq. 6 applied to its argument clamped to $[-1, 1]$. It lies in $[1/2, 2]$ for all inputs.
+- Robust status-quo probability: the repaired product with each $S_k$ and $P_k$ clamped to $[0, 1]$. It lies in $[0, 1]$ for all inputs.
+- Robust normalized distance: $0$ when the span is not positive; otherwise $|x_i - x_j|/\operatorname{span}$ clamped to $[0, 1]$.
+- Robust utility map: base clamped to $[0, 1]$ and exponent clamped to $[1/2, 2]$. Robust improvement and worsening bases: $1/2$ when the span is not positive; otherwise clamped to $[0, 1/2]$ and $[1/2, 1]$. All robust component utilities lie in $[-2, 2]$ for all inputs.
+- Robust expected utility: the formula with salience, probabilities and component utilities clamped to their ranges. It lies in $[-4, 4]$ for all inputs.
+- Robust pipeline: salience of $j$ clamped, robust $P$, robust $Q$, $T$, robust normalized distance, robust component utilities, then the expected-utility formula. It lies in $[-4, 4]$ for every profile, span, parameter functions, players, median and exponent, with no hypotheses.
+- Each robust variant agrees with the original or repaired definition whenever that definition is well-defined and its inputs are in range.
+
+</div>
+
+<div class="sourcequote" style="border:1px solid #2f7d57; background:#eef7f1; border-radius:4px; padding:0.1em 0.9em; margin:0.7em 0;">
+
+**AI paraphrase of Eftekhari and Rahimi (2014), item X7: Boundary Cases: Explicit Guards and Stronger Results (Extension beyond the paper)**
+
+- Empty player set: on the profile with no players, the repaired success probability is 0 in both directions, while the robust probability is 1/2 in both directions.
+- Coincident positions and all weights zero: in both cases the robust success probability is 1/2. When all voting weights are zero, every position is a weighted median, and the robust total support of every player is 0 for every span.
+- No third party: when no player other than $i$ and $j$ remains, the robust status-quo probability is 1 (the empty product).
+- Degenerate salience range: when $S_{\max} \le S_{\min}$, the robust risk score is 0, risk neutral.
+- Learning values outside $[-1, 1]$ and $\beta$ outside $(0, 1)$: the robust learning entry clamps the integer learning value to $[-1, 1]$, and the robust learning update clamps its result to $[1/2, 2]$. It lies in $[1/2, 2]$ for every $r$, $\beta$, $S_i$ and $L$, and agrees with Eq. 7 when $L \in [-1, 1]$ and the Eq. 7 result is in $[1/2, 2]$. Its repeated-outcome trajectory stays in $[1/2, 2]$ after every round.
+- Robust perceived expected utility (Eq. 3): built from the robust pieces with the component utilities at the robust risk factor of the perceived score, it lies in $[-4, 4]$ with no hypotheses.
+
+</div>

@@ -1,6 +1,6 @@
 # Palomar registration: Preana
 
-The 59 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahimi,
+The 145 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahimi,
 "Preana: Game Theory Based Prediction with Reinforcement Learning", *Natural Science* 6(13)
 (2014), 1108-1121, are the [comparison targets](comparator.json):
 
@@ -68,7 +68,7 @@ The 59 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahim
 
 ## Files
 
-- [Challenge.lean](Challenge.lean) is one self-contained file whose only import is `Mathlib`, as in pedersen-2014. It states the 59 theorems with `sorry`, under the same fully qualified names and kinds (`theorem`) as the library, and fixes the definitions, structures, inductives and the instance used in the statements, each a verbatim copy (docstrings included) of the declaration in `Preana/`, in the same order. The definitions are concrete, **not** fillable `definition_names`. Only the 59 theorem proofs are `sorry` in the Challenge.
+- [Challenge.lean](Challenge.lean) is one self-contained file whose only import is `Mathlib`, as in pedersen-2014. It states the 145 theorems with `sorry`, under the same fully qualified names and kinds (`theorem`) as the library, and fixes the definitions, structures, inductives and the instance used in the statements, each a verbatim copy (docstrings included) of the declaration in `Preana/`, in the same order. The definitions are concrete, **not** fillable `definition_names`. Only the 59 theorem proofs are `sorry` in the Challenge.
 - **Standalone compile.** Palomar compiles `Challenge.lean` on its own, with a search path that contains only the toolchain and the `.lake/packages` dependencies, not the repository's own `.lake/build`. So `Challenge.lean` must not import `Challenge.*`, `Preana.*` or any other repository module, and there must be no `Challenge/` directory. Check it from a scratch copy:
 
   ```sh
@@ -78,37 +78,41 @@ The 59 theorems of the Lean 4 formalization of Zahra Eftekhari and Shahram Rahim
   (cd /tmp/standalone && LEAN_PATH="$LP" "$TC/bin/lean" -o Challenge.olean Challenge.lean)
   ```
 
-  It must succeed, with only the 59 expected `sorry` warnings.
+  It must succeed, with only the 145 expected `sorry` warnings.
 - **Numeral literals in definitions.** A real (or rational) numeral `n ≥ 2` written as a literal carries a generated `._proof_N` constant (`Nat.AtLeastTwo`), named after the declaration that first creates it in its module. With the library split into modules, a single-file Challenge named these differently, and the definition-value comparison failed. The library definitions therefore write such numerals as `((n : ℕ) : ℝ)` (or `((2 : ℕ) : ℚ)`), which generates no auxiliary constant: `IsWeightedMedian`, `utilBase`, `utilSuccess`, `utilFail`, `utilStatusQuo`, `betterBasePrinted`, `betterBase`, `worseBase`, `riskScore`, `riskFactor`, `isWeightedMedianQ`. The values are definitionally the same; nine proof scripts add `push_cast` after `unfold` so that `linarith` and `rw` see the numerals.
 - [Solution.lean](Solution.lean) imports [Preana.lean](Preana.lean), which supplies the real proofs under the same fully qualified names.
-- [comparator.json](comparator.json): `theorem_names` = the 59 names above; `definition_names` = `[]`; `permitted_axioms` = `propext`, `Classical.choice`, `Quot.sound`.
+- [comparator.json](comparator.json): `theorem_names` = the 145 names above; `definition_names` = `[]`; `permitted_axioms` = `propext`, `Classical.choice`, `Quot.sound`.
 - [formalization.yaml](formalization.yaml): metadata, subject codes (arXiv cs.GT; MSC2020 91A35, 91A80, 91B12) and the observations below.
 - `vendor/palomar-policy/` is a local snapshot of the Palomar policy, ignored by git as in pedersen-2014 and aec; it is created by the preflight policy sync.
 
 ## Observations
 
 1. T5: printed Eq. 4 success probability P refuted by three two-player counterexamples.
-2. T6: repaired P (absolute-value denominator) lies in [0, 1] and satisfies P(i, j) + P(j, i) = 1.
+2. T6: repaired P (absolute-value denominator) lies in [0, 1] for every profile. When the denominator is zero (distinct players with the same position, or all weights zero), the mathematical quotient is undefined; Lean's totalized division returns 0 in both directions, so P(i, j) + P(j, i) = 0. Complementarity P(i, j) + P(j, i) = 1 requires the positive-denominator hypothesis `0 < ∑ k, |netSupport p i j k|` of `probSuccess_add_symm`.
 3. T7: printed status-quo probability Q exceeds 1 in a three-player counterexample.
 4. T8: repaired Q lies in [0, 1].
 5. T10: printed improvement-utility base is negative at (0, 4, 4, 4).
 6. T11: repaired U_bi and U_wi bases bounded; utilities in [-2, 2] in the expected order.
-7. T15: Eq. 7 risk update unbounded; can leave [1/2, 2].
+7. T15: Eq. 7 risk update unbounded; single-update statements: for any beta > 0, S_i > 0 and initial r, some signed integer learning entry pushes one update below 0 or above 2; at beta = 0.01, S_i = 1, one update of r = 1/2 with L = -1 gives 0.49. No theorem covers repeated outcomes.
 8. E1: Table 1 lists MILITARY at 14.10, Table 2 at 14.00; median 13.75 either way.
 9. Multi-round case-study simulations not formalized; paper omits thresholds and movement rules.
-10. None of the paper's authors was contacted.
+10. T3: Preana's weighted aggregate-distance analogue of Black's median voter theorem; the pairwise comparison uses the sum of weighted distance differences, not weighted majority counts.
+11. D2/T1: normalized antisymmetry, self-vote and total-support identities hold for any span by Lean's totalized division; a zero span makes every normalized vote and total support 0. The ordering and maximization results `totalSupport_le_iff_weightedL1_ge` and `weightedMedian_maximizes_totalSupport` require `0 < span`.
+12. D9: `expectedUtility` takes component utilities as scalar inputs; substituting the perceived exponent r_ji is a way of using the generic formula, left to the caller.
+13. Extensions beyond the paper: items X1-X7 add robust guarded variants for boundary cases and stronger results; these guards and stronger results go beyond the paper. Challenge.lean omits doc comments and blank lines to stay under the 1000-line limit.
+14. None of the paper's authors was contacted.
 
 See also [formalization.md](formalization.md) and [source_paraphrase.md](source_paraphrase.md).
 
 ## Local checks (2026-12-23, updated after the standalone-Challenge fix)
 
-- Standalone compile of `Challenge.lean` in a scratch directory, with `LEAN_PATH` limited to the toolchain and `.lake/packages`: succeeds, with only the 59 expected `sorry` warnings.
-- `lake build` and `lake build Challenge Solution`: succeed. Challenge reports only the 59 expected "declaration uses `sorry`" warnings.
+- Standalone compile of `Challenge.lean` in a scratch directory, with `LEAN_PATH` limited to the toolchain and `.lake/packages`: succeeds, with only the 145 expected `sorry` warnings.
+- `lake build` and `lake build Challenge Solution`: succeed. Challenge reports only the 145 expected "declaration uses `sorry`" warnings.
 - `palomar_preflight.sh --mechanical-only`: comparator configuration, Challenge import discipline, Challenge size, Lake manifest, no submodules, build, module-name clash, and Challenge/Solution type and definition-value comparison pass. The Comparator phase fails on this machine because bubblewrap cannot create its sandbox (`bwrap: Can't create file /run/user: Read-only file system`).
 - `lake comparator --inadvisably-no-sandbox`: "Lean default kernel accepts the solution. Your solution is okay!"
 - `palomar_axioms_check.sh`: all theorem targets use only `propext`, `Classical.choice`, `Quot.sound`.
 - Sorry scan of `Preana/` and `Solution.lean`: none.
-- `palomar_editorial_checks.py`: passed (59 compared declarations).
+- `palomar_editorial_checks.py`: passed (145 compared declarations).
 - `formalization.yaml` validates against the formalization.yaml v0.4 schema.
 
 ## Running the preflight
@@ -122,7 +126,7 @@ From the repository root, with the toolkit checked out as the sibling `../paloma
   --mechanical-only
 ```
 
-The Challenge's 59 `sorry` stubs are intended and are not in the `--sorry-paths`.
+The Challenge's 145 `sorry` stubs are intended and are not in the `--sorry-paths`.
 
 ## Copyright and third-party material
 

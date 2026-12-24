@@ -11,4 +11,5 @@ bibliography: references.bib
 - [Expected Utilities and Offer Scenarios](Writeup/Section3.md)
 - [Risk Normalization and Reinforcement Learning](Writeup/Section4.md)
 - [Numeric Case Studies](Writeup/Section5.md)
+- [Extensions Beyond the Paper: Robust Guards and Stronger Results](Writeup/Section7.md)
 - [Library Root](Writeup/Section6.md)

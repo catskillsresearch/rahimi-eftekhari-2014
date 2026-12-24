@@ -57,6 +57,6 @@ $$r'_{ij} = r_{ij} + \beta \cdot S_i \cdot L.$$
 **AI paraphrase of Eftekhari and Rahimi (2014), item T15: Direction and Unbounded Drift of the RL Risk Update (Eq. 7)**
 
 1. **Direction and indifference:** For $\beta > 0$ and $S_i > 0$, $L > 0 \implies r'_{ij} > r_{ij}$ and $L < 0 \implies r'_{ij} < r_{ij}$. If $S_i = 0$, then $r'_{ij} = r_{ij}$ regardless of $L$.
-2. **Unbounded drift out of $[1/2, 2]$:** Because Eq. (7) has no clamping and adds $\beta S_i L$ each round, for any $\beta > 0$, $S_i > 0$, and initial $r_0$, repeated negative outcomes ($\Delta L = -3$) push $r_{ij}$ strictly below $1/2$ (and strictly below $0$) in finitely many rounds, and repeated positive outcomes ($\Delta L = +3$) push $r_{ij}$ strictly above $2$. In particular, at the paper's default $\beta = 1/100$, $S_i = 1$, $r_0 = 1/2$, even a single round of loss ($L = -1$) gives $r' = 49/100 < 1/2$.
+2. **Single-update unboundedness:** Because Eq. (7) has no clamping, for any $\beta > 0$, $S_i > 0$, and any initial $r_{ij}$, there is a negative integer learning entry $L$ such that one update gives $r'_{ij} < 0$, and a positive integer learning entry $L$ such that one update gives $r'_{ij} > 2$. In particular, at the paper's default $\beta = 1/100$, $S_i = 1$, one update of $r_{ij} = 1/2$ with learning entry $L = -1$ gives $r'_{ij} = 49/100 < 1/2$.
 
 </div>

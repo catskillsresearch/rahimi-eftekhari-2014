@@ -41,10 +41,12 @@ Formalization of `EftekhariRahimi2014` (`references.bib`) based on the independe
 
 ## Observations
 
-- Printed Eq. (4) omits absolute values in the denominator, allowing values outside $[0, 1]$ and zero denominators; adding $|\cdot|$ repairs both bounds and complementarity.
+- Printed Eq. (4) omits absolute values in the denominator, allowing values outside $[0, 1]$ and zero denominators; adding $|\cdot|$ gives $P \in [0, 1]$ for every profile, and complementarity when the denominator is positive; if the repaired denominator is zero, Lean returns $0$ in both directions.
 - Printed Section 2.5 $Q$ omits the salience factor $S_k$ on $P_k$, allowing values above $1$; multiplying $P_k$ by $S_k$ restores $Q \in [0, 1]$.
 - Printed $U_{bi}$/$U_{wi}$ multiply $|x_i - \mu|$ by $|x_i - x_j|$ over a single span $\Delta$, allowing negative power bases; replacing the product with the sum restores bases in $[0, 1]$.
 - Printed Eq. (3) repeats superscript $i$ on its right-hand side instead of $j$; printed Eq. (5) sums over index $i$ instead of opponent index $j$.
-- Eq. (7) has no clamping, so any $\beta > 0$ and $S_i > 0$ can push $r_{ij}$ outside $[1/2, 2]$ and below $0$.
+- Eq. (7) has no clamping, so for any $\beta > 0$ and $S_i > 0$, some signed integer learning entry pushes one update outside $[1/2, 2]$ and below $0$.
 - Table 1 lists `MILITARY` at $14.10$ whereas Table 2 lists $14.00$; both give the same initial median voter ($13.75$, `BUSINESS`).
 - Multi-round offer-selection and capability-update rules are not fully specified in the paper, so case-study verification covers exact initial-round statistics rather than multi-round trajectories.
+
+Extensions beyond the paper (`X1`–`X7`, `Preana/Extensions.lean`) add robust guarded variants for boundary cases and stronger results; these guards and stronger results go beyond the paper.

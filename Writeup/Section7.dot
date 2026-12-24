@@ -1,0 +1,10 @@
+digraph Section7 {
+  graph [rankdir=TD, bgcolor="white", pad="0.18", nodesep="0.22",
+         ranksep="0.38", pack=true, packmode="array_u3", size="7.2,8.5!"];
+  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",
+        color="#047857", fontname="Helvetica", fontsize=9,
+        fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
+  edge [color="#64748b", arrowsize=0.6];
+
+
+}

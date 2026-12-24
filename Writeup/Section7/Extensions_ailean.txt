@@ -1,0 +1,227 @@
+**Alignment notes.** Extension beyond the paper. Every declaration in this file is new; no definition or theorem of the earlier modules is changed. Each robust variant has an explicit fallback and agrees with the original or repaired definition whenever that definition is well-defined and its inputs are in range; its range properties hold with no hypotheses.
+
+**Definition** (`absSupportSum`). The sum of absolute net supports $A(i, j) = \sum_k |a_k(i, j)|$, the denominator of the repaired success probability.
+
+**Theorem** (`absSupportSum_nonneg`). For every profile and all players $i, j$, $0 \le A(i, j)$.
+
+**Theorem** (`absSupportSum_symm`). For every profile and all players $i, j$, $A(j, i) = A(i, j)$.
+
+**Definition** (`probSuccessRobust`). Extension beyond the paper. The robust success probability: $P_{\mathrm{rep}}(i, j)$ if $A(i, j) \ne 0$, and $1/2$ if $A(i, j) = 0$.
+
+**Theorem** (`probSuccessRobust_eq_probSuccess`). Extension beyond the paper. If $0 < A(i, j)$, then $P_{\mathrm{rob}}(i, j) = P_{\mathrm{rep}}(i, j)$.
+
+**Theorem** (`probSuccessRobust_zero_denom`). Extension beyond the paper. If $A(i, j) = 0$, then $P_{\mathrm{rob}}(i, j) = 1/2$.
+
+**Theorem** (`probSuccessRobust_mem_Icc`). Extension beyond the paper. For every profile and all players $i, j$, $0 \le P_{\mathrm{rob}}(i, j) \le 1$.
+
+**Theorem** (`probSuccessRobust_add_symm`). Extension beyond the paper. For every profile and all players $i, j$, $P_{\mathrm{rob}}(i, j) + P_{\mathrm{rob}}(j, i) = 1$, with no hypothesis.
+
+**Theorem** (`absSupportSum_eq_zero_of_pos_eq`). If $x_i = x_j$, then $A(i, j) = 0$.
+
+**Theorem** (`absSupportSum_eq_zero_of_weights_zero`). If $w_k = 0$ for every player $k$, then $A(i, j) = 0$.
+
+**Definition** (`pairwiseVoteRobust`). Extension beyond the paper. The robust pairwise vote: $\tilde v(x_j, x_m)/\operatorname{span}$ if $0 < \operatorname{span}$, and $\tilde v(x_j, x_m)$ otherwise.
+
+**Definition** (`totalSupportRobust`). Extension beyond the paper. The robust total support of player $j$: the sum of the robust pairwise votes of $j$ over all players $m$.
+
+**Theorem** (`pairwiseVoteRobust_eq_pairwiseVote`). Extension beyond the paper. If $0 < \operatorname{span}$, the robust pairwise vote equals the normalized pairwise vote.
+
+**Theorem** (`pairwiseVoteRobust_of_nonpos`). Extension beyond the paper. If $\operatorname{span} \le 0$, the robust pairwise vote equals the unnormalized vote.
+
+**Theorem** (`pairwiseVote_span_zero`). For every profile and all players $j, m$, the normalized pairwise vote at span $0$ is $0$.
+
+**Theorem** (`totalSupport_span_zero`). For every profile and every player $j$, the total support at span $0$ is $0$.
+
+**Theorem** (`pairwiseVoteRobust_antisymm`). Extension beyond the paper. For every span, the robust pairwise vote is antisymmetric.
+
+**Theorem** (`pairwiseVoteRobust_self`). Extension beyond the paper. For every span, the robust self-vote is $0$.
+
+**Theorem** (`totalSupportRobust_eq`). Extension beyond the paper. For every span, the robust total support equals $(\sum_m L_1(x_m) - n L_1(x_j))/\operatorname{span}$ if $0 < \operatorname{span}$, and $\sum_m L_1(x_m) - n L_1(x_j)$ otherwise.
+
+**Theorem** (`totalSupportRobust_le_iff_weightedL1_ge`). Extension beyond the paper. If $0 < n$, then for every span and all players $j_1, j_2$, the robust total support of $j_1$ is at most that of $j_2$ if and only if $L_1(x_{j_2}) \le L_1(x_{j_1})$.
+
+**Theorem** (`weightedMedian_maximizes_totalSupportRobust`). Extension beyond the paper. If $0 < n$ and $x_j$ is a weighted median, then for every span every player $m$ has robust total support at most that of $j$.
+
+**Definition** (`majorityWeight`). The weighted-majority weight for $y$ over $z$: the total weight of voters $k$ with $|x_k - y| < |x_k - z|$.
+
+**Definition** (`WeightedMajorityPref`). Position $\mu$ is weakly preferred by weighted majority to $y$ if the weighted-majority weight for $y$ over $\mu$ is at most that for $\mu$ over $y$.
+
+**Definition** (`IsWeightedMajorityWinner`). Position $\mu$ is a weighted-majority Condorcet winner if it is weakly preferred by weighted majority to every real $y$.
+
+**Theorem** (`sum_left_add_sum_right`). The weight of voters with $x_k \le \mu$ plus the weight of voters with $\mu < x_k$ equals $W$.
+
+**Theorem** (`sum_ge_add_sum_lt`). The weight of voters with $\mu \le x_k$ plus the weight of voters with $x_k < \mu$ equals $W$.
+
+**Theorem** (`weightedMedian_isWeightedMajorityWinner`). Extension beyond the paper. If $\mu$ is a weighted median, then $\mu$ is a weighted-majority Condorcet winner. This is Black's median voter theorem for weighted majority.
+
+**Definition** (`exampleProfile`). The two-voter profile of the review example: weight $2$ at position $4$ and weight $1$ at position $10$.
+
+**Theorem** (`aggregateDistance_ne_weightedMajority_example`). Extension beyond the paper. On the example profile, the weighted-majority weight for $0$ over $10$ is $2$ and for $10$ over $0$ is $1$, so $0$ is weakly preferred by weighted majority to $10$; but $\tilde v(0, 10) = -6$, so $0$ is not an aggregate-distance Condorcet winner.
+
+**Theorem** (`learnAfter_succ`). For every outcome $o$ and round $k$, $L_{k+1} = L_k + \Delta(o)$.
+
+**Theorem** (`riskTrajectory_eq_iterateRisk`). Extension beyond the paper. For every $k$, the trajectory equals the first component of the existing iterated update `iterateRisk`.
+
+**Theorem** (`riskTrajectory_closed_form`). Extension beyond the paper. For every $k$, $r_k = r + \beta S_i \Delta(o) \, k(k+1)/2$.
+
+**Theorem** (`riskTrajectory_loss_lt`). Extension beyond the paper. If $0 < \beta$, $0 < S_i$ and $\Delta(o) = -3$, then for every bound $B$ some round $k$ has $r_k < B$.
+
+**Theorem** (`riskTrajectory_win_gt`). Extension beyond the paper. If $0 < \beta$, $0 < S_i$ and $\Delta(o) = 3$, then for every bound $B$ some round $k$ has $B < r_k$.
+
+**Theorem** (`riskTrajectory_loss_escapes`). Extension beyond the paper. Under repeated losses, some round $k$ has $r_k < -1$ and $r_k < 1/2$.
+
+**Theorem** (`riskTrajectory_win_escapes`). Extension beyond the paper. Under repeated wins, some round $k$ has $1 < r_k$ and $2 < r_k$.
+
+**Definition** (`lossRoundBound`). The explicit round bound for repeated losses: $\lceil 2/(\beta S_i)\rceil + 1$.
+
+**Definition** (`winRoundBound`). The explicit round bound for repeated wins: $\lceil 1/(\beta S_i)\rceil + 1$.
+
+**Theorem** (`lossRoundBound_ge`). If $0 < \beta$ and $0 < S_i$, then $2/(\beta S_i)$ is at most the loss round bound.
+
+**Theorem** (`winRoundBound_ge`). If $0 < \beta$ and $0 < S_i$, then $1/(\beta S_i)$ is at most the win round bound.
+
+**Theorem** (`riskTrajectory_loss_below_bound`). Extension beyond the paper. If $0 < \beta$, $0 < S_i$, $r \le 1$ and $\Delta(o) = -3$, then at the loss round bound the trajectory is below $-1$.
+
+**Theorem** (`riskTrajectory_win_above_bound`). Extension beyond the paper. If $0 < \beta$, $0 < S_i$, $-1 \le r$ and $\Delta(o) = 3$, then at the win round bound the trajectory is above $1$.
+
+**Theorem** (`updateRiskClamped_mem_Icc`). Extension beyond the paper. For all inputs, the clamped update lies in $[1/2, 2]$.
+
+**Theorem** (`updateRiskClamped_eq_updateRisk`). Extension beyond the paper. If the Eq. 7 result lies in $[1/2, 2]$, the clamped update equals it.
+
+**Theorem** (`riskTrajectoryClamped_mem_Icc`). Extension beyond the paper. For every $r, \beta, S_i$, outcome and $k$, the clamped trajectory after $k + 1$ rounds lies in $[1/2, 2]$.
+
+**Definition** (`clampUnit`). The projection of $x$ onto $[-1, 1]$: $\max(-1, \min(1, x))$.
+
+**Theorem** (`clampUnit_mem`). For every $x$, $-1 \le \operatorname{clampUnit}(x) \le 1$.
+
+**Theorem** (`clampUnit_eq_self`). If $-1 \le x \le 1$, then $\operatorname{clampUnit}(x) = x$.
+
+**Definition** (`riskScoreRobust`). Extension beyond the paper. The robust risk score: $0$ if $S_{\max} \le S_{\min}$; otherwise the Eq. 5 score clamped to $[-1, 1]$.
+
+**Definition** (`riskFactorRobust`). Extension beyond the paper. The robust risk factor: Eq. 6 applied to its argument clamped to $[-1, 1]$.
+
+**Theorem** (`riskScoreRobust_eq_riskScore`). Extension beyond the paper. If $S_{\min} \le S_{\mathrm{act}} \le S_{\max}$ and $S_{\min} < S_{\max}$, the robust risk score equals the Eq. 5 score.
+
+**Theorem** (`riskScoreRobust_mem_Icc`). Extension beyond the paper. For all inputs, the robust risk score lies in $[-1, 1]$.
+
+**Theorem** (`riskFactorRobust_eq_riskFactor`). Extension beyond the paper. If $-1 \le R \le 1$, the robust risk factor equals the Eq. 6 factor.
+
+**Theorem** (`riskFactorRobust_mem_Icc`). Extension beyond the paper. For every $R$, the robust risk factor lies in $[1/2, 2]$.
+
+**Definition** (`clampProb`). The projection of $x$ onto $[0, 1]$: $\max(0, \min(1, x))$.
+
+**Theorem** (`clampProb_mem`). For every $x$, $0 \le \operatorname{clampProb}(x) \le 1$.
+
+**Theorem** (`clampProb_eq_self`). If $0 \le x \le 1$, then $\operatorname{clampProb}(x) = x$.
+
+**Definition** (`probStatusQuoRobust`). Extension beyond the paper. The robust status-quo probability: the repaired product with every $S_k$ and $P_k$ clamped to $[0, 1]$.
+
+**Theorem** (`probStatusQuoRobust_eq_probStatusQuo`). Extension beyond the paper. If $S_k, P_k \in [0, 1]$ for all third parties, the robust status-quo probability equals the repaired one.
+
+**Theorem** (`probStatusQuoRobust_mem_Icc`). Extension beyond the paper. For all inputs, the robust status-quo probability lies in $[0, 1]$.
+
+**Definition** (`normDistRobust`). Extension beyond the paper. The robust normalized distance: $0$ if the span is not positive; otherwise $|x_i - x_j|/\operatorname{span}$ clamped to $[0, 1]$.
+
+**Theorem** (`normDistRobust_mem`). Extension beyond the paper. The robust normalized distance lies in $[0, 1]$ for all inputs.
+
+**Theorem** (`normDistRobust_eq`). Extension beyond the paper. If $0 < \operatorname{span}$ and $|x_i - x_j| \le \operatorname{span}$, the robust normalized distance equals $|x_i - x_j|/\operatorname{span}$.
+
+**Definition** (`utilBaseRobust`). Extension beyond the paper. The robust utility map: $u$ with the base clamped to $[0, 1]$ and the exponent clamped to $[1/2, 2]$.
+
+**Theorem** (`clampExp_pos`). For every $r$, the exponent clamped to $[1/2, 2]$ is positive.
+
+**Theorem** (`clampExp_eq_self`). If $1/2 \le r \le 2$, the clamped exponent equals $r$.
+
+**Theorem** (`utilBaseRobust_bounds`). Extension beyond the paper. For all $b, r$, the robust utility map lies in $[-2, 2]$.
+
+**Theorem** (`utilBaseRobust_eq_utilBase`). Extension beyond the paper. If $b \in [0, 1]$ and $r \in [1/2, 2]$, the robust utility map equals $u(b, r)$.
+
+**Definition** (`utilSuccessRobust`). Extension beyond the paper. The robust success utility, the robust utility map at base $1/2 - d/2$.
+
+**Definition** (`utilFailRobust`). Extension beyond the paper. The robust failure utility, the robust utility map at base $1/2 + d/2$.
+
+**Definition** (`utilStatusQuoRobust`). Extension beyond the paper. The robust status-quo utility, the robust utility map at base $1/2$.
+
+**Definition** (`betterBaseRobust`). Extension beyond the paper. The robust improvement base: $1/2$ if the span is not positive; otherwise the repaired base clamped to $[0, 1/2]$.
+
+**Definition** (`worseBaseRobust`). Extension beyond the paper. The robust worsening base: $1/2$ if the span is not positive; otherwise the repaired base clamped to $[1/2, 1]$.
+
+**Definition** (`utilBetterRobust`). Extension beyond the paper. The robust improvement utility, the robust utility map at the robust improvement base.
+
+**Definition** (`utilWorseRobust`). Extension beyond the paper. The robust worsening utility, the robust utility map at the robust worsening base.
+
+**Theorem** (`betterBaseRobust_mem`). Extension beyond the paper. The robust improvement base lies in $[0, 1]$ for all inputs.
+
+**Theorem** (`worseBaseRobust_mem`). Extension beyond the paper. The robust worsening base lies in $[0, 1]$ for all inputs.
+
+**Theorem** (`betterBaseRobust_eq_betterBase`). Extension beyond the paper. Under the hypotheses of T11, the robust improvement base equals the repaired improvement base.
+
+**Theorem** (`worseBaseRobust_eq_worseBase`). Extension beyond the paper. Under the hypotheses of T11, the robust worsening base equals the repaired worsening base.
+
+**Theorem** (`utilSuccessRobust_eq`). Extension beyond the paper. If $d \in [0, 1]$ and $r \in [1/2, 2]$, the robust success utility equals $U_{si}$.
+
+**Theorem** (`utilFailRobust_eq`). Extension beyond the paper. If $d \in [0, 1]$ and $r \in [1/2, 2]$, the robust failure utility equals $U_{fi}$.
+
+**Theorem** (`utilStatusQuoRobust_eq`). Extension beyond the paper. If $r \in [1/2, 2]$, the robust status-quo utility equals $U_{sq}$.
+
+**Theorem** (`robust_utilities_bounds`). Extension beyond the paper. For all inputs, all five robust component utilities lie in $[-2, 2]$.
+
+**Definition** (`perceivedExpectedUtility`). Extension beyond the paper. The perceived expected utility (Eq. 3): the expected-utility formula with all five component utilities evaluated at the perceived exponent $r_{ji}$.
+
+**Theorem** (`perceivedExpectedUtility_eq`). Extension beyond the paper. The perceived expected utility is the generic formula at the component utilities evaluated at $r_{ji}$.
+
+**Theorem** (`perceivedExpectedUtility_risk_neutral`). Extension beyond the paper. At $r_{ji} = 1$, the perceived expected utility equals $2d(2 S_j P + 1 - 2 S_j) - (1 - Q)(T U_{bi} + (1 - T) U_{wi})$, with $U_{bi}, U_{wi}$ at exponent $1$.
+
+**Theorem** (`perceivedExpectedUtility_self_statusQuo`). Extension beyond the paper. With $d = 0$ and $Q = 1$, the perceived expected utility is $0$.
+
+**Theorem** (`perceivedExpectedUtility_mono_P`). Extension beyond the paper. If $0 \le S_j$, $d \in [0, 1]$, $0 < r_{ji}$ and $P_1 \le P_2$, the perceived expected utility at $P_1$ is at most that at $P_2$.
+
+**Definition** (`clampSalience`). The salience clamped to $[0, 1]$.
+
+**Definition** (`clampProbability`). A probability clamped to $[0, 1]$.
+
+**Definition** (`probPositiveChangeRobust`). Extension beyond the paper. The positive-change indicator clamped to $[0, 1]$.
+
+**Theorem** (`probPositiveChangeRobust_eq`). The clamped positive-change indicator equals $T$, which already lies in $\{0, 1\}$.
+
+**Definition** (`expectedUtilityRobust`). Extension beyond the paper. The robust expected utility: the formula with salience and the three probabilities clamped to $[0, 1]$ and the five component utilities clamped to $[-2, 2]$.
+
+**Definition** (`robustPipelineEU`). Extension beyond the paper. The robust pipeline value for a challenge of $j$ by $i$: clamped salience of $j$, robust $P$, robust $Q$, $T$, and robust component utilities at the robust normalized distance, combined by the expected-utility formula.
+
+**Theorem** (`clampRange_mem`). For every $x$, the projection of $x$ onto $[-2, 2]$ lies in $[-2, 2]$.
+
+**Theorem** (`convex_bounds`). If $w \in [0, 1]$ and $a, b \in [-2, 2]$, then $w a + (1 - w) b \in [-2, 2]$.
+
+**Theorem** (`expectedUtility_bounds`). Extension beyond the paper. If $S_j, P, Q, T \in [0, 1]$ and all five component utilities lie in $[-2, 2]$, then the expected utility lies in $[-4, 4]$.
+
+**Theorem** (`expectedUtilityRobust_bounds`). Extension beyond the paper. For all inputs, the robust expected utility lies in $[-4, 4]$.
+
+**Theorem** (`robustPipelineEU_bounds`). Extension beyond the paper. For every profile, span, parameter functions, players, median and exponent, the robust pipeline value lies in $[-4, 4]$, with no hypotheses.
+
+**Definition** (`emptyProfile`). Extension beyond the paper. The empty profile, with no players.
+
+**Theorem** (`absSupportSum_emptyProfile`). Extension beyond the paper. On the empty profile, $A(i, j) = 0$.
+
+**Theorem** (`probSuccess_emptyProfile`). Extension beyond the paper. On the empty profile, the repaired success probability is $0$ in both directions.
+
+**Theorem** (`probSuccessRobust_emptyProfile`). Extension beyond the paper. On the empty profile, the robust success probability is $1/2$ in both directions.
+
+**Theorem** (`probSuccessRobust_of_pos_eq`). Extension beyond the paper. If $x_i = x_j$, then $P_{\mathrm{rob}}(i, j) = 1/2$.
+
+**Theorem** (`probSuccessRobust_of_weights_zero`). Extension beyond the paper. If $w_k = 0$ for every player $k$, then $P_{\mathrm{rob}}(i, j) = 1/2$.
+
+**Theorem** (`weightedL1_eq_of_weights_zero`). Extension beyond the paper. If $w_k = 0$ for every player $k$, then $L_1(y) = L_1(z)$ for all positions $y, z$.
+
+**Theorem** (`isWeightedMedian_of_weights_zero`). Extension beyond the paper. If $w_k = 0$ for every player $k$, then every position is a weighted median.
+
+**Theorem** (`unnormPairwiseVote_of_weights_zero`). Extension beyond the paper. If $w_k = 0$ for every player $k$, then the unnormalized vote is $0$ for every pair of positions.
+
+**Theorem** (`totalSupportRobust_of_weights_zero`). Extension beyond the paper. If $w_k = 0$ for every player $k$, then the robust total support of every player is $0$, for every span.
+
+**Theorem** (`probStatusQuoRobust_no_third_party`). Extension beyond the paper. If no third party remains, the robust status-quo probability is $1$.
+
+**Theorem** (`riskScoreRobust_of_degenerate`). Extension beyond the paper. If $S_{\max} \le S_{\min}$, the robust risk score is $0$ (risk neutral).
+
+**Definition** (`perceivedExpectedUtilityRobust`). Extension beyond the paper. The robust perceived expected utility (Eq. 3) built from robust pieces, with the component utilities evaluated at the robust risk factor of the perceived score.
+
+**Theorem** (`perceivedExpectedUtilityRobust_bounds`). Extension beyond the paper. For every profile, span, parameter functions, players, median and perceived score, the robust perceived expected utility lies in $[-4, 4]$, with no hypotheses.

@@ -8,11 +8,12 @@ See `references.bib` for the BibTeX entry and `source_paraphrase.md` for the ind
 
 ## Modules
 
-- `Preana/Basic.lean` — Stakeholder profiles (`D1`), pairwise votes and total support (`D2`), weighted median and Condorcet winner (`D3`), vote antisymmetry (`T1`), total-support / weighted-$L^1$ equivalence (`T2`), Black's 1D median voter theorem (`T3`), and existence of a player-position weighted median (`T4`).
+- `Preana/Basic.lean` — Stakeholder profiles (`D1`), pairwise votes and total support (`D2`), weighted median and Condorcet winner (`D3`), vote antisymmetry (`T1`), total-support / weighted-$L^1$ equivalence (`T2`), Preana's weighted aggregate-distance analogue of Black's median voter theorem (`T3`), and existence of a player-position weighted median (`T4`).
 - `Preana/Probabilities.lean` — Probability of success $P$ (`D4`, `T5` counterexamples, `T6` repair), probability of status quo $Q$ (`D5`, `T7` counterexample, `T8` repair), and probability of positive change $T$ (`D6`, `T9`).
 - `Preana/ExpectedUtility.lean` — Component utilities $U_{si}, U_{fi}, U_{sq}, U_{bi}, U_{wi}$ (`D7`, `D8`, `T10` counterexample, `T11` repair, `T12`), game-tree expected utility (`D9`), six-sector polar scenarios (`D10`), and expected-utility / symmetry properties (`T13`).
-- `Preana/RiskLearning.lean` — Risk normalization $R_i$ and exponent $r_i$ (`D11`, `D12`, `T14`), seven-outcome learning matrix update (`D13`), and RL risk update (`D14`, `T15` direction and unbounded drift).
+- `Preana/RiskLearning.lean` — Risk normalization $R_i$ and exponent $r_i$ (`D11`, `D12`, `T14`), seven-outcome learning matrix update (`D13`), and RL risk update (`D14`, `T15` direction and single-update unboundedness).
 - `Preana/CaseStudies.lean` — Exact rational (`ℚ`) verification of the three case-study input tables (`E1`, `E2`, `E3`).
+- `Preana/Extensions.lean` — Extensions beyond the paper (`X1`–`X7`): robust guarded variants for boundary cases, finite-round escape of the repeated-outcome trajectory and clamped updates, Black's median voter theorem for weighted majority, and the perceived expected utility with exponent $r_{ji}$.
 
 ## Build
 
@@ -36,3 +37,5 @@ The Palomar setup is the self-contained `Challenge.lean` (it imports only Mathli
 ## License
 
 Apache-2.0 (see `LICENSE`).
+
+Extensions beyond the paper: robust guarded variants keep the method defined and in range on boundary cases (zero denominators, empty player sets, all weights zero, coincident positions, degenerate salience ranges, beta outside (0,1), learning outside [-1,1]), and stronger results are proved; these guards and stronger results go beyond the paper.

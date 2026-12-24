@@ -20,6 +20,7 @@ PARAPHRASE = ROOT / "source_paraphrase.md"
 
 MODULE_TITLES: dict[str, str] = {
     "ROOT": "Library root",
+    "Extensions": "Extensions beyond the paper: robust guards and stronger results",
     "Basic": "Stakeholder profiles, pairwise votes, and the weighted median voter",
     "Probabilities": "Success, status-quo, and positive-change probabilities",
     "ExpectedUtility": "Component utilities, expected utility of a challenge, and offer scenarios",
@@ -34,6 +35,7 @@ MODULE_ITEMS: dict[str, list[str]] = {
     "ExpectedUtility": ["D7", "D8", "T10", "T11", "T12", "D9", "D10", "T13"],
     "RiskLearning": ["D11", "D12", "T14", "D13", "D14", "T15"],
     "CaseStudies": ["E1", "E2", "E3"],
+    "Extensions": ["X1", "X2", "X3", "X4", "X5", "X6", "X7"],
 }
 
 SECTION_BLURBS: dict[str, str] = {
@@ -42,7 +44,7 @@ SECTION_BLURBS: dict[str, str] = {
         "and salience (D1). Pairwise votes weighted by capability and salience (D2, Eq. 1) define "
         "each player's total support, and the median voter (D3) is the position preferred by more "
         "votes. This chapter covers the profile structure, the vote definitions, and the results "
-        "T1-T4, including Black's one-dimensional median voter theorem for weighted votes and the "
+        "T1-T4, including Preana's weighted aggregate-distance analogue of Black's median voter theorem and the "
         "existence of a weighted median among the players' positions."
     ),
     "Section2": (
@@ -64,8 +66,9 @@ SECTION_BLURBS: dict[str, str] = {
         "The normalized risk score $R$ (D11, Eq. 5), the security/risk exponent $r$ (D12, Eq. 6), "
         "the seven-outcome learning-matrix update (D13), and the reinforcement-learning risk "
         "update (D14, Eq. 7). The ranges, endpoint values, antitonicity, and reciprocity of the "
-        "risk factor are proved (T14), as are the direction of the learning update and its "
-        "unbounded drift outside $[1/2, 2]$ (T15)."
+        "risk factor are proved (T14), as are the direction of the learning update and "
+        "the single-update results showing that a suitable signed integer learning entry "
+        "pushes one update outside $[1/2, 2]$ (T15)."
     ),
     "Section5": (
         "The three numeric case studies: the oil floor price (E1, Tables 1-2), the delay before "
@@ -74,8 +77,16 @@ SECTION_BLURBS: dict[str, str] = {
         "numbers, and total weights, initial weighted medians, and the Table 1 versus Table 2 "
         "discrepancy on MILITARY's initial position are checked by exact rational arithmetic."
     ),
+    "Section7": (
+        "Extensions beyond the paper, added after the Palomar review: robust guarded variants of "
+        "the success probability, normalized votes, status-quo probability, risk score, risk factor, "
+        "utilities and expected utility (X1, X4, X6); the finite-round escape of the repeated-outcome "
+        "trajectory and a clamped update (X2); Black's median voter theorem for weighted majority "
+        "(X3); and the perceived expected utility with exponent $r_{ji}$ (X5). These guards and "
+        "stronger results go beyond the paper."
+    ),
     "Section6": (
-        "The root import barrel Preana.lean re-exports the five modules of the library."
+        "The root import barrel Preana.lean re-exports the six modules of the library."
     ),
 }
 
@@ -86,6 +97,15 @@ ALIGNMENT: dict[str, str] = {
         "$s_i \\ge 0$, and $s_i \\le 1$; weights $w_i = c_i s_i$ are therefore nonnegative. "
         "The issue span $\\Delta$ is an explicit parameter `span` of "
         "`pairwiseVote` and `totalSupport`, not computed from the profile. "
+        "Division by the span uses Lean's totalized division: for an arbitrary span, including "
+        "$\\operatorname{span} = 0$, the normalized antisymmetry, self-vote, and total-support "
+        "identities (`pairwiseVote\\_antisymm`, `pairwiseVote\\_self`, `totalSupport\\_eq`) "
+        "hold, and a zero span makes every normalized vote and every total support $0$, where "
+        "the paper's quotient is undefined. The ordering and maximization results "
+        "`totalSupport\\_le\\_iff\\_weightedL1\\_ge` and "
+        "`weightedMedian\\_maximizes\\_totalSupport` assume $0 < \\operatorname{span}$. "
+        "The Condorcet comparison is Preana's weighted aggregate-distance rule, which uses "
+        "the sum of weighted distance differences rather than weighted majority counts. "
         "The weighted median is defined for an arbitrary real $\\mu$, not only at player positions, "
         "and `IsCondorcetWinner` quantifies over every real alternative $y$."
     ),
@@ -95,7 +115,14 @@ ALIGNMENT: dict[str, str] = {
         "`probStatusQuo`). The counterexamples are existential statements over explicit "
         "profiles or parameter functions. The status-quo probabilities take the salience and "
         "success-probability functions $S, P : \\operatorname{Fin} n \\to \\mathbb{R}$ as "
-        "parameters and assume $S_k, P_k \\in [0, 1]$ only for third parties $k \\ne i$, $k \\ne j$."
+        "parameters and assume $S_k, P_k \\in [0, 1]$ only for third parties $k \\ne i$, $k \\ne j$. "
+        "When the repaired denominator $\\sum_k |a_k(i, j)|$ is zero, which happens for "
+        "distinct players with the same position or when all weights are zero, the "
+        "mathematical quotient is undefined and Lean's totalized division returns $0$ for "
+        "both $P_{\\mathrm{rep}}(i, j)$ and $P_{\\mathrm{rep}}(j, i)$; the range bound of "
+        "`probSuccess\\_mem\\_Icc` holds there, but the two values sum to $0$. "
+        "Complementarity `probSuccess\\_add\\_symm` assumes "
+        "$0 < \\sum_k |a_k(i, j)|$."
     ),
     "ExpectedUtility": (
         "Utilities use Mathlib's real power $b \\,\\hat{}$ $r$. The printed improvement base "
@@ -104,13 +131,14 @@ ALIGNMENT: dict[str, str] = {
         "repaired bases with $\\operatorname{span} = x_{\\max} - x_{\\min}$ and all three positions "
         "in $[x_{\\min}, x_{\\max}]$. The expected utility takes its nine inputs as plain real "
         "arguments, so its properties do not depend on how $P$, $Q$, $T$, or the component "
-        "utilities are computed."
+        "utilities are computed. Substituting the perceived exponent $r_{ji}$ of Eq. 3 is a "
+        "way of using this generic formula, left to the caller."
     ),
     "RiskLearning": (
         "The learning-matrix entry $L$ is an integer, and the update adds "
-        "$\\beta \\cdot S_i \\cdot L$. The drift results "
-        "`updateRisk\\_escapes\\_below\\_zero} and "
-        "`updateRisk\\_escapes\\_above\\_two} exhibit a single integer $L$ (a single "
+        "$\\beta \\cdot S_i \\cdot L$. The results "
+        "`updateRisk\\_escapes\\_below\\_zero` and "
+        "`updateRisk\\_escapes\\_above\\_two` exhibit a single signed integer $L$ (a single "
         "update step) for arbitrary $\\beta > 0$, $S_i > 0$, and initial $r$; the auxiliary "
         "`iterateRisk` records repeated rounds but is not used by any theorem."
     ),
@@ -121,6 +149,12 @@ ALIGNMENT: dict[str, str] = {
         "position is a weighted median, not that it is the only one. Player names appear only "
         "in comments; the theorems refer to list indices (index 5 is MILITARY, index 9 is "
         "BUSINESS in the oil data)."
+    ),
+    "Extensions": (
+        "Extension beyond the paper. Every declaration in this file is new; no definition or "
+        "theorem of the earlier modules is changed. Each robust variant has an explicit fallback "
+        "and agrees with the original or repaired definition whenever that definition is well-defined "
+        "and its inputs are in range; its range properties hold with no hypotheses."
     ),
     "ROOT": "",
 }
@@ -133,7 +167,7 @@ def _parse_items() -> dict[str, tuple[str, str]]:
     parts = re.split(r"^### ", text, flags=re.M)
     for part in parts[1:]:
         head, _, body = part.partition("\n")
-        m = re.match(r"^([DTE]\d+)\.\s+(.*)$", head.strip())
+        m = re.match(r"^([DTEX]\d+)\.\s+(.*)$", head.strip())
         if not m:
             continue
         body = re.split(r"^---\s*$", body, flags=re.M)[0]

@@ -191,4 +191,78 @@ theorem updateRisk_escapes_above_two {r β Si : ℝ} (hβ : 0 < β) (hS : 0 < Si
   push_cast
   nlinarith
 
+/-! ## Extensions beyond the paper (X2): repeated-outcome trajectory and clamped update -/
+
+/-- Learning entry after k rounds of the same outcome, starting from zero learning. -/
+def learnAfter (o : OfferOutcome) (k : ℕ) : ℤ :=
+  (k : ℤ) * learnDelta o
+
+/--
+X2: Trajectory of the Eq. 7 update from zero learning under the repeated outcome o.
+One round adds β S_i times the learning entry after that round.
+-/
+noncomputable def riskTrajectory (r β Si : ℝ) (o : OfferOutcome) : ℕ → ℝ
+  | 0 => r
+  | k + 1 => updateRisk (riskTrajectory r β Si o k) β Si (learnAfter o (k + 1))
+
+/-- X2: robust update, the Eq. 7 update clamped to [1/2, 2]. -/
+noncomputable def updateRiskClamped (r β Si : ℝ) (L : ℤ) : ℝ :=
+  max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) (updateRisk r β Si L))
+
+/-- X2: trajectory of the clamped update under a repeated outcome, from zero learning. -/
+noncomputable def riskTrajectoryClamped (r β Si : ℝ) (o : OfferOutcome) : ℕ → ℝ
+  | 0 => r
+  | k + 1 => updateRiskClamped (riskTrajectoryClamped r β Si o k) β Si (learnAfter o (k + 1))
+
+/-! ## Extensions beyond the paper (X7): robust learning update -/
+
+/--
+X7: robust learning entry. The learning entry, an integer, clamped to [-1, 1];
+0 means no information.
+-/
+noncomputable def learnRobust (L : ℤ) : ℝ := max (-1) (min 1 (L : ℝ))
+
+/-- X7 (b): the robust learning entry lies in [-1, 1] for every integer learning value. -/
+theorem learnRobust_mem (L : ℤ) : -1 ≤ learnRobust L ∧ learnRobust L ≤ 1 :=
+  ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
+
+/-- X7 (a): the robust learning entry equals L when L ∈ [-1, 1]. -/
+theorem learnRobust_eq {L : ℤ} (h1 : -1 ≤ (L : ℝ)) (h2 : (L : ℝ) ≤ 1) :
+    learnRobust L = (L : ℝ) :=
+  by unfold learnRobust; rw [min_eq_right h2, max_eq_right h1]
+
+/--
+X7: robust learning update. The Eq. 7 update with the learning entry clamped to [-1, 1]
+and the result clamped to [1/2, 2].
+-/
+noncomputable def updateRiskRobust (r β Si : ℝ) (L : ℤ) : ℝ :=
+  max (1 / ((2 : ℕ) : ℝ)) (min ((2 : ℕ) : ℝ) (r + β * Si * learnRobust L))
+
+/-- X7 (b): the robust learning update lies in [1/2, 2] for every r, β, S_i and L, including β outside (0, 1) and L outside [-1, 1]. -/
+theorem updateRiskRobust_mem_Icc (r β Si : ℝ) (L : ℤ) :
+    1 / ((2 : ℕ) : ℝ) ≤ updateRiskRobust r β Si L ∧
+      updateRiskRobust r β Si L ≤ ((2 : ℕ) : ℝ) :=
+  ⟨le_max_left _ _, max_le (by norm_num) (min_le_left _ _)⟩
+
+/-- X7 (a): if L ∈ [-1, 1] and the Eq. 7 result lies in [1/2, 2], the robust update equals Eq. 7. -/
+theorem updateRiskRobust_eq_updateRisk {r β Si : ℝ} {L : ℤ}
+    (h1 : -1 ≤ (L : ℝ)) (h2 : (L : ℝ) ≤ 1)
+    (hlo : 1 / ((2 : ℕ) : ℝ) ≤ updateRisk r β Si L) (hhi : updateRisk r β Si L ≤ ((2 : ℕ) : ℝ)) :
+    updateRiskRobust r β Si L = updateRisk r β Si L := by
+  unfold updateRiskRobust
+  rw [learnRobust_eq h1 h2]
+  unfold updateRisk at hlo hhi ⊢
+  rw [min_eq_right hhi, max_eq_right hlo]
+
+/-- X7: trajectory of the robust learning update under a repeated outcome, from zero learning. -/
+noncomputable def riskTrajectoryRobust (r β Si : ℝ) (o : OfferOutcome) : ℕ → ℝ
+  | 0 => r
+  | k + 1 => updateRiskRobust (riskTrajectoryRobust r β Si o k) β Si (learnAfter o (k + 1))
+
+/-- X7 (b): after every round k ≥ 1 the robust trajectory lies in [1/2, 2], for every r, β, S_i and outcome. -/
+theorem riskTrajectoryRobust_mem_Icc (r β Si : ℝ) (o : OfferOutcome) (k : ℕ) :
+    1 / ((2 : ℕ) : ℝ) ≤ riskTrajectoryRobust r β Si o (k + 1) ∧
+      riskTrajectoryRobust r β Si o (k + 1) ≤ ((2 : ℕ) : ℝ) :=
+  updateRiskRobust_mem_Icc _ _ _ _
+
 end Preana

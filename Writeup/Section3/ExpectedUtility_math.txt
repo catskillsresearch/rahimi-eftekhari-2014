@@ -52,7 +52,7 @@ For any $r > 0$, $d \in [0, 1]$, and $x_i, x_j, \mu \in [x_{\min}, x_{\max}]$ wi
 
 Given salience $S_j$, win probability $P$, status-quo probability $Q$, positive-change probability $T$, and component utilities $(U_{si}, U_{fi}, U_{sq}, U_{bi}, U_{wi})$, the expected utility of challenging minus not challenging is
 $$E(U) = S_j \bigl(P U_{si} + (1 - P) U_{fi}\bigr) + (1 - S_j) U_{si} - Q U_{sq} - (1 - Q)\bigl(T U_{bi} + (1 - T) U_{wi}\bigr).$$
-*(Editorial note: printed Eq. 3 for the perceived utility $E^j(U_{ij})$ repeats superscript $i$ on its right-hand side instead of $j$; the formalization instantiates the same formula with the perceived exponent $r_{ji}$.)*
+*(Editorial note: printed Eq. 3 for the perceived utility $E^j(U_{ij})$ repeats superscript $i$ on its right-hand side instead of $j$; the expected-utility definition takes the component utilities as scalar inputs, and substituting the perceived exponent $r_{ji}$ is a way of using this generic formula, left to the caller.)*
 
 </div>
 

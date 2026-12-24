@@ -1,4 +1,4 @@
-**Alignment notes.** The learning-matrix entry $L$ is an integer, and the update adds $\beta \cdot S_i \cdot L$. The drift results `updateRisk\_escapes\_below\_zero} and `updateRisk\_escapes\_above\_two} exhibit a single integer $L$ (a single update step) for arbitrary $\beta > 0$, $S_i > 0$, and initial $r$; the auxiliary `iterateRisk` records repeated rounds but is not used by any theorem.
+**Alignment notes.** The learning-matrix entry $L$ is an integer, and the update adds $\beta \cdot S_i \cdot L$. The results `updateRisk\_escapes\_below\_zero` and `updateRisk\_escapes\_above\_two` exhibit a single signed integer $L$ (a single update step) for arbitrary $\beta > 0$, $S_i > 0$, and initial $r$; the auxiliary `iterateRisk` records repeated rounds but is not used by any theorem.
 
 **Definition** (`riskScore`). The normalized risk score (Eq. 5): $R = (2 S_{\mathrm{act}} - S_{\max} - S_{\min}) / (S_{\max} - S_{\min})$.
 
@@ -39,3 +39,27 @@
 **Theorem** (`updateRisk_escapes_below_zero`). For every real $r$ and all $\beta > 0$, $S_i > 0$, there exists $L \in \mathbb{Z}$ with $L < 0$ and $r' < 0$.
 
 **Theorem** (`updateRisk_escapes_above_two`). For every real $r$ and all $\beta > 0$, $S_i > 0$, there exists $L \in \mathbb{Z}$ with $0 < L$ and $2 < r'$.
+
+**Definition** (`learnAfter`). Extension beyond the paper. The learning entry after $k$ rounds of the same outcome $o$, starting from zero learning: $L_k = k \Delta(o)$.
+
+**Definition** (`riskTrajectory`). Extension beyond the paper. The trajectory of the Eq. 7 update from zero learning under the repeated outcome $o$: $r_0 = r$ and $r_{k+1} = r_k + \beta S_i L_{k+1}$.
+
+**Definition** (`updateRiskClamped`). Extension beyond the paper. The Eq. 7 update clamped to $[1/2, 2]$.
+
+**Definition** (`riskTrajectoryClamped`). Extension beyond the paper. The trajectory of the clamped update under the repeated outcome $o$, starting from zero learning.
+
+**Definition** (`learnRobust`). Extension beyond the paper. The robust learning entry: the integer learning entry clamped to $[-1, 1]$; $0$ means no information.
+
+**Theorem** (`learnRobust_mem`). Extension beyond the paper. For every integer $L$, the robust learning entry lies in $[-1, 1]$.
+
+**Theorem** (`learnRobust_eq`). Extension beyond the paper. If $-1 \le L \le 1$, the robust learning entry equals $L$.
+
+**Definition** (`updateRiskRobust`). Extension beyond the paper. The robust learning update: the Eq. 7 update with the learning entry clamped to $[-1, 1]$ and the result clamped to $[1/2, 2]$.
+
+**Theorem** (`updateRiskRobust_mem_Icc`). Extension beyond the paper. For every $r$, $\beta$, $S_i$ and $L$, including $\beta$ outside $(0, 1)$ and $L$ outside $[-1, 1]$, the robust learning update lies in $[1/2, 2]$.
+
+**Theorem** (`updateRiskRobust_eq_updateRisk`). Extension beyond the paper. If $L \in [-1, 1]$ and the Eq. 7 result lies in $[1/2, 2]$, the robust learning update equals Eq. 7.
+
+**Definition** (`riskTrajectoryRobust`). Extension beyond the paper. The trajectory of the robust learning update under a repeated outcome, from zero learning.
+
+**Theorem** (`riskTrajectoryRobust_mem_Icc`). Extension beyond the paper. After every round $k \ge 1$, the robust trajectory lies in $[1/2, 2]$, for every $r$, $\beta$, $S_i$ and outcome.
