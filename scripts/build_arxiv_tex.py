@@ -583,6 +583,62 @@ def break_lean_path_headings(latex: str) -> str:
     )
 
 
+
+# --- Line-breaking fixes for the writeup (overfull boxes) -------------------
+
+def _break_camel(text: str) -> str:
+    """Allow breaks at camelCase boundaries of plain identifiers (table cells)."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", r"\\allowbreak{}", text)
+
+
+def fix_boundary_table(latex: str) -> str:
+    """Boundary-case table: set it in \\small with narrow column padding and let
+    the long Lean identifiers in the 'Robust variant' column break at camelCase
+    boundaries, so cells no longer run into the next column."""
+
+    def fix(m: re.Match[str]) -> str:
+        block = m.group(0)
+        if "Boundary case" not in block or "Robust variant" not in block:
+            return block
+        block = block.replace(r"\tabcolsep", r"\BCtabcolsep")
+        block = _break_camel(block)
+        return "{\\small\\setlength{\\tabcolsep}{3pt}\\setlength{\\BCtabcolsep}{3pt}%\n" + block + "\n}"
+
+    return _LONGTABLE_RE.sub(fix, latex)
+
+
+_INLINE_MATH_RE = re.compile(r"\\\((.+?)\\\)", re.DOTALL)
+
+
+def break_inline_math(latex: str) -> str:
+    """Allow line breaks after commas and relation symbols in long inline formulas."""
+
+    def fix(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if len(inner) < 40 or "\\allowbreak" in inner:
+            return m.group(0)
+        inner = inner.replace(", ", ",\\allowbreak ")
+        inner = re.sub(r"(?<![\\<>=!])= ", r"=\\allowbreak ", inner)
+        return "\\(" + inner + "\\)"
+
+    return _INLINE_MATH_RE.sub(fix, latex)
+
+
+def break_totalsupport_formula(latex: str) -> str:
+    """Let the totalSupport_eq formula start on a new line instead of overflowing."""
+    return latex.replace(
+        r"\(\operatorname{TotalSupport}(j) =\allowbreak \bigl(\sum_m",
+        r"\(\allowbreak\operatorname{TotalSupport}(j) =\allowbreak \bigl(\sum_m",
+    )
+
+
+def break_toolchain_name(latex: str) -> str:
+    """Allow a break after the colon in leanprover/lean4:vX.Y.Z."""
+    return latex.replace(
+        r"leanprover/\allowbreak{}lean4:v", r"leanprover/\allowbreak{}lean4:\allowbreak{}v"
+    )
+
+
 def cleanup_pandoc_latex(latex: str) -> str:
     latex = latex.replace("\\pandocbounded{", "{")
     latex = re.sub(r"\\tightlist\n?", "", latex)
@@ -624,6 +680,10 @@ def cleanup_pandoc_latex(latex: str) -> str:
     )
     latex = break_texttt_paths(latex)
     latex = break_lean_path_headings(latex)
+    latex = fix_boundary_table(latex)
+    latex = break_inline_math(latex)
+    latex = break_toolchain_name(latex)
+    latex = break_totalsupport_formula(latex)
     for cmd in ("section", "subsection", "subsubsection", "paragraph"):
         latex = re.sub(
             rf"(\\{cmd}\{{)\d+(?:\.\d+)*\.?\s+",

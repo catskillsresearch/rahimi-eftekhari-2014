@@ -17,7 +17,7 @@ The library is organized into six mathematical modules, together with a root imp
 | `Preana/ExpectedUtility.lean` | D7–D10, T10–T13 | Component utilities, printed and repaired improvement/worsening bases, expected utility of a challenge, six-sector scenario classification |
 | `Preana/RiskLearning.lean` | D11–D14, T14–T15 | Normalized risk score $R$, risk factor $r$, learning-matrix update, reinforcement-learning risk update |
 | `Preana/CaseStudies.lean` | E1–E3 | Exact rational encodings of the three case-study inputs and checks of their initial statistics |
-| `Preana/Extensions.lean` | X1--X7 | Extensions beyond the paper: robust guarded variants for boundary cases, the repeated-outcome trajectory, weighted-majority `lack theorem, perceived expected utility |
+| `Preana/Extensions.lean` | X1--X7 | Extensions beyond the paper: robust guarded variants for boundary cases, the repeated-outcome trajectory, weighted-majority analogue of Black's theorem, perceived expected utility |
 | `Preana.lean` | Root | Imports all six modules |
 
 @import "Preana.svg" {code_block=false, caption="Module import graph of the Preana library (an arrow from A to B means that A imports B)"}
@@ -34,12 +34,12 @@ The library adds guarded, robust variants of the method's components so that the
 | Empty player set | No players; sums are $0$ | probSuccessRobust, emptyProfile | $1/2$ | Robust probability $1/2$ in both directions |
 | All voting weights zero | Every vote is $0$; every position is a weighted median | totalSupportRobust | $0$ (no information) | Robust total support $0$ for every player and span |
 | Span $0$ or negative (D2 normalized votes) | Every normalized vote and total support is $0$ | pairwiseVoteRobust, totalSupportRobust | Unnormalized vote | Antisymmetry, self-vote $0$, ordering and median maximization for every span |
-| Span not positive in the improvement and worsening bases | Division by zero | betteraseRobust, worseaseRobust | $1/2$ (neutral base) | Bases in $[0,1]$ |
+| Span not positive in the improvement and worsening bases | Division by zero | betterBaseRobust, worseBaseRobust | $1/2$ (neutral base) | Bases in $[0,1]$ |
 | Normalized distance $\lvert x_i - x_j\rvert / \operatorname{span}$ | Division by zero or a value above $1$ | normDistRobust | $0$; clamp to $[0,1]$ | In $[0,1]$ |
 | $S_{\max} \le S_{\min}$ in the risk score $R$ (Eq. 5) | Division by zero or nonpositive denominator | riskScoreRobust | $0$ (risk neutral); clamp to $[-1,1]$ | In $[-1,1]$ |
 | $R$ outside $[-1,1]$ in the risk factor $r$ (Eq. 6) | Factor may leave $[1/2, 2]$ | riskFactorRobust | Clamp $R$ to $[-1,1]$ | In $[1/2, 2]$ |
 | $S_k$ or $P_k$ outside $[0,1]$ in $Q$ | Product may leave $[0,1]$ | probStatusQuoRobust | Clamp inputs to $[0,1]$ | In $[0,1]$; $1$ when no third party remains |
-| Utility base outside $[0,1]$ or exponent outside $[1/2, 2]$ | Utility may leave $[-2, 2]$ | utilaseRobust and robust component utilities | Clamp base to $[0,1]$, exponent to $[1/2, 2]$ | All five component utilities in $[-2, 2]$ |
+| Utility base outside $[0,1]$ or exponent outside $[1/2, 2]$ | Utility may leave $[-2, 2]$ | utilBaseRobust and robust component utilities | Clamp base to $[0,1]$, exponent to $[1/2, 2]$ | All five component utilities in $[-2, 2]$ |
 | Salience, probabilities or utilities out of range in the expected utility | Value may leave $[-4, 4]$ | expectedUtilityRobust | Clamp inputs to their ranges | In $[-4, 4]$ |
 | Eq. 7 update leaves $[1/2, 2]$; $\beta$ outside $(0,1)$; learning entry outside $[-1,1]$ | Unclamped; repeated losses or wins leave $[-1,1]$ after finitely many rounds | updateRiskClamped, updateRiskRobust | Clamp learning entry to $[-1,1]$, result to $[1/2, 2]$ | Update and repeated-outcome trajectories in $[1/2, 2]$ |
 | Full pipeline (P, Q, utilities, risk, expected utility) | Ranges need hypotheses | robustPipelineEU, perceivedExpectedUtilityRobust | Built from the robust pieces | In $[-4, 4]$ for every input |
