@@ -9,23 +9,33 @@ project:
     Reinforcement Learning", Natural Science 6(13) (2014), 1108-1121 (DOI
     10.4236/ns.2014.613099). Beyond formalizing the paper's core voting,
     probability, utility, risk-learning, and case-study components, we
-    develop refined bounded variants and prove decision-level consequences
-    for Preana's predictions: (1) an exact zero-utility challenge threshold,
-    an out-of-range challenge theorem, and concrete Case Study 2 (Belgium vs
-    France: jAcquiesces to conflict) and Case Study 3 (Ghalibaf vs Jalili:
-    jAcquiesces to compromise) offer-scenario changes under the refined
-    Eq. (4) win probability; (2) non-vacuous empty-profile coverage via a
+    develop refined bounded variants (proving [0, 1] bounds for the refined
+    status-quo probability Q and the refined improvement/worsening utility
+    bases) and prove decision-level consequences for Preana's predictions
+    (holding Q and the utility bases fixed in scenario comparisons, and
+    adopting the line e_i + e_j = 0 with equality assigned to compromise as
+    our modeling choice for Figure 3's unspecified mixed-sign sector
+    boundaries): (1) an exact zero-utility challenge threshold, an
+    out-of-range challenge theorem (inheriting S_j > 0 and U_fi < U_si), and
+    concrete Case Study 2 (Table 3 row 1 Belgium vs row 4 France: compromise
+    to conflict) and Case Study 3 (Ghalibaf vs Jalili: jAcquiesces to
+    compromise) offer-scenario changes under the refined all-players Eq. (4)
+    win probability; (2) non-vacuous empty-profile coverage via a
     position-based win probability; (3) an exact interior-voter decomposition
-    characterizing when Preana's aggregate-distance voting rule diverges from
-    weighted majority on the line, proving both share every weighted median
-    and exhibiting scenario changes on a 3-player profile and Case Study 1
-    (Saudi Arabia vs Ecuador: compromise to conflict); and (4) endogenous
-    multi-round bargaining trajectories establishing risk inversion below
-    zero, general reachable escape, and a round-8 scenario change between
-    clamped and unclamped updates at Case Study 3 parameters with beta=0.01.
+    showing a positive-weight interior voter is necessary (not sufficient)
+    for aggregate-distance voting to diverge from weighted majority on the
+    line, proving both share every weighted median and exhibiting scenario
+    changes on a 3-player profile and Case Study 1 (Table 1 row 0 HAWKS vs
+    row 12 ABDULLAH: compromise to conflict); and (4) endogenous multi-round
+    bargaining trajectories (for beta > 0, S_i > 0, r_0 in [1/2, 1], and a
+    fixed negative-learning outcome at every challenge, where nonpositive
+    utility stops player i from challenging without changing (r, L))
+    establishing risk inversion below zero, general reachable escape, and a
+    round-8 scenario change between clamped (r_8 = 1/2) and unclamped
+    (r_8 = -8/100) updates at Case Study 3 parameters with beta=0.01.
     Compared results (96): 59 core paper theorems, 14 key robustness-bound
-    theorems, and all 23 decision-impact theorems in Preana/Decisions.lean.
-    The Preana library and all compared Solution theorems are sorry-free and
+    theorems, and all 23 decision-impact theorems in Bargaining/Decisions.lean.
+    The Bargaining library and all compared Solution theorems are sorry-free and
     depend only on propext, Classical.choice and Quot.sound.
   authors:
     - "Lars Warren Ericson"
@@ -60,7 +70,7 @@ sources:
     volume: "56"
     pages: "23-34"
     doi: "10.1086/256633"
-    relationship: background
+    relationship: independently-proves
     note: "Median voter theorem; both Preana's aggregate-distance analogue and the weighted-majority version are proved from first principles, along with their exact divergence characterization."
   - title: "The war trap revisited: A revised expected utility model"
     authors: ["Bruce Bueno de Mesquita"]
@@ -73,14 +83,14 @@ sources:
 status:
   scope: >-
     Core formalization of Preana (59 theorems) plus robustness extensions and
-    decision-impact theorems (23 headline theorems in Preana/Decisions.lean
-    and 14 supporting bound theorems in Preana/Extensions.lean; 96 compared
+    decision-impact theorems (23 headline theorems in Bargaining/Decisions.lean
+    and 14 supporting bound theorems in Bargaining/Extensions.lean; 96 compared
     theorems total). Observations:
-    (1) Printed Eq. 4 denominator omits absolute values and can leave [0, 1] under mixed support; the refined denominator restores [0, 1] and changes selected scenarios in Case Studies 2 and 3.
-    (2) Printed Section 2.5 Q omits salience S_k on P_k; the refined product lies in [0, 1].
-    (3) Printed U_bi base multiplies distances over one span; summing distances keeps bases in [0, 1].
-    (4) Aggregate-distance voting and weighted majority agree without interior voters and share every weighted median, but diverge under interior voters and change the scenario for Saudi Arabia vs Ecuador in Case Study 1.
-    (5) Unclamped Eq. 7 drives endogenous losing trajectories below 0, inverting expected utility and changing the round-8 scenario at Case Study 3 parameters relative to the clamped update.
+    (1) Printed all-players Eq. 4 denominator omits absolute values and leaves [0, 1] under unequal mixed support (or vanishes under balanced mixed support); the refined denominator restores [0, 1] and, with Q and utility bases held fixed under the e_i + e_j = 0 classifier modeling choice, changes selected scenarios in Case Studies 2 (Belgium vs France: compromise to conflict) and 3 (Ghalibaf vs Jalili: jAcquiesces to compromise).
+    (2) Printed Section 2.5 Q omits salience S_k on P_k; the refined product is proved to lie in [0, 1].
+    (3) Printed U_bi base multiplies distances over one span; summing distances is proved to keep bases in [0, 1].
+    (4) Aggregate-distance voting and weighted majority agree without interior voters and share every weighted median; a positive-weight interior voter is necessary for divergence (though the rules can still agree with interior voters), and divergence changes the scenario for HAWKS (row 0) vs ABDULLAH (row 12) in Case Study 1.
+    (5) For beta > 0, S_i > 0, r_0 in [1/2, 1], and a fixed negative-learning outcome per challenge, unclamped Eq. 7 drives endogenous trajectories to r_k <= 0, inverting expected utility and changing the round-8 scenario at Case Study 3 parameters relative to the clamped update (r_8 = 1/2).
     (6) Position-based probSuccessPosRobust provides non-vacuous empty-profile evaluation to 1/2.
     (7) Table 1 lists MILITARY at 14.10 whereas Table 2 lists 14.00; both yield initial median 13.75.
     (8) None of the paper's authors was contacted.
@@ -88,578 +98,578 @@ status:
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Preana.Profile.weight_nonneg"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.Profile.weight_nonneg"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.Profile.totalWeight_nonneg"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.Profile.totalWeight_nonneg"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.unnormPairwiseVote_antisymm"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.unnormPairwiseVote_antisymm"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.pairwiseVote_antisymm"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.pairwiseVote_antisymm"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.pairwiseVote_self"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.pairwiseVote_self"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.unnormPairwiseVote_eq_sub_weightedL1"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.unnormPairwiseVote_eq_sub_weightedL1"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.totalSupport_eq"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.totalSupport_eq"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.totalSupport_le_iff_weightedL1_ge"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.totalSupport_le_iff_weightedL1_ge"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_isCondorcetWinner"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.weightedMedian_isCondorcetWinner"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_minimizes_L1"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.weightedMedian_minimizes_L1"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_maximizes_totalSupport"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.weightedMedian_maximizes_totalSupport"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.exists_weightedMedian_player"
-      file: "Preana/Basic.lean"
+    - declaration: "Bargaining.exists_weightedMedian_player"
+      file: "Bargaining/Basic.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.netSupport_antisymm"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.netSupport_antisymm"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPrinted_gt_one_counterexample"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probSuccessPrinted_gt_one_counterexample"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPrinted_neg_counterexample"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probSuccessPrinted_neg_counterexample"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPrinted_zero_denom_counterexample"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probSuccessPrinted_zero_denom_counterexample"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccess_mem_Icc"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probSuccess_mem_Icc"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccess_add_symm"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probSuccess_add_symm"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probStatusQuoPrinted_gt_one_counterexample"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probStatusQuoPrinted_gt_one_counterexample"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probStatusQuo_mem_Icc"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probStatusQuo_mem_Icc"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probPositiveChange_zero_or_one"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probPositiveChange_zero_or_one"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probPositiveChange_iff_closer"
-      file: "Preana/Probabilities.lean"
+    - declaration: "Bargaining.probPositiveChange_iff_closer"
+      file: "Bargaining/Probabilities.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.betterBasePrinted_neg_counterexample"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.betterBasePrinted_neg_counterexample"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.betterBase_mem_Icc"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.betterBase_mem_Icc"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.worseBase_mem_Icc"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.worseBase_mem_Icc"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilBase_anti_b"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilBase_anti_b"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilBase_bounds"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilBase_bounds"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.util_ordering"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.util_ordering"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.util_better_worse_ordering"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.util_better_worse_ordering"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilBase_mono_r"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilBase_mono_r"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilStatusQuo_one"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilStatusQuo_one"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilSuccess_one"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilSuccess_one"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilFail_one"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilFail_one"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.utilSuccess_add_utilFail_one"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.utilSuccess_add_utilFail_one"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.expectedUtility_self_statusQuo"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.expectedUtility_self_statusQuo"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.expectedUtility_mono_P"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.expectedUtility_mono_P"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.classifyScenario_swap"
-      file: "Preana/ExpectedUtility.lean"
+    - declaration: "Bargaining.classifyScenario_swap"
+      file: "Bargaining/ExpectedUtility.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskScore_mem_Icc"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskScore_mem_Icc"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_mem_Icc"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_mem_Icc"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_neg_one"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_neg_one"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_zero"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_zero"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_one"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_one"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_strictAntiOn"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_strictAntiOn"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskFactor_neg"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskFactor_neg"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_gt_of_pos"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_gt_of_pos"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_lt_of_neg"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_lt_of_neg"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_salience_zero"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_salience_zero"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_default_escapes_below_half"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_default_escapes_below_half"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_escapes_below_zero"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_escapes_below_zero"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRisk_escapes_above_two"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRisk_escapes_above_two"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs1_totalWeight"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs1_totalWeight"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs1_median_is_business"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs1_median_is_business"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs1_table2_median_is_business"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs1_table2_median_is_business"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs1_military_discrepancy"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs1_military_discrepancy"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs2_totalWeight"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs2_totalWeight"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs2_median_is_seven"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs2_median_is_seven"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs2_probSuccess_UK_vs_Germany"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs2_probSuccess_UK_vs_Germany"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs3_totalWeight"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs3_totalWeight"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs3_median_is_five"
-      file: "Preana/CaseStudies.lean"
+    - declaration: "Bargaining.cs3_median_is_five"
+      file: "Bargaining/CaseStudies.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessRobust_mem_Icc"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.probSuccessRobust_mem_Icc"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessRobust_add_symm"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.probSuccessRobust_add_symm"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_maximizes_totalSupportRobust"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.weightedMedian_maximizes_totalSupportRobust"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_isWeightedMajorityWinner"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.weightedMedian_isWeightedMajorityWinner"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskTrajectory_closed_form"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.riskTrajectory_closed_form"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskTrajectory_loss_below_bound"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.riskTrajectory_loss_below_bound"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskTrajectory_win_above_bound"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.riskTrajectory_win_above_bound"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRiskClamped_mem_Icc"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.updateRiskClamped_mem_Icc"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskTrajectoryClamped_mem_Icc"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.riskTrajectoryClamped_mem_Icc"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.expectedUtility_bounds"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.expectedUtility_bounds"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.robustPipelineEU_bounds"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.robustPipelineEU_bounds"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.perceivedExpectedUtilityRobust_bounds"
-      file: "Preana/Extensions.lean"
+    - declaration: "Bargaining.perceivedExpectedUtilityRobust_bounds"
+      file: "Bargaining/Extensions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.updateRiskRobust_mem_Icc"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.updateRiskRobust_mem_Icc"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.riskTrajectoryRobust_mem_Icc"
-      file: "Preana/RiskLearning.lean"
+    - declaration: "Bargaining.riskTrajectoryRobust_mem_Icc"
+      file: "Bargaining/RiskLearning.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.classifyScenario_ne_of_sign_flip"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.classifyScenario_ne_of_sign_flip"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.expectedUtility_pos_iff_gt_threshold"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.expectedUtility_pos_iff_gt_threshold"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.challenge_of_prob_gt_one"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.challenge_of_prob_gt_one"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPrinted_out_of_unit_of_mixed_support"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.probSuccessPrinted_out_of_unit_of_mixed_support"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs2_belgium_france_scenario_flip"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.cs2_belgium_france_scenario_flip"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs3_ghalibaf_jalili_scenario_flip"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.cs3_ghalibaf_jalili_scenario_flip"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPosRobust_eq_probSuccessRobust"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.probSuccessPosRobust_eq_probSuccessRobust"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.probSuccessPosRobust_emptyProfile"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.probSuccessPosRobust_emptyProfile"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.emptyProfile_totalWeight_and_median"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.emptyProfile_totalWeight_and_median"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.unnormPairwiseVote_eq_majority_sub_interior"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.unnormPairwiseVote_eq_majority_sub_interior"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.unnormPairwiseVote_eq_of_no_interior"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.unnormPairwiseVote_eq_of_no_interior"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.aggregateDistance_iff_weightedMajority_of_no_interior"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.aggregateDistance_iff_weightedMajority_of_no_interior"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.exists_left_interior_voter_of_divergence"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.exists_left_interior_voter_of_divergence"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.exists_right_interior_voter_of_divergence"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.exists_right_interior_voter_of_divergence"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.exists_interior_voter_of_divergence"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.exists_interior_voter_of_divergence"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.weightedMedian_shared_winner"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.weightedMedian_shared_winner"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.divergenceProfile3_scenario_flip"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.divergenceProfile3_scenario_flip"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs1_saudi_ecuador_rule_divergence"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.cs1_hawks_abdullah_rule_divergence"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.endogenousEU_pos_of_r_mem_Ioc"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.endogenousEU_pos_of_r_mem_Ioc"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.endogenousEU_neg_of_r_neg"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.endogenousEU_neg_of_r_neg"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.bargainingRunClamped_stays_pos"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.bargainingRunClamped_stays_pos"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.bargainingRun_exists_nonpos"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.bargainingRun_exists_nonpos"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
       literature_dependencies: []
-    - declaration: "Preana.cs3_ghalibaf_jalili_reachable_escape_and_flip"
-      file: "Preana/Decisions.lean"
+    - declaration: "Bargaining.cs3_ghalibaf_jalili_reachable_escape_and_flip"
+      file: "Bargaining/Decisions.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator.json"
@@ -693,7 +703,8 @@ review:
 
 limitations:
   - "None of the paper's authors was contacted."
-  - "The printed Eq. 4 win probability, Section 2.5 Q, and U_bi base can leave their intended domains; refined bounded variants are formalized and their decision-level effects are proved."
+  - "The printed all-players Eq. 4 win probability, Section 2.5 Q, and U_bi base can leave their intended domains; refined bounded variants are proved to lie in [0, 1], and the compared scenario tests attribute the decision-level scenario changes to the win-probability refinement while holding Q and the utility bases fixed."
+  - "Because the paper leaves Figure 3's mixed-sign sector boundaries unspecified, classifyScenario adopts e_i + e_j = 0 with equality assigned to compromise as a modeling choice; named scenario comparisons depend on that choice."
   - "The paper's Eq. 7 risk update is unclamped; both unclamped and clamped endogenous trajectories are formalized."
   - "Full multi-player position-movement and capability-update rules are underspecified in the paper, so case-study checks cover exact initial statistics, pairwise scenario comparisons, and endogenous risk trajectories."
   - >-
@@ -701,5 +712,5 @@ limitations:
     and Rahimi (2014) (DOI 10.4236/ns.2014.613099) is included in this
     repository; the paper is referenced by bibliographic citation. The
     writeup's green boxes quote the AI paraphrase in source_paraphrase.md. All
-    original Lean code, scripts, writeup sources, and Preana.pdf in this
+    original Lean code, scripts, writeup sources, and Bargaining.pdf in this
     repository are original work licensed under Apache-2.0.

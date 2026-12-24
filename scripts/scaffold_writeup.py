@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LEAN_DIR = ROOT / "Preana"
+LEAN_DIR = ROOT / "Bargaining"
 WRITEUP = ROOT / "Writeup"
 GITHUB = "https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/"
 SOURCE_LABEL = "AI paraphrase of Eftekhari and Rahimi (2014)"
@@ -67,7 +67,7 @@ MODULE_GRAPH_LABELS = {
     "CaseStudies": "CaseStudies: oil, EU emissions, Iran 2013 (E1-E3)",
     "Extensions": "Extensions: supporting robustness guards and bounds (X1-X7)",
     "Decisions": "Decisions: scenario flips, rule divergence, trajectories (X8-X11)",
-    "ROOT": "Library Root (Preana.lean)",
+    "ROOT": "Library Root (Bargaining.lean)",
 }
 
 # Declarations shown in each section's blueprint, with short mathematical labels.
@@ -168,7 +168,7 @@ DECL_GRAPH_LABELS: dict[str, dict[str, str]] = {
 }
 
 LEAN_IMPORT_RE = re.compile(
-    r"^\s*(?:public\s+)?import\s+Preana(?:\.(\S+))?",
+    r"^\s*(?:public\s+)?import\s+Bargaining(?:\.(\S+))?",
     re.M,
 )
 
@@ -197,11 +197,11 @@ def leaf_name(mod: str) -> str:
 
 
 def lean_path(mod: str) -> Path:
-    return (ROOT / "Preana.lean") if mod == "ROOT" else (LEAN_DIR / f"{mod}.lean")
+    return (ROOT / "Bargaining.lean") if mod == "ROOT" else (LEAN_DIR / f"{mod}.lean")
 
 
 def lean_rel(mod: str) -> str:
-    return "Preana.lean" if mod == "ROOT" else f"Preana/{mod}.lean"
+    return "Bargaining.lean" if mod == "ROOT" else f"Bargaining/{mod}.lean"
 
 
 def lean_text(mod: str) -> str:
@@ -350,7 +350,7 @@ def run_dot_svg(dot_path: Path, svg_path: Path) -> None:
 def build_module_overview_svg() -> None:
     mods = ALL_MODULES
     lines = [
-        "digraph Preana {",
+        "digraph Bargaining {",
         '  graph [rankdir=TD, bgcolor="white", pad="0.2", nodesep="0.30",',
         '         ranksep="0.40", size="7.2,8.5!"];',
         '  node [shape=box, style="rounded,filled", fillcolor="#ecfdf5",',
@@ -374,8 +374,8 @@ def build_module_overview_svg() -> None:
             if d in mods and d != m:
                 lines.append(f'  "{m}" -> "{d}";')
     lines.append("}")
-    dot = WRITEUP / "Preana.dot"
-    svg = WRITEUP / "Preana.svg"
+    dot = WRITEUP / "Bargaining.dot"
+    svg = WRITEUP / "Bargaining.svg"
     dot.write_text("\n".join(lines) + "\n", encoding="utf-8")
     run_dot_svg(dot, svg)
 

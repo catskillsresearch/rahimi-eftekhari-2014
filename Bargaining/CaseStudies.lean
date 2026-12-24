@@ -4,10 +4,10 @@ public import Mathlib
 
 @[expose] public section
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Numeric Case Studies (`Preana/CaseStudies.lean`)
+# Numeric Case Studies (`Bargaining/CaseStudies.lean`)
 
 Exact rational (`ℚ`) formalization and verification of items `E1`, `E2`, and `E3` from
 `source_paraphrase.md`.
@@ -166,4 +166,4 @@ theorem cs3_median_is_five : isWeightedMedianQ cs3Table4 5 := by
   rw [cs3_totalWeight]
   norm_num [leftWeightQ, rightWeightQ, PlayerQ.weight, cs3Table4]
 
-end Preana
+end Bargaining

@@ -6,7 +6,7 @@ digraph Section6 {
         fontcolor="#064e3b", margin="0.10,0.06", width=2.2];
   edge [color="#64748b", arrowsize=0.6];
 
-  "ROOT" [label="Library Root (Preana.lean)", fillcolor="#f0f9ff", color="#0369a1", fontcolor="#0c4a6e"];
+  "ROOT" [label="Library Root (Bargaining.lean)", fillcolor="#f0f9ff", color="#0369a1", fontcolor="#0c4a6e"];
   "Basic" [label="Basic: profiles, votes,\nweighted median voter (D1-D3,\nT1-T4)"];
   "ROOT" -> "Basic";
   "CaseStudies" [label="CaseStudies: oil, EU\nemissions, Iran 2013 (E1-E3)"];

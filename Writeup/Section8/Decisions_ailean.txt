@@ -1,6 +1,6 @@
 **Definition** (`playerEU`). Expected utility of player $i$ challenging player $j$ under win probability $P$, status-quo probability $Q$, risk factor $r$, issue span $\Delta$, and median $\mu$.
 
-**Definition** (`offerScenario`). Preana's six-sector offer scenario classification (Section 2.7, Figure 3) for pair $(i, j)$ under win probabilities $P_{ij}, P_{ji}$, status-quo probabilities $Q_i, Q_j$, and risk factors $r_i, r_j$.
+**Definition** (`offerScenario`). Six-sector offer scenario classification for pair $(i, j)$ under win probabilities $P_{ij}, P_{ji}$, status-quo probabilities $Q_i, Q_j$, and risk factors $r_i, r_j$, using `classifyScenario` (with the $e_i + e_j = 0$ modeling choice assigning equality to `compromise`).
 
 **Definition** (`offerScenarioPrinted`). Offer scenario selected using the printed Eq. (4) win probability.
 
@@ -12,17 +12,17 @@
 
 **Theorem** (`expectedUtility_pos_iff_gt_threshold`). Whenever $S_j > 0$ and $U_{fi} < U_{si}$, $E(U)(P) > 0$ if and only if $P > P^*$.
 
-**Theorem** (`challenge_of_prob_gt_one`). If $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, then any out-of-range $P_{\mathrm{bad}} > P^*$ yields $P_{\mathrm{bad}} > 1$, positive expected utility, and a strictly different classified scenario from every valid $P_{\mathrm{valid}} \le 1$.
+**Theorem** (`challenge_of_prob_gt_one`). Inheriting $S_j > 0$ and $U_{fi} < U_{si}$ (which give positive slope in $P$), if $E(U)(1) \le 0$ so no valid probability $P \in [0, 1]$ yields positive expected utility, then any out-of-range $P_{\mathrm{bad}} > P^*$ yields $P_{\mathrm{bad}} > 1$, positive expected utility, and a strictly different classified scenario from every valid $P_{\mathrm{valid}} \le 1$.
 
-**Theorem** (`probSuccessPrinted_out_of_unit_of_mixed_support`). Whenever both positive and negative support sums are positive and the positive sum exceeds the negative sum, the printed Eq. (4) probability exceeds $1$ in one direction and is negative in the reverse direction, while the refined probability lies in $(1/2, 1)$.
+**Theorem** (`probSuccessPrinted_out_of_unit_of_mixed_support`). Under unequal mixed all-player support (both positive and negative support sums positive, with positive support exceeding the magnitude of negative support), the printed Eq. (4) probability exceeds $1$ in one direction and is negative in the reverse direction, while the refined probability lies in $(1/2, 1)$. (Under balanced mixed support, the printed denominator is $0$ and Lean's totalized quotient returns $0$.)
 
 **Definition** (`cs2Profile`). Exact real-valued encoding of Case Study 2 (Table 3, EU emission standards, 10 players) as a `Profile 10`.
 
-**Theorem** (`cs2_belgium_france_scenario_flip`). In Case Study 2 (Belgium vs France, $Q = 1, r = 1$), the printed Eq. (4) win probability is $341/5$ and selects `jAcquiesces`, whereas the refined probability $341/677$ selects `conflict`.
+**Theorem** (`cs2_belgium_france_scenario_flip`). In Case Study 2 (Table 3 row 1 Belgium [cap 0.08, pos 7, sal 0.40] vs row 4 France [cap 0.16, pos 10, sal 0.60], $Q = 1, r = 1$), the all-players printed Eq. (4) win probability is $341/5$ and selects `compromise` (under the $e_i + e_j = 0$ modeling choice), whereas the refined probability $341/677$ selects `conflict`.
 
 **Definition** (`cs3Profile`). Exact real-valued encoding of Case Study 3 (Table 4, Iran 2013 presidential election, 8 players) as a `Profile 8`.
 
-**Theorem** (`cs3_ghalibaf_jalili_scenario_flip`). In Case Study 3 (Ghalibaf vs Jalili, $Q = 1, r = 1$), the printed Eq. (4) formula selects `jAcquiesces`, whereas the refined win probability $2285/2701$ selects `compromise`.
+**Theorem** (`cs3_ghalibaf_jalili_scenario_flip`). In Case Study 3 (Table 4 row 4 Ghalibaf vs row 0 Jalili, $Q = 1, r = 1$), the all-players printed Eq. (4) formula selects `jAcquiesces`, whereas the refined win probability $2285/2701$ selects `compromise` (under the $e_i + e_j = 0$ modeling choice).
 
 **Definition** (`netSupportPos`). Position-based net support $w_k (|x_k - x_j| - |x_k - x_i|)$ for arbitrary real positions $x_i, x_j \in \mathbb{R}$.
 
@@ -46,7 +46,7 @@
 
 **Theorem** (`exists_right_interior_voter_of_divergence`). If $y < z$, weighted majority weakly prefers $z$ to $y$, and aggregate distance strictly prefers $y$ to $z$, then some positive-weight player lies strictly in $((y + z)/2, z)$.
 
-**Theorem** (`exists_interior_voter_of_divergence`). Any disagreement between aggregate distance and weighted majority on $y < z$ implies the existence of a positive-weight player strictly in $(y, z)$.
+**Theorem** (`exists_interior_voter_of_divergence`). A positive-weight interior voter strictly in $(y, z)$ is necessary for disagreement between aggregate distance and weighted majority on $y < z$ (though not sufficient: the rules can still agree when interior voters are present).
 
 **Theorem** (`weightedMedian_shared_winner`). Every weighted median $\mu$ is simultaneously a Condorcet winner under aggregate distance and a weighted-majority winner.
 
@@ -60,7 +60,7 @@
 
 **Definition** (`cs1Profile`). Exact real-valued encoding of Case Study 1 (Table 1, oil floor price, 17 players) as a `Profile 17`.
 
-**Theorem** (`cs1_saudi_ecuador_rule_divergence`). In Case Study 1 (Saudi Arabia vs Ecuador, $Q = 1, r = 1$), weighted majority favors Saudi Arabia whereas aggregate distance favors Ecuador, flipping the selected offer scenario from `compromise` to `conflict`.
+**Theorem** (`cs1_hawks_abdullah_rule_divergence`). In Case Study 1 (Table 1 row 0 HAWKS [cap 0.65, pos 14.25, sal 0.80] vs row 12 ABDULLAH [cap 1.00, pos 13.25, sal 0.90], $Q = 1, r = 1$), weighted majority favors HAWKS ($209/40 > 1899/400$) whereas aggregate distance favors ABDULLAH ($\tilde{v} = -2111/2000 < 0$), changing the selected offer scenario (under the $e_i + e_j = 0$ modeling choice) from `compromise` to `conflict`.
 
 **Definition** (`endogenousEU`). Expected utility at $Q = 1$ viewed as a function of the risk factor $r$.
 
@@ -68,9 +68,9 @@
 
 **Theorem** (`endogenousEU_neg_of_r_neg`). Risk-inversion theorem: for $0 < d < 1$, $S_j \in [0, 1]$, and $P \in (1/2, 1]$, `endogenousEU` is strictly negative for every $r < 0$.
 
-**Definition** (`bargainingStep`). Single round of the unclamped endogenous bargaining-and-learning dynamics: challenge and update $(L, r)$ via Eq. (7) when `endogenousEU > 0`, otherwise remain in stalemate.
+**Definition** (`bargainingStep`). Single round of the unclamped endogenous bargaining-and-learning dynamics: challenge and update $(L, r)$ via Eq. (7) when `endogenousEU > 0`; otherwise make no challenge and leave the risk and learning state $(r, L)$ unchanged.
 
-**Definition** (`bargainingStepClamped`). Single round of the clamped endogenous bargaining-and-learning dynamics, clamping the updated risk factor to $[1/2, 2]$.
+**Definition** (`bargainingStepClamped`). Single round of the clamped endogenous bargaining-and-learning dynamics: challenge and update $(L, r)$ via Eq. (7) clamped to $[1/2, 2]$ when `endogenousEU > 0`; otherwise make no challenge and leave $(r, L)$ unchanged.
 
 **Definition** (`bargainingRun`). Multi-round unclamped endogenous bargaining trajectory initialized at $(r_0, 0)$.
 
@@ -80,8 +80,8 @@
 
 **Theorem** (`bargainingRunClamped_succ`). Internal recursion equation unfolding one step of `bargainingRunClamped`.
 
-**Theorem** (`bargainingRunClamped_stays_pos`). Under any losing outcome (`learnDelta o < 0`), the clamped endogenous trajectory remains in $[1/2, 1]$ with positive expected utility at every round.
+**Theorem** (`bargainingRunClamped_stays_pos`). For $0 < d < 1$, $S_j \in [0, 1]$, $P \in (1/2, 1]$, $\beta > 0$, $S_i > 0$, $r_0 \in [1/2, 1]$, and a fixed negative-learning outcome (`learnDelta o < 0`) at every challenge, the clamped endogenous trajectory remains in $[1/2, 1]$ with positive expected utility at every round.
 
-**Theorem** (`bargainingRun_exists_nonpos`). Under any losing outcome (`learnDelta o < 0`), the unclamped endogenous trajectory reaches a finite round $k$ with $r_k \le 0$.
+**Theorem** (`bargainingRun_exists_nonpos`). For $0 < d < 1$, $S_j \in [0, 1]$, $P \in (1/2, 1]$, $\beta > 0$, $S_i > 0$, $r_0 \in [1/2, 1]$, and a fixed negative-learning outcome (`learnDelta o < 0`) at every challenge, the unclamped endogenous trajectory reaches a finite round $k$ with $r_k \le 0$.
 
-**Theorem** (`cs3_ghalibaf_jalili_reachable_escape_and_flip`). At Case Study 3 parameters (Ghalibaf vs Jalili, $\beta = 0.01$, $S_i = 1$, $S_j = 7/10$, $P = 2285/2701$, $d = 4/9$, $r_0 = 1$, `confrontationILoses`), the unclamped trajectory reaches $r_6 = 37/100 < 1/2$ and $r_8 = -8/100 < 0$ while the clamped trajectory remains at $1/2$, flipping `classifyScenario` at round 8 for every opponent utility $e_j$.
+**Theorem** (`cs3_ghalibaf_jalili_reachable_escape_and_flip`). At Case Study 3 parameters (Ghalibaf vs Jalili, $\beta = 0.01$, $S_i = 1$, $S_j = 7/10$, all-players $P = 2285/2701$, $d = 4/9$, $r_0 = 1$, `confrontationILoses`), the unclamped trajectory reaches $r_6 = 37/100 < 1/2$ and $r_8 = -8/100 < 0$ while the clamped trajectory (starting at $1$, $97/100$ after round 1) has clamped value $1/2$ at round 8, changing `classifyScenario` at round 8 for every opponent utility $e_j$.

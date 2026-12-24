@@ -1,5 +1,5 @@
 module
 
-public import Preana
+public import Bargaining
 
 /-! Palomar solution entry point for the Preana results (`comparator.json`). -/

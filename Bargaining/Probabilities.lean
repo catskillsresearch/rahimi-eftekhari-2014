@@ -1,15 +1,15 @@
 module
 
-public import Preana.Basic
+public import Bargaining.Basic
 
 @[expose] public section
 
 open scoped BigOperators Classical
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Transition Probabilities (`Preana/Probabilities.lean`)
+# Transition Probabilities (`Bargaining/Probabilities.lean`)
 
 Formalizes items `D4`, `T5`, `T6`, `D5`, `T7`, `T8`, `D6`, and `T9` from
 `source_paraphrase.md`, including Lean counterexamples to the printed Eq. (4) and
@@ -317,4 +317,4 @@ theorem probPositiveChange_iff_closer {xi xj μ ε : ℝ}
       rw [abs_of_pos (by linarith), abs_of_pos (by linarith)]
       constructor <;> intro h <;> linarith
 
-end Preana
+end Bargaining

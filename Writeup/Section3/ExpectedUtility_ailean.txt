@@ -50,7 +50,7 @@
 
 **Inductive type** (`Scenario`). The inductive type of outcome types with five constructors: conflict, stalemate, compromise, jAcquiesces, and iAcquiesces.
 
-**Definition** (`classifyScenario`). The scenario classification of a pair $(e_i, e_j)$: conflict if $0 < e_i$ and $0 < e_j$; otherwise stalemate if $e_i \le 0$ and $e_j \le 0$; otherwise, if $0 < e_i$ and $e_j \le 0$, compromise if $0 \le e_i + e_j$ and jAcquiesces if not; otherwise compromise if $0 \le e_i + e_j$ and iAcquiesces if not.
+**Definition** (`classifyScenario`). The scenario classification of a pair $(e_i, e_j)$, adopting $e_i + e_j = 0$ with equality assigned to `compromise` as a modeling choice for Figure 3's unspecified mixed-sign sector boundaries: `conflict` if $0 < e_i$ and $0 < e_j$; otherwise `stalemate` if $e_i \le 0$ and $e_j \le 0$; otherwise, if $0 < e_i$ and $e_j \le 0$, `compromise` if $0 \le e_i + e_j$ and `jAcquiesces` if not; otherwise `compromise` if $0 \le e_i + e_j$ and `iAcquiesces` if not.
 
 **Definition** (`Scenario.swap`). The involution on scenarios that fixes conflict, stalemate, and compromise and exchanges jAcquiesces with iAcquiesces.
 

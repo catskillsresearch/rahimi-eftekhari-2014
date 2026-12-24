@@ -1,20 +1,20 @@
 module
 
-public import Preana.Basic
-public import Preana.Probabilities
-public import Preana.ExpectedUtility
-public import Preana.RiskLearning
-public import Preana.CaseStudies
-public import Preana.Extensions
+public import Bargaining.Basic
+public import Bargaining.Probabilities
+public import Bargaining.ExpectedUtility
+public import Bargaining.RiskLearning
+public import Bargaining.CaseStudies
+public import Bargaining.Extensions
 
 @[expose] public section
 
 open scoped BigOperators Classical
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Offer-Scenario Decisions, Rule Divergence, and Reachable Trajectories (`Preana/Decisions.lean`)
+# Offer-Scenario Decisions, Rule Divergence, and Reachable Trajectories (`Bargaining/Decisions.lean`)
 
 Extends the formalization beyond the paper with four decision-level results:
 1. Offer-scenario selection and when the refined win probability changes the selected scenario,
@@ -41,7 +41,7 @@ noncomputable def playerEU {n : ℕ} (p : Profile n) (span μ Q r P : ℝ) (i j 
     (utilWorse (p.pos i) (p.pos j) μ span r)
 
 /--
-Preana's six-sector offer-scenario selection (Section 2.7, Figure 3) for pair `(i, j)`
+Six-sector offer-scenario selection for pair `(i, j)` using `classifyScenario` (which models Figure 3's unspecified mixed-sign sector boundaries via `e_i + e_j = 0`, assigning equality to `compromise`)
 under win probabilities `Pij`, `Pji`, status-quo probabilities `Qi`, `Qj`, and risk factors `ri`, `rj`.
 -/
 noncomputable def offerScenario {n : ℕ} (p : Profile n) (span μ Qi Qj ri rj Pij Pji : ℝ)
@@ -208,7 +208,7 @@ theorem probSuccessPrinted_out_of_unit_of_mixed_support {n : ℕ} (p : Profile n
 
 /-- Case Study 2 (Table 3, EU Emission Standards, 10 players) as a `Profile 10`. -/
 noncomputable def cs2Profile : Profile 10 where
-  pos := ![((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ),
+  pos := ![((4 : ℕ) : ℝ), ((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ),
            ((10 : ℕ) : ℝ), ((10 : ℕ) : ℝ), ((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((7 : ℕ) : ℝ)]
   cap := ![((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
            ((3 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
@@ -225,60 +225,62 @@ noncomputable def cs2Profile : Profile 10 where
   sal_le_one := by intro i; fin_cases i <;> norm_num
 
 /--
-Case Study 2 (Belgium vs France, `Q = 1`, `r = 1`): the printed Eq. (4) win probabilities
-are `341/5 = 68.2` and `-336/5 = -67.2`, selecting `jAcquiesces` (France capitulates),
-whereas the refined probabilities `341/677` and `336/677` select `conflict`.
+Case Study 2 (Belgium [row 1: cap 0.08, pos 7, sal 0.40] vs France [row 4: cap 0.16, pos 10, sal 0.60],
+`Q = 1`, `r = 1`): summing Eq. (4) over all 10 players gives printed win probabilities
+`341/5 = 68.2` and `-336/5 = -67.2`, which yield `e_i = 81.64`, `e_j = -53.56` (`e_i + e_j = 28.08 ≥ 0`)
+and select `compromise` under the `e_i + e_j = 0` boundary convention, whereas the refined
+probabilities `341/677` and `336/677` yield positive expected utilities for both players and select `conflict`.
 -/
 theorem cs2_belgium_france_scenario_flip :
-    probSuccessPrinted cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) ∧
-    probSuccess cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) ∧
-    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.jAcquiesces ∧
-    offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.conflict ∧
-    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 ≠
-      offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 := by
-  have hpp04 : probSuccessPrinted cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) := by
+    probSuccessPrinted cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) ∧
+    probSuccess cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 = Scenario.compromise ∧
+    offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 = Scenario.conflict ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 ≠
+      offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 := by
+  have hpp14 : probSuccessPrinted cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) := by
     unfold probSuccessPrinted netSupport Profile.weight
     rw [Finset.sum_filter]
     simp only [Fin.sum_univ_succ, Fin.isValue, cs2Profile,
       Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons, Finset.univ_unique,
       Fin.default_eq_zero, Finset.sum_singleton]
     norm_num
-  have hpp40 : probSuccessPrinted cs2Profile 4 0 = -(((336 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) := by
+  have hpp41 : probSuccessPrinted cs2Profile 4 1 = -(((336 : ℕ) : ℝ) / ((5 : ℕ) : ℝ)) := by
     unfold probSuccessPrinted netSupport Profile.weight
     rw [Finset.sum_filter]
     simp only [Fin.sum_univ_succ, Fin.isValue, cs2Profile,
       Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons, Finset.univ_unique,
       Fin.default_eq_zero, Finset.sum_singleton]
     norm_num
-  have hpr04 : probSuccess cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) := by
+  have hpr14 : probSuccess cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) := by
     unfold probSuccess netSupport Profile.weight
     rw [Finset.sum_filter]
     simp only [Fin.sum_univ_succ, Fin.isValue, cs2Profile,
       Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons, Finset.univ_unique,
       Fin.default_eq_zero, Finset.sum_singleton]
     norm_num
-  have hpr40 : probSuccess cs2Profile 4 0 = ((336 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) := by
+  have hpr41 : probSuccess cs2Profile 4 1 = ((336 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) := by
     unfold probSuccess netSupport Profile.weight
     rw [Finset.sum_filter]
     simp only [Fin.sum_univ_succ, Fin.isValue, cs2Profile,
       Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons, Finset.univ_unique,
       Fin.default_eq_zero, Finset.sum_singleton]
     norm_num
-  have hscP : offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 =
-      Scenario.jAcquiesces := by
+  have hscP : offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 =
+      Scenario.compromise := by
     unfold offerScenarioPrinted offerScenario playerEU classifyScenario expectedUtility
-    rw [hpp04, hpp40]
+    rw [hpp14, hpp41]
     simp only [utilSuccess_one, utilFail_one, utilStatusQuo_one,
       cs2Profile, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons]
     norm_num
-  have hscR : offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 =
+  have hscR : offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 =
       Scenario.conflict := by
     unfold offerScenarioRefined offerScenario playerEU classifyScenario expectedUtility
-    rw [hpr04, hpr40]
+    rw [hpr14, hpr41]
     simp only [utilSuccess_one, utilFail_one, utilStatusQuo_one,
       cs2Profile, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.head_cons]
     norm_num
-  refine ⟨hpp04, hpr04, hscP, hscR, ?_⟩
+  refine ⟨hpp14, hpr14, hscP, hscR, ?_⟩
   rw [hscP, hscR]; decide
 
 /-- Case Study 3 (Table 4, Iran 2013 Presidential Election, 8 players) as a `Profile 8`. -/
@@ -708,12 +710,13 @@ noncomputable def cs1Profile : Profile 17 where
   sal_le_one := by intro i; fin_cases i <;> norm_num
 
 /--
-Case Study 1 (Saudi Arabia vs Ecuador, `Q = 1`, `r = 1`): weighted majority favors Saudi Arabia
-(`5225/1000 > 47475/10000`), whereas Preana's aggregate-distance rule favors Ecuador
-(`ṽ = -2111/2000 < 0`), flipping the offer scenario from `compromise` (aggregate distance)
-to `conflict` (weighted majority).
+Case Study 1 (Table 1 row 0 = HAWKS [cap 0.65, pos 14.25, sal 0.80] vs row 12 = ABDULLAH
+[cap 1.00, pos 13.25, sal 0.90], `Q = 1`, `r = 1`): weighted majority favors HAWKS
+(`209/40 = 5.225 > 1899/400 = 4.7475`), whereas Preana's aggregate-distance rule favors ABDULLAH
+(`ṽ = -2111/2000 < 0`), changing the offer scenario (under the `e_i + e_j = 0` boundary convention)
+from `compromise` (aggregate distance) to `conflict` (weighted majority).
 -/
-theorem cs1_saudi_ecuador_rule_divergence :
+theorem cs1_hawks_abdullah_rule_divergence :
     unnormPairwiseVote cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) < 0 ∧
     majorityWeight cs1Profile (cs1Profile.pos 12) (cs1Profile.pos 0) <
       majorityWeight cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) ∧
@@ -882,7 +885,7 @@ theorem endogenousEU_neg_of_r_neg {Sj P d r : ℝ}
 /--
 Single round of Preana's endogenous bargaining-and-learning dynamics (unclamped Eq. 7):
 if `endogenousEU > 0`, player `i` initiates a challenge, records outcome `o`, and updates
-`L` and `r`; otherwise `i` stays in stalemate and the state does not change.
+`L` and `r`; otherwise player `i` makes no challenge and the risk and learning state `(r, L)` is unchanged.
 -/
 noncomputable def bargainingStep (Sj P d β Si : ℝ) (o : OfferOutcome) (st : ℝ × ℤ) : ℝ × ℤ :=
   if 0 < endogenousEU Sj P d st.1 then
@@ -1122,4 +1125,4 @@ theorem cs3_ghalibaf_jalili_reachable_escape_and_flip (ej : ℝ) :
   refine ⟨by rw [hr6], by rw [hr8], by rw [hc8], ?_⟩
   exact classifyScenario_ne_of_sign_flip (Or.inr ⟨le_of_lt heu_neg, heu_pos⟩)
 
-end Preana
+end Bargaining

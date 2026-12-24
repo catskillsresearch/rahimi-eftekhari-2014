@@ -6,6 +6,6 @@
 
 @import "CaseStudies_ailean.txt" {code_block=false}
 
-**[Preana/CaseStudies.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/CaseStudies.lean)**
+**[Bargaining/CaseStudies.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/CaseStudies.lean)**
 
-@import "../../Preana/CaseStudies.lean"
+@import "../../Bargaining/CaseStudies.lean"

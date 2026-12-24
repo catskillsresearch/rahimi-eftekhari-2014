@@ -6,6 +6,6 @@
 
 @import "Extensions_ailean.txt" {code_block=false}
 
-**[Preana/Extensions.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/Extensions.lean)**
+**[Bargaining/Extensions.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/Extensions.lean)**
 
-@import "../../Preana/Extensions.lean"
+@import "../../Bargaining/Extensions.lean"

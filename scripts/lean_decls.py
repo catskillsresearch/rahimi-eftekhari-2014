@@ -8,7 +8,7 @@ implies" inside a docstring is never mistaken for a declaration.  A declaration'
 docstring is the "/-- ... -/" comment that ends immediately before it (only
 whitespace in between).  Each declaration gets a *key* that is unique within its
 module: its fully qualified name (current namespace + name) without the
-leading "Preana.", or "instance : <type>" for an anonymous instance,
+leading "Bargaining.", or "instance : <type>" for an anonymous instance,
 with "#2", "#3", ... appended to later duplicates.
 """
 
@@ -106,7 +106,7 @@ def decls_of(text: str) -> list[dict]:
         sig = re.sub(r"^(@\[[^\]]*\]\s*)*", "", sig)
         if kind == "instance" and name.startswith("("):
             name = ""
-        display = full[len("Preana."):] if full.startswith("Preana.") else full
+        display = full[len("Bargaining."):] if full.startswith("Bargaining.") else full
         key = display or "instance : " + norm(re.sub(r"^.*?instance\s*", "", sig))[:90]
         if key in seen:
             seen[key] += 1

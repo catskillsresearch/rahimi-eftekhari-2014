@@ -23,7 +23,7 @@ vendor/
 # Palomar preflight outputs
 .cache/
 
-# Writeup PDF pipeline intermediates (keep Preana.pdf)
+# Writeup PDF pipeline intermediates (keep Bargaining.pdf)
 arxiv.*
 arxiv_with_code.md
 lean-listings/

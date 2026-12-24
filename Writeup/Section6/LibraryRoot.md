@@ -4,6 +4,6 @@
 
 @import "LibraryRoot_ailean.txt" {code_block=false}
 
-**[Preana.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana.lean)**
+**[Bargaining.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining.lean)**
 
-@import "../../Preana.lean"
+@import "../../Bargaining.lean"

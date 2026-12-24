@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
-"""Flatten the Preana.md note tree into arxiv.md, then build arxiv.tex / Preana.pdf.
+"""Flatten the Bargaining.md note tree into arxiv.md, then build arxiv.tex / Bargaining.pdf.
 
-Walks markdown links from a root note (default ``Preana.md``), expands
+Walks markdown links from a root note (default ``Bargaining.md``), expands
 ``@import`` directives relative to each note, writes a single ``arxiv.md``, and
 optionally runs the existing TeX/PDF pipeline.
 
@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
-DEFAULT_ROOT_MD = ROOT / "Preana.md"
+DEFAULT_ROOT_MD = ROOT / "Bargaining.md"
 ARXIV_MD = ROOT / "arxiv.md"
 
 MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(([^)]+\.md)\)")
@@ -399,43 +399,6 @@ def strip_first_h1(text: str) -> str:
     return FIRST_H1_RE.sub("", text, count=1)
 
 
-EXERCISE_TITLE_RE = re.compile(
-    r"^Exercise\s+(\d+(?:\.\d+)*)\b",
-    re.IGNORECASE,
-)
-EXERCISE_BODY_LABEL_RE = re.compile(
-    r"^\*\*EXERCISE\s+(\d+(?:\.\d+)*)\.\*\*\s*",
-    re.IGNORECASE,
-)
-
-
-def strip_redundant_exercise_label(body: str, section_title: str) -> str:
-    """Drop a leading ``**EXERCISE X.YZ.**`` when the section title already says Exercise X.YZ."""
-    tm = EXERCISE_TITLE_RE.match(section_title.strip())
-    if not tm:
-        return body
-    title_num = tm.group(1)
-    # Skip leading blank lines, then strip matching all-caps label.
-    lines = body.splitlines(keepends=True)
-    i = 0
-    while i < len(lines) and not lines[i].strip():
-        i += 1
-    if i >= len(lines):
-        return body
-    bm = EXERCISE_BODY_LABEL_RE.match(lines[i].lstrip())
-    if not bm or bm.group(1) != title_num:
-        return body
-    # Keep any remainder of the first content line after the label.
-    indent_len = len(lines[i]) - len(lines[i].lstrip())
-    remainder = EXERCISE_BODY_LABEL_RE.sub("", lines[i].lstrip(), count=1)
-    new_first = ((" " * indent_len) + remainder) if remainder.strip() else ""
-    rebuilt = lines[:i]
-    if new_first:
-        rebuilt.append(new_first if new_first.endswith("\n") else new_first + "\n")
-    rebuilt.extend(lines[i + 1 :])
-    return "".join(rebuilt)
-
-
 # AI-generated prose sidecars often contain raw TeX math macros outside math
 # mode; omit them from the PDF by default (human English + Lean links remain).
 AI_PROSE_SUFFIXES = {
@@ -495,10 +458,6 @@ def expand_import(
 
     if not target.is_file():
         return f"\n\n*Missing import:* `{rel}`\n\n"
-
-    if suffix == ".mermaid":
-        body = target.read_text(encoding="utf-8").rstrip() + "\n"
-        return f"\n\n```mermaid\n{body}```\n\n"
 
     # AI paraphrase paper boxes (`*_math.txt`): leave notes as bare @import for interactive
     # viewing; wrap in ```source only when flattening for the TeX/PDF pipeline.
@@ -775,7 +734,6 @@ def flatten_file(
     )
     if section_title is not None:
         body = align_body_headings(body, min(section_level + 1, 6))
-        body = strip_redundant_exercise_label(body, section_title)
     body = repair_cases_row_breaks(body)
     body = repair_array_row_breaks(body)
     body = repair_bare_set_comprehensions(body)
@@ -857,7 +815,7 @@ def flatten_md_tree(
     )
     # Insert a default abstract if the note tree has none (title-page abstract env).
     if root_md.resolve() in {
-        (ROOT / "Preana.md").resolve(),
+        (ROOT / "Bargaining.md").resolve(),
     }:
         body = ensure_abstract(body)
     body = ensure_model_card_markers(body)
@@ -889,16 +847,16 @@ def build_arxiv_tex() -> None:
 
 
 def build_arxiv_pdf(*, clean: bool = False) -> None:
-    """Compile ``arxiv.tex`` to ``Preana.pdf`` via ``scripts/build_pdf.sh``."""
+    """Compile ``arxiv.tex`` to ``Bargaining.pdf`` via ``scripts/build_pdf.sh``."""
     script = SCRIPTS / "build_pdf.sh"
     if not script.is_file():
         raise FileNotFoundError(f"missing {script}")
     proc = subprocess.run(["bash", str(script)], cwd=ROOT, check=False)
     if proc.returncode != 0:
         raise RuntimeError("build_pdf.sh failed")
-    pdf = ROOT / "Preana.pdf"
+    pdf = ROOT / "Bargaining.pdf"
     if not pdf.is_file():
-        raise RuntimeError("Preana.pdf missing after build_pdf.sh")
+        raise RuntimeError("Bargaining.pdf missing after build_pdf.sh")
     # Drop legacy Zenodo / view.pdf alias if present.
     view = ROOT / "view.pdf"
     if view.is_file():
@@ -926,7 +884,7 @@ def compile_tree_to_pdf(
     tex_only: bool = False,
     clean: bool = False,
 ) -> Path:
-    """Flatten the note tree and build ``Preana.pdf`` (unless ``md_only`` / ``tex_only``)."""
+    """Flatten the note tree and build ``Bargaining.pdf`` (unless ``md_only`` / ``tex_only``)."""
     refresh_note_lean_imports()
     out = flatten_md_tree(
         root_md, lean_mode=lean_mode, include_ai_prose=include_ai_prose
@@ -939,7 +897,7 @@ def compile_tree_to_pdf(
     if tex_only:
         return ROOT / "arxiv.tex"
     build_arxiv_pdf(clean=clean)
-    pdf = ROOT / "Preana.pdf"
+    pdf = ROOT / "Bargaining.pdf"
     print(f"wrote {pdf.relative_to(ROOT)} ({pdf.stat().st_size:,} bytes)")
     return pdf
 
@@ -950,7 +908,7 @@ def main(argv: list[str] | None = None) -> int:
         "--root",
         type=Path,
         default=DEFAULT_ROOT_MD,
-        help="root markdown file (default: Preana.md)",
+        help="root markdown file (default: Bargaining.md)",
     )
     parser.add_argument(
         "--out",

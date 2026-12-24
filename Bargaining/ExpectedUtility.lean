@@ -4,10 +4,10 @@ public import Mathlib
 
 @[expose] public section
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Expected Utilities and Offer Scenarios (`Preana/ExpectedUtility.lean`)
+# Expected Utilities and Offer Scenarios (`Bargaining/ExpectedUtility.lean`)
 
 Formalizes items `D7`, `D8`, `T10`, `T11`, `T12`, `D9`, `D10`, and `T13` from
 `source_paraphrase.md`.
@@ -222,7 +222,9 @@ inductive Scenario where
   deriving DecidableEq, Repr
 
 /--
-`D10`: Six-sector polar scenario classification of (e_i, e_j) ∈ ℝ².
+`D10`: Six-sector polar scenario classification of (e_i, e_j) ∈ ℝ². Because the paper leaves
+Figure 3's mixed-sign sector boundaries unspecified, we adopt the modeling choice `e_i + e_j = 0`
+to separate `compromise` from acquiescence, assigning equality (`e_i + e_j = 0`) to `compromise`.
 -/
 noncomputable def classifyScenario (ei ej : ℝ) : Scenario :=
   if 0 < ei ∧ 0 < ej then .conflict
@@ -262,4 +264,4 @@ theorem classifyScenario_swap (ei ej : ℝ) :
     have hej' : ej ≤ 0 := not_lt.mp hej
     simp [hei, hej, hei', hej', Scenario.swap]
 
-end Preana
+end Bargaining

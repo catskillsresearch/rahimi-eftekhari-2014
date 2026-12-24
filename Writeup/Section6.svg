@@ -13,7 +13,7 @@
 <g id="node1" class="node">
 <title>ROOT</title>
 <path fill="#f0f9ff" stroke="#0369a1" d="M668,-101C668,-101 534,-101 534,-101 528,-101 522,-95 522,-89 522,-89 522,-77 522,-77 522,-71 528,-65 534,-65 534,-65 668,-65 668,-65 674,-65 680,-71 680,-77 680,-77 680,-89 680,-89 680,-95 674,-101 668,-101"/>
-<text text-anchor="middle" x="601" y="-80.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0c4a6e">Library Root (Preana.lean)</text>
+<text text-anchor="middle" x="601" y="-80.8" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#0c4a6e">Library Root (Bargaining.lean)</text>
 </g>
 <!-- Basic -->
 <g id="node2" class="node">

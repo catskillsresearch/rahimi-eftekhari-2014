@@ -1,14 +1,14 @@
 module
 
-public import Preana.Probabilities
-public import Preana.RiskLearning
-public import Preana.ExpectedUtility
+public import Bargaining.Probabilities
+public import Bargaining.RiskLearning
+public import Bargaining.ExpectedUtility
 
 @[expose] public section
 
 open scoped BigOperators Classical
 
-namespace Preana
+namespace Bargaining
 
 /-!
 # Extensions beyond the paper: robust guarded variants and stronger results
@@ -969,4 +969,4 @@ theorem perceivedExpectedUtilityRobust_bounds {n : ℕ} (p : Profile n) (span : 
   robustPipelineEU_bounds p span S Pext i j μ (riskFactorRobust Rji)
 
 
-end Preana
+end Bargaining

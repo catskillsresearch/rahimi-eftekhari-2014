@@ -6,10 +6,10 @@ public import Mathlib
 
 open scoped BigOperators Classical
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Model Input and Median Voter (`Preana/Basic.lean`)
+# Model Input and Median Voter (`Bargaining/Basic.lean`)
 
 Formalizes items `D1`, `D2`, `D3`, and `T1`–`T4` from `source_paraphrase.md`.
 -/
@@ -299,4 +299,4 @@ theorem exists_weightedMedian_player {n : ℕ} (hn : 0 < n) (p : Profile n) :
     have hw := p.totalWeight_nonneg
     linarith
 
-end Preana
+end Bargaining

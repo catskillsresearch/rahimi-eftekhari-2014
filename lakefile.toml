@@ -1,7 +1,7 @@
 name = "rahimiEftekhari2014"
 version = "0.1.0"
 keywords = ["game-theory", "expected-utility", "median-voter", "reinforcement-learning", "lean4"]
-defaultTargets = ["Preana"]
+defaultTargets = ["Bargaining"]
 
 # Public declarations in these modules mention definitions imported from mathlib.
 moreLeanArgs = [
@@ -28,8 +28,8 @@ scope = "leanprover-community"
 rev = "v4.36.0-rc2"
 
 [[lean_lib]]
-name = "Preana"
-globs = ["Preana", "Preana.+"]
+name = "Bargaining"
+globs = ["Bargaining", "Bargaining.+"]
 
 # Opt-in Palomar statement and solution modules: lake build Challenge Solution
 [[lean_lib]]

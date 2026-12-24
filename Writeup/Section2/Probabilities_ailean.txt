@@ -4,9 +4,9 @@
 
 **Theorem** (`netSupport_antisymm`). For all players $i, j, k$, $a_k(i, j) = -a_k(j, i)$.
 
-**Definition** (`probSuccessPrinted`). The printed probability of success (Eq. 4), $P_{\mathrm{printed}}(i, j)$, is the sum of $a_k(i, j)$ over all $k$ with $a_k(i, j) > 0$, divided by $\sum_k a_k(i, j)$.
+**Definition** (`probSuccessPrinted`). The printed all-players probability of success (Eq. 4), $P_{\mathrm{printed}}(i, j)$, is the sum of $a_k(i, j)$ over all players $k$ (including $i$ and $j$) with $a_k(i, j) > 0$, divided by $\sum_k a_k(i, j)$.
 
-**Definition** (`probSuccess`). The refined probability of success, $P_{\mathrm{ref}}(i, j)$, is the sum of $a_k(i, j)$ over all $k$ with $a_k(i, j) > 0$, divided by $\sum_k |a_k(i, j)|$.
+**Definition** (`probSuccess`). The refined all-players probability of success, $P_{\mathrm{ref}}(i, j)$, is the sum of $a_k(i, j)$ over all players $k$ (including $i$ and $j$) with $a_k(i, j) > 0$, divided by $\sum_k |a_k(i, j)|$.
 
 **Theorem** (`probSuccessPrinted_gt_one_counterexample`). There exist a two-player profile $p$ and players $i, j$ with $1 < P_{\mathrm{printed}}(i, j)$; the witness is $c = (2, 1)$, $s = (1, 1)$, $x = (0, 1)$, $i = 0$, $j = 1$.
 

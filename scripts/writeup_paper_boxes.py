@@ -99,7 +99,7 @@ SECTION_BLURBS: dict[str, str] = {
         "stronger results go beyond the paper."
     ),
     "Section6": (
-        "The root import barrel Preana.lean re-exports the six modules of the library."
+        "The root import barrel Bargaining.lean re-exports the seven modules of the library."
     ),
 }
 

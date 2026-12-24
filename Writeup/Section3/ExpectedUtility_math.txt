@@ -60,7 +60,7 @@ $$E(U) = S_j \bigl(P U_{si} + (1 - P) U_{fi}\bigr) + (1 - S_j) U_{si} - Q U_{sq}
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item D10: Six-Sector Polar Scenario Partition (Figure 3)**
 
-Every pair $(e_i, e_j) \in \mathbb{R}^2$ of mutual expected utilities is classified into one of five outcome types across six sectors:
+Because Section 2.7 leaves the mixed-sign sector boundaries of Figure 3 unspecified, we adopt the modeling choice $e_i + e_j = 0$ to separate `compromise` from acquiescence and assign equality ($e_i + e_j = 0$) to `compromise`. Under this convention, every pair $(e_i, e_j) \in \mathbb{R}^2$ of mutual expected utilities is classified into one of five outcome types across six sectors:
 - `conflict`: $e_i > 0 \land e_j > 0$,
 - `stalemate`: $e_i \le 0 \land e_j \le 0$,
 - `compromise`: $(e_i > 0 \land e_j \le 0 \land e_i + e_j \ge 0) \lor (e_i \le 0 \land e_j > 0 \land e_i + e_j \ge 0)$,

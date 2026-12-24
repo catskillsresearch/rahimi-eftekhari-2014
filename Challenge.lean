@@ -2,7 +2,7 @@ module
 public import Mathlib
 @[expose] public section
 open scoped BigOperators Classical
-namespace Preana
+namespace Bargaining
 structure Profile (n : ℕ) where
   pos : Fin n → ℝ
   cap : Fin n → ℝ
@@ -586,7 +586,7 @@ theorem probSuccessPrinted_out_of_unit_of_mixed_support {n : ℕ} (p : Profile n
       1 / ((2 : ℕ) : ℝ) < probSuccess p i j ∧ probSuccess p i j < 1 := by
   sorry
 noncomputable def cs2Profile : Profile 10 where
-  pos := ![((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ),
+  pos := ![((4 : ℕ) : ℝ), ((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((10 : ℕ) : ℝ),
            ((10 : ℕ) : ℝ), ((10 : ℕ) : ℝ), ((7 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((7 : ℕ) : ℝ)]
   cap := ![((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((8 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
            ((3 : ℕ) : ℝ) / ((100 : ℕ) : ℝ), ((16 : ℕ) : ℝ) / ((100 : ℕ) : ℝ),
@@ -602,12 +602,12 @@ noncomputable def cs2Profile : Profile 10 where
   sal_nonneg := by intro i; fin_cases i <;> norm_num
   sal_le_one := by intro i; fin_cases i <;> norm_num
 theorem cs2_belgium_france_scenario_flip :
-    probSuccessPrinted cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) ∧
-    probSuccess cs2Profile 0 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) ∧
-    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.jAcquiesces ∧
-    offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 = Scenario.conflict ∧
-    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 ≠
-      offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 0 4 := by
+    probSuccessPrinted cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((5 : ℕ) : ℝ) ∧
+    probSuccess cs2Profile 1 4 = ((341 : ℕ) : ℝ) / ((677 : ℕ) : ℝ) ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 = Scenario.compromise ∧
+    offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 = Scenario.conflict ∧
+    offerScenarioPrinted cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 ≠
+      offerScenarioRefined cs2Profile ((6 : ℕ) : ℝ) ((7 : ℕ) : ℝ) 1 1 1 1 1 4 := by
   sorry
 noncomputable def cs3Profile : Profile 8 where
   pos := ![1, ((2 : ℕ) : ℝ), ((4 : ℕ) : ℝ), ((4 : ℕ) : ℝ),
@@ -736,7 +736,7 @@ noncomputable def cs1Profile : Profile 17 where
   cap_nonneg := by intro i; fin_cases i <;> norm_num
   sal_nonneg := by intro i; fin_cases i <;> norm_num
   sal_le_one := by intro i; fin_cases i <;> norm_num
-theorem cs1_saudi_ecuador_rule_divergence :
+theorem cs1_hawks_abdullah_rule_divergence :
     unnormPairwiseVote cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) < 0 ∧
     majorityWeight cs1Profile (cs1Profile.pos 12) (cs1Profile.pos 0) <
       majorityWeight cs1Profile (cs1Profile.pos 0) (cs1Profile.pos 12) ∧
@@ -803,4 +803,4 @@ theorem cs3_ghalibaf_jalili_reachable_escape_and_flip (ej : ℝ) :
     classifyScenario (endogenousEU Sj P d (bargainingRun Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1) ej ≠
       classifyScenario (endogenousEU Sj P d (bargainingRunClamped Sj P d β Si 1 OfferOutcome.confrontationILoses 8).1) ej := by
   sorry
-end Preana
+end Bargaining

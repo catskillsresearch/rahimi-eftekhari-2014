@@ -6,6 +6,6 @@
 
 @import "ExpectedUtility_ailean.txt" {code_block=false}
 
-**[Preana/ExpectedUtility.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/ExpectedUtility.lean)**
+**[Bargaining/ExpectedUtility.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/ExpectedUtility.lean)**
 
-@import "../../Preana/ExpectedUtility.lean"
+@import "../../Bargaining/ExpectedUtility.lean"

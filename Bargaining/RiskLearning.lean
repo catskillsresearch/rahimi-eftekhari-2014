@@ -4,10 +4,10 @@ public import Mathlib
 
 @[expose] public section
 
-namespace Preana
+namespace Bargaining
 
 /-!
-# Risk Normalization and Reinforcement Learning (`Preana/RiskLearning.lean`)
+# Risk Normalization and Reinforcement Learning (`Bargaining/RiskLearning.lean`)
 
 Formalizes items `D11`, `D12`, `T14`, `D13`, `D14`, and `T15` from
 `source_paraphrase.md`.
@@ -265,4 +265,4 @@ theorem riskTrajectoryRobust_mem_Icc (r β Si : ℝ) (o : OfferOutcome) (k : ℕ
       riskTrajectoryRobust r β Si o (k + 1) ≤ ((2 : ℕ) : ℝ) :=
   updateRiskRobust_mem_Icc _ _ _ _
 
-end Preana
+end Bargaining

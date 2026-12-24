@@ -6,6 +6,6 @@
 
 @import "Decisions_ailean.txt" {code_block=false}
 
-**[Preana/Decisions.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/Decisions.lean)**
+**[Bargaining/Decisions.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/Decisions.lean)**
 
-@import "../../Preana/Decisions.lean"
+@import "../../Bargaining/Decisions.lean"

@@ -2,9 +2,7 @@
 
 **AI paraphrase of Eftekhari and Rahimi (2014), item D4: Probability of Success $P$ (Printed vs. Refined Eq. 4)**
 
-Let $a_k(i, j) = c_k s_k (|x_k - x_j| - |x_k - x_i|)$ be player $k$'s net support for $i$ over $j$.
-- **Printed formula:** $P_{\mathrm{printed}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} a_k}$.
-- **Refined formula:** $P_{\mathrm{ref}}(i, j) = \frac{\sum_{k : a_k > 0} a_k}{\sum_{k} |a_k|}$.
+Let $a_k(i, j) = c_k s_k (|x_k - x_j| - |x_k - x_i|)$ be player $k
 
 </div>
 

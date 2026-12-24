@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copyright (c) 2026 Lars Warren Ericson. All rights reserved.
-# Flatten Preana.md -> arxiv.md -> arxiv.tex -> Preana.pdf
+# Flatten Bargaining.md -> arxiv.md -> arxiv.tex -> Bargaining.pdf
 # (Lean-highlighted).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -9,13 +9,13 @@ export PATH="/usr/bin:/bin:/usr/local/bin:/workspace/bin:$PATH"
 
 TEX="arxiv.tex"
 PDF="arxiv.pdf"
-OUT="Preana.pdf"
+OUT="Bargaining.pdf"
 
 echo "==> Scaffolding Writeup/ leaves, section SVGs and the module-dependency graph"
 python3 scripts/scaffold_writeup.py
 
-echo "==> Flattening Preana.md note tree (inline Lean, AI prose on)"
-python3 scripts/compile_md_tree.py --md-only --lean=inline --ai-prose --root Preana.md
+echo "==> Flattening Bargaining.md note tree (inline Lean, AI prose on)"
+python3 scripts/compile_md_tree.py --md-only --lean=inline --ai-prose --root Bargaining.md
 
 echo "==> Preparing arxiv_with_code.md"
 cp -f arxiv.md arxiv_with_code.md

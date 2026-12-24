@@ -6,6 +6,6 @@
 
 @import "Basic_ailean.txt" {code_block=false}
 
-**[Preana/Basic.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/Basic.lean)**
+**[Bargaining/Basic.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/Basic.lean)**
 
-@import "../../Preana/Basic.lean"
+@import "../../Bargaining/Basic.lean"

@@ -6,6 +6,6 @@
 
 @import "RiskLearning_ailean.txt" {code_block=false}
 
-**[Preana/RiskLearning.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Preana/RiskLearning.lean)**
+**[Bargaining/RiskLearning.lean](https://github.com/catskillsresearch/rahimi-eftekhari-2014/blob/main/Bargaining/RiskLearning.lean)**
 
-@import "../../Preana/RiskLearning.lean"
+@import "../../Bargaining/RiskLearning.lean"
