@@ -90,7 +90,7 @@ status:
     (2) Printed Section 2.5 Q omits salience S_k on P_k; the refined product is proved to lie in [0, 1].
     (3) Printed U_bi base multiplies distances over one span; summing distances is proved to keep bases in [0, 1].
     (4) Aggregate-distance voting and weighted majority agree without interior voters and share every weighted median; a positive-weight interior voter is necessary for divergence (though the rules can still agree with interior voters), and divergence changes the scenario for HAWKS (row 0) vs ABDULLAH (row 12) in Case Study 1.
-    (5) For beta > 0, S_i > 0, r_0 in [1/2, 1], and a fixed negative-learning outcome per challenge, unclamped Eq. 7 drives endogenous trajectories to r_k <= 0, inverting expected utility and changing the round-8 scenario at Case Study 3 parameters relative to the clamped update (r_8 = 1/2).
+    (5) For beta > 0, S_i > 0, r_0 in [1/2, 1], and a fixed negative-learning outcome per challenge, the general unclamped endogenous run reaches nonpositive risk r_k <= 0; under the stated utility hypotheses (0 < d < 1, S_j in [0, 1], P in (1/2, 1], Q = 1), expected utility vanishes at r = 0 and is strictly negative for r < 0; the round-8 negative-risk crossing (unclamped r_8 = -8/100 versus clamped r_8 = 1/2) is the Case Study 3 result.
     (6) Position-based probSuccessPosRobust provides non-vacuous empty-profile evaluation to 1/2.
     (7) Table 1 lists MILITARY at 14.10 whereas Table 2 lists 14.00; both yield initial median 13.75.
     (8) None of the paper's authors was contacted.
