@@ -669,8 +669,8 @@ automation:
   methods:
     - method: agent
       models:
-        - "Grok Bot"
-      framework: "Grok Bot"
+        - "grok-bot"
+      framework: "grok-bot"
       role: >-
         Source paraphrase, Lean 4 library, robustness extensions, writeup,
         and Palomar packaging, directed by Lars Warren Ericson.

@@ -920,7 +920,6 @@ def build_title_page(abstract_latex: str) -> str:
         \\begin{{center}}
           \\small
           \\textbf{{ORCID:}} {ORCID} \\\\
-          \\textbf{{Source paper:}} Z.~Eftekhari and S.~Rahimi, \\emph{{Preana: Game Theory Based Prediction with Reinforcement Learning}}, \\emph{{Natural Science}} 6(13) (2014), 1108--1121, DOI~\\href{{https://doi.org/10.4236/ns.2014.613099}}{{10.4236/ns.2014.613099}} \\\\
           \\textbf{{Palomar:}} {palomar_latex}
         \\end{{center}}
 
