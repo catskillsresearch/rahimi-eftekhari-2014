@@ -529,6 +529,35 @@ def fix_boundary_table(latex: str) -> str:
     return _LONGTABLE_RE.sub(fix, latex)
 
 
+
+def fix_module_overview_table(latex: str) -> str:
+    """Module overview table (Introduction, 'Library structure and module
+    dependencies'): rewrite pandoc's breakable longtable as a non-breaking
+    centred tabular with the same booktabs rules, column widths and cells,
+    and plain header cells instead of minipages. Only this table is changed."""
+
+    def fix(m: re.Match[str]) -> str:
+        block = m.group(0)
+        if not ("Paraphrase items" in block and "Main contents" in block
+                and "Imports all seven modules" in block):
+            return block
+        body = m.group("body")
+        pre, post = body.split("\\endlastfoot", 1)
+        head = pre.split("\\endhead", 1)[0]
+        if "\\endfirsthead" in head:
+            head = head.split("\\endfirsthead", 1)[0]
+        head = re.sub(
+            r"\\begin\{minipage\}\[b\]\{\\linewidth\}\\raggedright\s*(.*?)\s*\\end\{minipage\}",
+            lambda h: h.group(1), head, flags=re.DOTALL)
+        return (
+            "\\begin{center}\n\\begin{tabular}{" + m.group("spec") + "}\n"
+            + head.strip("\n") + "\n" + post.strip("\n") + "\n\\bottomrule\\noalign{}\n"
+            + "\\end{tabular}\n\\end{center}"
+        )
+
+    return _LONGTABLE_RE.sub(fix, latex)
+
+
 _INLINE_MATH_RE = re.compile(r"\\\((.+?)\\\)", re.DOTALL)
 
 
@@ -603,6 +632,7 @@ def cleanup_pandoc_latex(latex: str) -> str:
     latex = break_texttt_paths(latex)
     latex = break_lean_path_headings(latex)
     latex = fix_boundary_table(latex)
+    latex = fix_module_overview_table(latex)
     latex = break_inline_math(latex)
     latex = break_toolchain_name(latex)
     latex = break_totalsupport_formula(latex)
