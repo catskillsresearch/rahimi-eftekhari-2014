@@ -40,7 +40,7 @@ AUTHOR = "Lars Warren Ericson"
 COMPANY = "Catskills Research Company"
 GITHUB_URL = r"https://github.com/catskillsresearch/rahimi-eftekhari-2014"
 # Palomar registry entry URL (title page).
-PALOMAR_URL = ""  # Palomar has not been run yet
+PALOMAR_URL = r"https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000333&version=1"
 ORCID = "0000-0001-8299-9361"
 EMAIL = "lars.ericson@catskillsresearch.com"
 
