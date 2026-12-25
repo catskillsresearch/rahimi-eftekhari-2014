@@ -1,5 +1,5 @@
+[![Lean 4](https://img.shields.io/github/actions/workflow/status/catskillsresearch/rahimi-eftekhari-2014/build.yml?label=Lean%204)](https://github.com/catskillsresearch/rahimi-eftekhari-2014/actions/workflows/build.yml)
 [![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-24-000333.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-24-000333&version=1)
-[![CI](https://github.com/catskillsresearch/rahimi-eftekhari-2014/actions/workflows/build.yml/badge.svg)](https://github.com/catskillsresearch/rahimi-eftekhari-2014/actions/workflows/build.yml)
 
 # Robustness Extensions to the Preana Bargaining Model and Their Effect on Its Predictions
 
